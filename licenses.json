@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-25T23:10:49.883Z",
+  "updatedAt": "2026-12-25T23:12:10.556Z",
   "trialDays": 7,
   "pricingText": "Yıllık Lisans: €6  •  Ömür Boyu Lisans: €15",
   "supportContact": "Aktivasyon için cihaz kodunuzu WhatsApp veya bayiniz üzerinden iletin.",
   "devices": {
     "DM-EE19-A87A": {
       "status": "active",
-      "plan": "yearly",
+      "plan": "lifetime",
       "blocked": false,
-      "expiresAt": "2027-12-25T23:10:49.881Z",
+      "expiresAt": null,
       "trialEndsAt": "2026-12-25T23:06:17.664Z"
     }
   }
