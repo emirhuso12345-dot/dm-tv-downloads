@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DM TV — Yeni Nesil Medya Oynatıcı &amp; Bayi İş Ortaklığı</title>
+  <meta name="description" content="DM TV: Android TV, Fire TV Stick ve telefonlar için yeni nesil medya oynatıcı. Bayilere özel yüksek kâr marjlı cihaz aktivasyon modeli ve özel marka (White-Label) çözümleri." />
+  <link rel="icon" type="image/png" href="assets/dm_tv_logo.png" />
+  <style>
+    :root {
+      --bg: #070910;
+      --bg2: #0E111C;
+      --card: rgba(19, 23, 37, 0.85);
+      --border: rgba(255, 255, 255, 0.09);
+      --gold: #F5B700;
+      --gold-light: #FFD966;
+      --gold-dim: rgba(245, 183, 0, 0.14);
+      --green: #22C55E;
+      --text: #F5F7FC;
+      --muted: #9AA3BC;
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(900px 520px at 15% -5%, rgba(245, 183, 0, 0.14), transparent 60%),
+        radial-gradient(800px 500px at 90% 10%, rgba(56, 102, 240, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+    /* Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 9, 16, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; font-size: 22px; letter-spacing: 1px; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(245,183,0,0.45); }
+    .gold { color: var(--gold); }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: #FFF; }
+    @media (max-width: 820px) { .nav-links { display: none; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 800; font-size: 14px;
+      border: 1px solid transparent; cursor: pointer; transition: 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-gold { background: linear-gradient(135deg, #F5B700, #E09A00); color: #090B12; box-shadow: 0 10px 30px rgba(245,183,0,0.22); }
+    .btn-outline { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.16); color: #FFF; }
+    .btn-green { background: linear-gradient(135deg, #22C55E, #16A34A); color: #05120A; }
+
+    /* Hero */
+    .hero { padding: 62px 0 46px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 15px; border-radius: 999px;
+      background: var(--gold-dim); border: 1px solid rgba(245,183,0,0.35);
+      color: var(--gold-light); font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 56px); line-height: 1.1; font-weight: 900;
+      margin: 20px auto 16px; max-width: 880px; letter-spacing: -0.6px;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px); color: var(--muted);
+      max-width: 720px; margin: 0 auto 30px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 42px; }
+
+    /* Video Showcase */
+    .video-shell {
+      max-width: 960px; margin: 0 auto;
+      background: linear-gradient(180deg, rgba(245,183,0,0.22), rgba(255,255,255,0.04));
+      padding: 2px; border-radius: 22px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 60px rgba(245,183,0,0.12);
+    }
+    .video-inner {
+      background: #0A0C14; border-radius: 20px; overflow: hidden;
+    }
+    .video-inner video {
+      display: block; width: 100%; aspect-ratio: 16 / 9; background: #000;
+    }
+    .video-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 20px; background: #101422; border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted);
+    }
+
+    /* Section */
+    section { padding: 72px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+    .sec-tag { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
+    h2 { font-size: clamp(26px, 3.6vw, 40px); font-weight: 900; margin: 10px 0 12px; line-height: 1.15; }
+    .sec-sub { color: var(--muted); font-size: 16px; margin: 0; }
+
+    /* Profit Calculator */
+    .calc-card {
+      background: linear-gradient(135deg, rgba(24,29,48,0.92), rgba(13,16,28,0.95));
+      border: 1px solid rgba(245,183,0,0.32);
+      border-radius: 24px; padding: 32px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+    }
+    @media (max-width: 860px) { .calc-card { grid-template-columns: 1fr; padding: 22px; } }
+    .calc-toggle { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+    .plan-tab {
+      flex: 1; min-width: 170px; padding: 12px 16px; border-radius: 12px;
+      background: #0B0E18; border: 1px solid var(--border); color: var(--muted);
+      font-weight: 800; font-size: 14px; cursor: pointer; text-align: center;
+    }
+    .plan-tab.active { background: var(--gold); color: #090B12; border-color: var(--gold); }
+    .slider-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; font-weight: 700; }
+    .slider-val { font-size: 28px; font-weight: 900; color: var(--gold); }
+    input[type="range"] {
+      width: 100%; accent-color: var(--gold); height: 8px; cursor: pointer;
+    }
+    .calc-note { font-size: 13px; color: var(--muted); margin-top: 14px; }
+    .calc-results { display: grid; gap: 14px; }
+    .res-box {
+      background: rgba(7, 9, 16, 0.72); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 20px;
+    }
+    .res-box.highlight { border-color: rgba(34,197,94,0.45); background: rgba(16, 42, 28, 0.45); }
+    .res-lbl { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+    .res-num { font-size: 34px; font-weight: 900; margin-top: 4px; }
+
+    /* Visual Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 28px; }
+    @media (max-width: 860px) { .gallery { grid-template-columns: 1fr; } }
+    .gal-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    }
+    .gal-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .gal-body { padding: 16px 18px; }
+    .gal-body h3 { margin: 0 0 6px; font-size: 17px; }
+    .gal-body p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* Feature Grid */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 860px) { .features { grid-template-columns: 1fr; } }
+    .feat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+    }
+    .feat-ico {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--gold-dim); border: 1px solid rgba(245,183,0,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 14px;
+    }
+    .feat h3 { margin: 0 0 8px; font-size: 17px; }
+    .feat p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Pricing Cards */
+    .pricing { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 920px; margin: 0 auto; }
+    @media (max-width: 780px) { .pricing { grid-template-columns: 1fr; } }
+    .price-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 30px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price-card.featured {
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, rgba(245,183,0,0.10), rgba(19,23,37,0.94));
+      box-shadow: 0 20px 60px rgba(245,183,0,0.10);
+    }
+    .price-badge {
+      display: inline-block; align-self: flex-start;
+      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: var(--gold); color: #090B12; margin-bottom: 12px; text-transform: uppercase;
+    }
+    .price-num { font-size: 38px; font-weight: 900; margin: 10px 0 6px; }
+    .price-num span { font-size: 15px; font-weight: 600; color: var(--muted); }
+    .check-list { list-style: none; padding: 0; margin: 18px 0 26px; display: grid; gap: 10px; font-size: 14px; }
+    .check-list li::before { content: "✓ "; color: var(--green); font-weight: 900; margin-right: 6px; }
+
+    /* Demo Box */
+    .demo-box {
+      background: linear-gradient(135deg, #15192B, #0D101B);
+      border: 1.5px solid rgba(245,183,0,0.4);
+      border-radius: 24px; padding: 38px 28px; text-align: center;
+      max-width: 880px; margin: 0 auto;
+    }
+    .code-display {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: #080A12; border: 2px solid var(--gold); border-radius: 16px;
+      padding: 14px 26px; margin: 18px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(28px, 5vw, 42px); font-weight: 900; color: var(--gold); letter-spacing: 5px;
+      cursor: pointer;
+    }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; text-align: left; }
+    @media (max-width: 720px) { .steps-grid { grid-template-columns: 1fr; } }
+    .step { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .step-n { color: var(--gold); font-weight: 900; font-size: 13px; margin-bottom: 6px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0; text-align: center;
+      color: var(--muted); font-size: 13px;
+    }
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; background: #143622;
+      border: 1px solid #22C55E; color: #BBF7D0; padding: 12px 18px;
+      border-radius: 12px; font-weight: 800; font-size: 13px; display: none; z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">Kopyalandı!</div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/dm_tv_logo.png" alt="DM TV" />
+        <span><span class="gold">DM</span> TV</span>
+      </a>
+      <div class="nav-links">
+        <a href="#video">Tanıtım Videosu</a>
+        <a href="#kazanc">Bayi Kazancı</a>
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#paketler">Bayi Paketleri</a>
+        <a href="#demo">30 sn Demo</a>
+      </div>
+      <a href="#demo" class="btn btn-gold">Demo Kodu: 5028443</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">★ Bayi &amp; İş Ortağı Programı • Android TV • Fire TV • Mobil</span>
+      <h1>Müşterilerinize Premium Deneyim, <span class="gold">Her Aktivasyonda Size Ek Gelir.</span></h1>
+      <p class="hero-sub">
+        Müşterileriniz başka uygulamalara her yıl lisans ödemek zorunda kalmasın. <strong>DM TV</strong> ile hem kesintisiz, modern bir oynatıcı sunun hem de <strong>her müşteri aktivasyonundan doğrudan kâr elde edin</strong>.
+      </p>
+      <div class="hero-actions">
+        <a href="#demo" class="btn btn-gold">📺 7 Gün Ücretsiz Dene (5028443)</a>
+        <a href="#kazanc" class="btn btn-outline">💶 Bayi Kazancını Hesapla</a>
+        <a href="https://github.com/emirhuso12345-dot/dm-tv-downloads/releases/latest/download/DM-TV.apk" class="btn btn-outline">📲 Android APK İndir</a>
+      </div>
+
+      <div id="video" class="video-shell">
+        <div class="video-inner">
+          <video controls playsinline preload="metadata" poster="assets/video_poster.jpg">
+            <source src="dm-tv-promo.mp4" type="video/mp4" />
+            Tarayıcınız video oynatmayı desteklemiyor.
+          </video>
+          <div class="video-bar">
+            <span>🎬 <strong>DM TV Resmi Bayi Tanıtım Videosu</strong> (1080p HD • Türkçe Seslendirme)</span>
+            <a href="dm-tv-promo.mp4" download="DM-TV-Tanitim.mp4" style="color:var(--gold);font-weight:800;">⬇ Videoyu İndir (WhatsApp'ta Paylaş)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="kazanc">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Bayi Gelir Hesaplayıcı</div>
+        <h2>DM TV ile Bayi Olarak Ne Kadar <span class="gold">Ek Gelir</span> Kazanırsınız?</h2>
+        <p class="sec-sub">
+          Müşterileriniz piyasada yıllık €6–€15 arası oynatıcı lisansı ödüyor. Toptan bayi aktivasyonuyla bu kazanç doğrudan sizin kasanızda kalır!
+        </p>
+      </div>
+
+      <div class="calc-card">
+        <div>
+          <div class="calc-toggle">
+            <button type="button" class="plan-tab active" id="tabYearly" onclick="setCalcMode('yearly')">Yıllık Lisans (Alış €3 → Satış €7)</button>
+            <button type="button" class="plan-tab" id="tabLifetime" onclick="setCalcMode('lifetime')">Ömür Boyu (Alış €7 → Satış €15)</button>
+          </div>
+
+          <div class="slider-label">
+            <span>Aylık Aktif Ettiğiniz Müşteri Sayısı</span>
+            <span class="slider-val"><span id="custCount">50</span> cihaz / ay</span>
+          </div>
+          <input id="custSlider" type="range" min="10" max="500" step="10" value="50" oninput="updateCalc()" />
+
+          <p class="calc-note" id="calcExplain">
+            Her yıllık aktivasyonda toptan alış maliyetiniz sadece <strong>€3</strong>. Müşterinize <strong>€7</strong>'dan sunduğunuzda cihaz başına <strong>€4 net kâr</strong> elde edersiniz — üstelik her yıl yenilemede tekrar kazanırsınız!
+          </p>
+        </div>
+
+        <div class="calc-results">
+          <div class="res-box">
+            <div class="res-lbl">Cihaz Başına Net Bayi Kârı</div>
+            <div class="res-num" style="color:var(--gold);" id="perDeviceProfit">+€4 / cihaz</div>
+          </div>
+          <div class="res-box">
+            <div class="res-lbl">Aylık Ek Bayi Kazancınız</div>
+            <div class="res-num" id="monthlyProfit">€200 / ay</div>
+          </div>
+          <div class="res-box highlight">
+            <div class="res-lbl" style="color:#86EFAC;">Yıllık Toplam Ek Kazancınız</div>
+            <div class="res-num" style="color:#4ADE80;" id="yearlyProfit">€2.400 / yıl</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ozellikler">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Neden Müşteriler DM TV'yi Seçiyor?</div>
+        <h2>Sıfır Destek Yükü, <span class="gold">Maksimum Müşteri Memnuniyeti</span></h2>
+        <p class="sec-sub">Teknik şikayetleri ortadan kaldıran, tüm Android TV, Fire TV Stick ve telefonlarda hızla çalışan gerçek mühendislik.</p>
+      </div>
+
+      <div class="gallery">
+        <div class="gal-card">
+          <img src="assets/scene1_hero.jpg" alt="DM TV Canlı Önizleme" />
+          <div class="gal-body">
+            <h3>Sağda Anında Canlı Önizleme</h3>
+            <p>Kumandayla kanallarda gezerken sağ tarafta yayın anında açılır; OK tuşuyla tek tıkta tam ekran olur.</p>
+          </div>
+        </div>
+        <div class="gal-card">
+          <img src="assets/real_tv_ui.png" alt="DM TV Gerçek TV Ekranı ve QR Kodlar" />
+          <div class="gal-body">
+            <h3>Gerçek TV Arayüzü &amp; Cihaz Kodu</h3>
+            <p>Her cihazda benzersiz <strong>DM-XXXX-XXXX</strong> kodu, 7 gün ücretsiz deneme ve çift QR kod kolaylığı.</p>
+          </div>
+        </div>
+        <div class="gal-card">
+          <img src="assets/scene2_phone_qr.jpg" alt="Telefon QR Kumanda" />
+          <div class="gal-body">
+            <h3>iPhone &amp; Android Akıllı Kumanda</h3>
+            <p>TV'deki QR kodu okutunca iPhone'dan bile kumanda açılır; Android telefona TV'deki liste otomatik aktarılır.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feat">
+          <div class="feat-ico">🔊</div>
+          <h3>RAW Yayınlarda FFmpeg Ses Motoru</h3>
+          <p>Diğer uygulamalarda sesi gelmeyen RAW, MP2, AC-3 ve E-AC-3 yayınlar DM TV'de dahili FFmpeg ile tertemiz açılır.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico">🔑</div>
+          <h3>Xtream Codes + M3U Çift Giriş</h3>
+          <p>Hem kullanıcı adı/şifre (Xtream) hem de M3U linkiyle saniyeler içinde giriş; telefon tarayıcısından Wi-Fi liste gönderme.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico">💬</div>
+          <h3>Çoklu Ses &amp; Altyazı Seçici</h3>
+          <p>Film ve dizilerde kumanda ile tek tıkla ses dili ve altyazı değiştirme veya kapatma menüsü.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico">⚡</div>
+          <h3>Otomatik Uygulama İçi Güncelleme</h3>
+          <p>Yeni sürüm çıktığında müşterinin tekrar kod girmesine gerek kalmaz; uygulama içinden tek tıkla güncellenir.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico">📱</div>
+          <h3>TV'den Telefona Otomatik Aktarım</h3>
+          <p>Kullanıcı QR kodla telefonuna DM TV kurduğunda aynı Wi-Fi'deki TV'nin listesi telefona şifre yazmadan otomatik gelir.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico">🏷️</div>
+          <h3>Kendi Logonuzla Özel Marka</h3>
+          <p>Dilerseniz DM TV yerine %100 sizin marka adınız, logonuz, renkleriniz ve kendi Downloader kodunuzla teslim edilir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="paketler">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">Bayi İş Ortaklığı Modelleri</div>
+        <h2>Size Uygun <span class="gold">Bayi Paketini</span> Seçin</h2>
+        <p class="sec-sub">İster sıfır yatırımla toplu aktivasyondan kazanın, ister kendi markanızla piyasada fark yaratın.</p>
+      </div>
+
+      <div class="pricing">
+        <div class="price-card featured">
+          <div>
+            <span class="price-badge">En Hızlı Başlangıç</span>
+            <h3 style="margin:0;font-size:24px;">Toptan Bayi Aktivasyonu</h3>
+            <div class="price-num">€3 <span>/ yıllık • Ömür Boyu €7</span></div>
+            <p style="color:var(--muted);font-size:14px;margin:0;">Kurulum ücreti yok — anında satışa ve kazanmaya başlayın.</p>
+            <ul class="check-list">
+              <li>Müşteriye satış fiyatınızı siz belirleyin (€6–€15 arası tam kâr)</li>
+              <li>Her cihazda 7 gün ücretsiz deneme süresi</li>
+              <li>Saniyeler içinde uzaktan cihaz kodu (DM-XXXX-XXXX) aktivasyonu</li>
+              <li>Android TV, Fire TV Stick, Mi Box ve Android telefon uyumlu</li>
+              <li>Tüm otomatik güncellemeler ve teknik destek dahil</li>
+            </ul>
+          </div>
+          <a href="#demo" class="btn btn-gold" style="width:100%;">Önce 7 Gün Ücretsiz Test Et</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <span class="price-badge" style="background:#1F253A;color:#FFF;">Kurumsal Bayiler İçin</span>
+            <h3 style="margin:0;font-size:24px;">Özel Marka (White-Label)</h3>
+            <div class="price-num">Tek Seferlik <span>özel teklif</span></div>
+            <p style="color:var(--muted);font-size:14px;margin:0;">Tamamen sizin logonuz, isminiz ve renklerinizle 24 saatte teslim.</p>
+            <ul class="check-list">
+              <li>Sizin marka adınız, TV banner logonuz ve özel renk temanız</li>
+              <li>Size özel Downloader 6 haneli kodu ve indirme bağlantısı</li>
+              <li>İsteğe bağlı sabitlenmiş sunucu adresi (sadece sizin kullanıcılarınız)</li>
+              <li>Size özel Web Lisans Yönetim Paneli</li>
+              <li>Müşterilerinizde %100 kurumsal marka güveni</li>
+            </ul>
+          </div>
+          <a href="#demo" class="btn btn-outline" style="width:100%;">Demo Kur ve İncele</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="container">
+      <div class="demo-box">
+        <div class="sec-tag">30 Saniyede Kendi TV'nizde Deneyin</div>
+        <h2>Hemen Kurun, <span class="gold">7 Gün Ücretsiz</span> Test Edin</h2>
+        <p class="sec-sub">Kendi Android TV'nizde, Fire TV Stick'inizde veya Android telefonunuzda test edip hızını ve kalitesini bizzat görün.</p>
+
+        <div class="code-display" onclick="copyCode()" title="Kopyalamak için tıklayın">
+          <span>5028443</span>
+          <span style="font-size:14px;letter-spacing:0;background:rgba(245,183,0,0.16);padding:6px 12px;border-radius:10px;">KOPYALA</span>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px;">
+          <a href="https://github.com/emirhuso12345-dot/dm-tv-downloads/releases/latest/download/DM-TV.apk" class="btn btn-gold">📲 Doğrudan APK İndir (Android)</a>
+          <a href="https://aftv.news/5028443" target="_blank" rel="noopener" class="btn btn-outline">🔗 Kısa Link: aftv.news/5028443</a>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-n">ADIM 1</div>
+            <strong>Downloader'ı Açın</strong>
+            <p style="margin:6px 0 0;color:var(--muted);font-size:13px;">Fire TV Stick veya Android TV mağazasından ücretsiz Downloader uygulamasını açın.</p>
+          </div>
+          <div class="step">
+            <div class="step-n">ADIM 2</div>
+            <strong>5028443 Yazıp Kurun</strong>
+            <p style="margin:6px 0 0;color:var(--muted);font-size:13px;">Arama kutusuna <strong>5028443</strong> yazıp Go deyin, APK 15 saniyede inip kurulur.</p>
+          </div>
+          <div class="step">
+            <div class="step-n">ADIM 3</div>
+            <strong>Bayi Anlaşması Yapın</strong>
+            <p style="margin:6px 0 0;color:var(--muted);font-size:13px;">Test ettikten sonra toptan bayi fiyatı veya kendi logonuzla özel sürüm için bize ulaşın.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <strong><span class="gold">DM</span> TV</strong> — Akıllı Medya Oynatıcı &amp; Beyaz Etiket Yazılım Çözümleri.<br />
+      <span style="font-size:12px;opacity:0.75;">DM TV yalnızca boş bir medya oynatıcı yazılımıdır; herhangi bir yayın, kanal veya medya içeriği barındırmaz ve satmaz.</span>
+    </div>
+  </footer>
+
+  <script>
+    let calcMode = 'yearly';
+    function setCalcMode(mode) {
+      calcMode = mode;
+      document.getElementById('tabYearly').classList.toggle('active', mode === 'yearly');
+      document.getElementById('tabLifetime').classList.toggle('active', mode === 'lifetime');
+      updateCalc();
+    }
+    function updateCalc() {
+      const n = parseInt(document.getElementById('custSlider').value, 10);
+      document.getElementById('custCount').textContent = n;
+      const perDev = calcMode === 'yearly' ? 4 : 8;
+      const monthly = n * perDev;
+      const yearly = monthly * 12;
+      document.getElementById('perDeviceProfit').textContent = '+€' + perDev + ' / cihaz';
+      document.getElementById('monthlyProfit').textContent = '€' + monthly.toLocaleString('tr-TR') + ' / ay';
+      document.getElementById('yearlyProfit').textContent = '€' + yearly.toLocaleString('tr-TR') + ' / yıl';
+      document.getElementById('calcExplain').innerHTML = calcMode === 'yearly'
+        ? 'Her yıllık aktivasyonda toptan alış maliyetiniz sadece <strong>€3</strong>. Müşterinize <strong>€7</strong>\'dan sunduğunuzda cihaz başına <strong>€4 net kâr</strong> elde edersiniz — üstelik her yıl yenilemede tekrar kazanırsınız!'
+        : 'Her ömür boyu aktivasyonda toptan alış maliyetiniz sadece <strong>€7</strong>. Müşterinize <strong>€15</strong>\'dan sunduğunuzda cihaz başına <strong>€8 anında net kâr</strong> elde edersiniz!';
+    }
+    function copyCode() {
+      navigator.clipboard && navigator.clipboard.writeText('5028443');
+      const t = document.getElementById('toast');
+      t.textContent = 'Downloader kodu kopyalandı: 5028443';
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2400);
+    }
+    updateCalc();
+  </script>
+</body>
+</html>
