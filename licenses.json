@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T19:38:57.159Z",
+  "updatedAt": "2026-12-26T20:18:09.194Z",
   "trialDays": 7,
   "pricingText": "Yıllık Lisans: €6  •  Ömür Boyu Lisans: €15",
   "supportContact": "Aktivasyon için WhatsApp: +49 157 3760 1699  •  emirhuso12345@gmail.com",
@@ -10,6 +10,13 @@
       "blocked": false,
       "expiresAt": null,
       "trialEndsAt": "2027-01-02T19:38:35.170Z"
+    },
+    "DM-0AE3-821E": {
+      "status": "active",
+      "plan": "yearly",
+      "blocked": false,
+      "expiresAt": "2027-12-26T20:18:09.193Z",
+      "trialEndsAt": "2027-01-02T20:18:09.193Z"
     }
   }
 }
