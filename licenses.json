@@ -1,7 +1,15 @@
 {
-  "updatedAt": "2026-12-26T19:07:40.433Z",
+  "updatedAt": "2026-12-26T19:08:50.284Z",
   "trialDays": 7,
   "pricingText": "Yıllık Lisans: €6  •  Ömür Boyu Lisans: €15",
   "supportContact": "Aktivasyon için WhatsApp: +49 157 3760 1699  •  emirhuso12345@gmail.com",
-  "devices": {}
+  "devices": {
+    "DM-EE19-A87A": {
+      "status": "active",
+      "plan": "lifetime",
+      "blocked": false,
+      "expiresAt": null,
+      "trialEndsAt": "2027-01-02T19:08:50.283Z"
+    }
+  }
 }
