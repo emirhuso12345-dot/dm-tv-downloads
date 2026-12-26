@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DM TV" />
+  <meta name="theme-color" content="#080A12" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="../assets/dm_tv_logo.png" />
+  <link rel="apple-touch-icon" href="../assets/dm_tv_logo.png" />
+  <title>DM TV — iPhone &amp; Web Uygulaması</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #080A12;
+      --surface: #111421;
+      --card: #181C2E;
+      --border: #262C44;
+      --gold: #F5B700;
+      --green: #22C55E;
+      --red: #EF4444;
+      --text: #F5F7FC;
+      --muted: #98A2BA;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bot: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif; min-height: 100%; }
+    button, input { font-family: inherit; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(17, 20, 33, 0.92); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + var(--safe-top)) 16px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 900; letter-spacing: 0.8px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(245,183,0,0.45); }
+    .gold { color: var(--gold); }
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .icon-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 7px 11px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .icon-btn.gold-btn { background: var(--gold); color: #080A12; border-color: var(--gold); }
+
+    /* iOS Add-to-Home-Screen Banner */
+    .ios-banner {
+      display: none; margin: 12px 14px 0; padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(245,183,0,0.16), rgba(17,20,33,0.95));
+      border: 1px solid rgba(245,183,0,0.45); border-radius: 14px;
+      font-size: 13px; line-height: 1.45;
+    }
+    .ios-banner strong { color: var(--gold); }
+    .ios-close { float: right; background: none; border: none; color: var(--muted); font-size: 16px; cursor: pointer; }
+
+    /* Main Content */
+    .main { padding: 14px 14px calc(86px + var(--safe-bot)); max-width: 960px; margin: 0 auto; }
+    .search-box {
+      width: 100%; background: var(--surface); border: 1px solid var(--border); color: #FFF;
+      border-radius: 12px; padding: 12px 14px; font-size: 15px; outline: none; margin-bottom: 12px;
+    }
+    .search-box:focus { border-color: var(--gold); }
+
+    /* Category Chips */
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    }
+    .chip.active { background: var(--gold); color: #080A12; border-color: var(--gold); }
+
+    /* Channel Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 10px; }
+    .ch-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px; cursor: pointer;
+      position: relative; transition: 0.14s;
+    }
+    .ch-card:active { transform: scale(0.97); border-color: var(--gold); }
+    .ch-logo-wrap {
+      height: 58px; background: #0C0E18; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 6px;
+    }
+    .ch-logo-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .ch-fallback { font-weight: 900; font-size: 18px; color: var(--gold); letter-spacing: 1px; }
+    .ch-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ch-grp { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fav-btn {
+      position: absolute; top: 8px; right: 8px; width: 28px; height: 28px;
+      border-radius: 50%; border: none; background: rgba(8,10,18,0.75);
+      color: var(--muted); font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .fav-btn.on { color: var(--gold); }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 17px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .tabs { display: flex; gap: 8px; margin: 12px 0; }
+    .tab-btn {
+      flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--gold); color: #080A12; border-color: var(--gold); }
+    .field {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: #FFF;
+      border-radius: 10px; padding: 12px; font-size: 14px; margin-bottom: 10px; outline: none;
+    }
+    .field:focus { border-color: var(--gold); }
+    .btn-primary {
+      width: 100%; background: var(--gold); color: #080A12; border: none;
+      border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 900; cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.55; }
+    .btn-sec {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .status-ok { background: #143622; border: 1px solid #22C55E; color: #BBF7D0; padding: 11px 13px; border-radius: 12px; font-size: 13px; margin-bottom: 12px; }
+    .status-err { background: #3A161A; border: 1px solid #EF4444; color: #FECACA; padding: 11px 13px; border-radius: 12px; font-size: 13px; margin-bottom: 12px; }
+    .code-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; font-weight: 900;
+      color: var(--gold); letter-spacing: 2px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: rgba(17, 20, 33, 0.96); backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(8px + var(--safe-bot));
+    }
+    .nav-item {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 700; padding: 5px 2px; cursor: pointer;
+    }
+    .nav-item .ico { font-size: 19px; line-height: 1; }
+    .nav-item.active { color: var(--gold); }
+
+    /* Player Modal */
+    .player-modal {
+      position: fixed; inset: 0; z-index: 80; background: #000;
+      display: none; flex-direction: column;
+    }
+    .player-top {
+      padding: calc(10px + var(--safe-top)) 14px 10px;
+      background: rgba(10,12,20,0.92); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .player-title { font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+    .player-stage { flex: 1; display: flex; align-items: center; justify-content: center; background: #000; position: relative; }
+    .player-stage video { width: 100%; max-height: 100%; background: #000; }
+    .player-bar {
+      padding: 12px 14px calc(14px + var(--safe-bot));
+      background: #101320; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
+    }
+    .player-msg { width: 100%; font-size: 12.5px; color: #FACC15; display: none; }
+
+    /* Lock Screen */
+    .lock-screen {
+      position: fixed; inset: 0; z-index: 100;
+      background: radial-gradient(circle at top, #1A1E30, #080A12);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lock-card {
+      width: 100%; max-width: 440px; background: var(--surface);
+      border: 1.5px solid rgba(245,183,0,0.65); border-radius: 22px;
+      padding: 26px 20px; text-align: center;
+    }
+    .lock-code {
+      background: var(--card); border: 2px solid var(--gold); border-radius: 14px;
+      padding: 14px; margin: 16px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 28px; font-weight: 900; color: var(--gold); letter-spacing: 3px;
+    }
+    .more-btn {
+      display: block; width: 100%; margin-top: 14px; padding: 12px;
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      border-radius: 12px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- License Lock Screen -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div style="font-size:28px;font-weight:900;margin-bottom:8px;"><span class="gold">DM</span> TV</div>
+      <h2 id="lockTitle" style="margin:0 0 8px;">🔒 7 Günlük Deneme Süreniz Doldu</h2>
+      <p class="muted" style="margin:0;">Devam etmek için aşağıdaki Cihaz Kodunuzu ileterek aktivasyon yaptırın:</p>
+      <div class="lock-code" id="lockCode">DM-0000-0000</div>
+      <div class="card" style="background:var(--card);margin-bottom:14px;">
+        <div id="lockPricing" style="font-weight:800;font-size:14px;margin-bottom:4px;">Yıllık Lisans: €6  •  Ömür Boyu Lisans: €15</div>
+        <div id="lockSupport" class="muted" style="font-size:12.5px;">Aktivasyon için WhatsApp: +49 157 3760 1699</div>
+      </div>
+      <button class="btn-primary" onclick="checkLicense(true)" id="recheckBtn">Lisansı Yeniden Kontrol Et</button>
+      <a href="https://wa.me/4915737601699" target="_blank" rel="noopener"
+         style="display:block;margin-top:10px;padding:12px;border-radius:12px;background:#16A34A;color:#FFF;font-weight:800;text-decoration:none;font-size:14px;">
+        💬 WhatsApp'tan Aktivasyon İste
+      </a>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="../assets/dm_tv_logo.png" alt="DM TV" />
+      <span><span class="gold">DM</span> TV</span>
+    </div>
+    <div class="top-actions">
+      <button id="installBtn" class="icon-btn gold-btn" style="display:none;" onclick="installPwa()">📲 Kur</button>
+      <button class="icon-btn" onclick="switchTab('settings')">⚙️ Ayarlar</button>
+    </div>
+  </header>
+
+  <!-- iPhone Safari Install Guide -->
+  <div id="iosBanner" class="ios-banner">
+    <button class="ios-close" onclick="dismissIosBanner()">✕</button>
+    <strong>📲 iPhone'a Uygulama Gibi Kurun:</strong> Alttaki <strong>Paylaş (↑)</strong> butonuna dokunun → <strong>"Ana Ekrana Ekle"</strong> deyin. DM TV altın ikonuyla tam ekran uygulama olarak açılır!
+  </div>
+
+  <!-- Main View -->
+  <main id="mainView" class="main"></main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="live" onclick="switchTab('live')"><span class="ico">📺</span><span>Canlı TV</span></button>
+    <button class="nav-item" data-tab="movies" onclick="switchTab('movies')"><span class="ico">🎬</span><span>Filmler</span></button>
+    <button class="nav-item" data-tab="series" onclick="switchTab('series')"><span class="ico">🎞️</span><span>Diziler</span></button>
+    <button class="nav-item" data-tab="favorites" onclick="switchTab('favorites')"><span class="ico">⭐</span><span>Favoriler</span></button>
+    <button class="nav-item" data-tab="settings" onclick="switchTab('settings')"><span class="ico">⚙️</span><span>Hesap</span></button>
+  </nav>
+
+  <!-- Fullscreen Video Player -->
+  <div id="playerModal" class="player-modal">
+    <div class="player-top">
+      <button class="icon-btn" onclick="closePlayer()">← Geri</button>
+      <div class="player-title" id="playerTitle">Kanal</div>
+      <button class="icon-btn" id="playerFavBtn" onclick="toggleActiveFav()">☆</button>
+    </div>
+    <div class="player-stage">
+      <video id="videoEl" controls playsinline webkit-playsinline autoplay></video>
+    </div>
+    <div class="player-bar">
+      <div style="display:flex;gap:8px;">
+        <button class="btn-sec" onclick="zap(-1)">⏮ Önceki</button>
+        <button class="btn-sec" onclick="zap(1)">⏭ Sonraki</button>
+      </div>
+      <a id="vlcLink" href="#" class="btn-sec" style="text-decoration:none;color:var(--gold);">VLC ile Aç</a>
+      <div id="playerMsg" class="player-msg"></div>
+    </div>
+  </div>
+
+  <script>
+    const LICENSE_API = 'https://api.github.com/repos/emirhuso12345-dot/dm-tv-downloads/contents/licenses.json';
+    const LICENSE_FALLBACK = 'https://raw.githubusercontent.com/emirhuso12345-dot/dm-tv-downloads/main/licenses.json';
+    const M3U_PROXY = 'https://dm-tv-lisans-paneli.onrender.com/api/m3u-fetch';
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    let currentTab = 'live';
+    let loginMode = 'xtream';
+    let channels = [];
+    let favorites = new Set(JSON.parse(localStorage.getItem('dmtv_favs') || '[]'));
+    let selectedGroup = 'Tümü';
+    let searchQuery = '';
+    let pageLimit = 120;
+    let activeChannel = null;
+    let currentFiltered = [];
+    let hlsInstance = null;
+    let statusBanner = { type: '', text: '' };
+    let licenseState = {
+      deviceId: getOrCreateDeviceId(),
+      status: 'trial',
+      daysRemaining: 7,
+      pricingText: 'Yıllık Lisans: €6  •  Ömür Boyu Lisans: €15',
+      supportContact: 'Aktivasyon için WhatsApp: +49 157 3760 1699  •  emirhuso12345@gmail.com'
+    };
+
+    // --- Stable Device ID (DM-XXXX-XXXX) ---
+    function getOrCreateDeviceId() {
+      let id = localStorage.getItem('dmtv_device_id');
+      if (!id) {
+        const arr = new Uint8Array(4);
+        crypto.getRandomValues(arr);
+        const hex = Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+        id = `DM-${hex.slice(0, 4)}-${hex.slice(4, 8)}`;
+        localStorage.setItem('dmtv_device_id', id);
+      }
+      if (!localStorage.getItem('dmtv_first_seen')) {
+        localStorage.setItem('dmtv_first_seen', String(Date.now()));
+      }
+      return id;
+    }
+
+    // --- IndexedDB for large M3U channel lists ---
+    function openIdb() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open('dmtv_web_db', 1);
+        req.onupgradeneeded = () => req.result.createObjectStore('kv');
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function idbGet(key) {
+      const db = await openIdb();
+      return new Promise((res) => {
+        const tx = db.transaction('kv', 'readonly');
+        const r = tx.objectStore('kv').get(key);
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => res(null);
+      });
+    }
+    async function idbSet(key, val) {
+      const db = await openIdb();
+      return new Promise((res) => {
+        const tx = db.transaction('kv', 'readwrite');
+        tx.objectStore('kv').put(val, key);
+        tx.oncomplete = () => res(true);
+        tx.onerror = () => res(false);
+      });
+    }
+
+    // --- Cloud License Check ---
+    async function checkLicense(showMsg) {
+      const btn = document.getElementById('recheckBtn');
+      if (btn) btn.disabled = true;
+      try {
+        let data = null;
+        try {
+          const r = await fetch(`${LICENSE_API}?t=${Date.now()}`, { headers: { 'Accept': 'application/vnd.github.raw' } });
+          if (r.ok) data = await r.json();
+        } catch {}
+        if (!data) {
+          const r2 = await fetch(`${LICENSE_FALLBACK}?t=${Date.now()}`);
+          if (r2.ok) data = await r2.json();
+        }
+        const now = Date.now();
+        const trialDays = (data && Number(data.trialDays)) || 7;
+        const pricing = (data && data.pricingText) || licenseState.pricingText;
+        const support = (data && data.supportContact) || licenseState.supportContact;
+        const rec = data && data.devices && data.devices[licenseState.deviceId];
+
+        let st = 'trial', days = trialDays;
+        if (rec) {
+          if (rec.blocked) { st = 'blocked'; days = 0; }
+          else if (rec.plan === 'lifetime') { st = 'lifetime'; days = 9999; }
+          else if (rec.plan === 'yearly' && rec.expiresAt) {
+            const exp = Date.parse(rec.expiresAt);
+            if (exp > now) { st = 'yearly'; days = Math.max(1, Math.ceil((exp - now) / DAY_MS)); }
+            else { st = 'expired'; days = 0; }
+          } else if (rec.trialEndsAt) {
+            const te = Date.parse(rec.trialEndsAt);
+            if (te > now) { st = 'trial'; days = Math.max(1, Math.ceil((te - now) / DAY_MS)); }
+            else { st = 'expired'; days = 0; }
+          }
+        } else {
+          const first = Number(localStorage.getItem('dmtv_first_seen') || now);
+          const te = first + trialDays * DAY_MS;
+          if (te > now) { st = 'trial'; days = Math.max(1, Math.ceil((te - now) / DAY_MS)); }
+          else { st = 'expired'; days = 0; }
+        }
+        licenseState = { deviceId: licenseState.deviceId, status: st, daysRemaining: days, pricingText: pricing, supportContact: support };
+        applyLockUi();
+        if (showMsg && st !== 'expired' && st !== 'blocked') {
+          statusBanner = { type: 'ok', text: 'Lisans durumu güncellendi: ' + licenseBadgeText() };
+          render();
+        }
+      } catch {}
+      if (btn) btn.disabled = false;
+    }
+
+    function licenseBadgeText() {
+      switch (licenseState.status) {
+        case 'lifetime': return 'Ömür Boyu Aktif';
+        case 'yearly': return `Yıllık Aktif • ${licenseState.daysRemaining} gün kaldı`;
+        case 'trial': return `Ücretsiz Deneme • ${licenseState.daysRemaining} gün kaldı`;
+        case 'blocked': return 'Cihaz Kilitli';
+        default: return 'Deneme Süresi Doldu';
+      }
+    }
+
+    function applyLockUi() {
+      const locked = licenseState.status === 'expired' || licenseState.status === 'blocked';
+      const el = document.getElementById('lockScreen');
+      el.style.display = locked ? 'flex' : 'none';
+      if (locked) {
+        document.getElementById('lockTitle').textContent = licenseState.status === 'blocked'
+          ? '🔒 Cihaz Lisansı Kilitli' : '🔒 7 Günlük Deneme Süreniz Doldu';
+        document.getElementById('lockCode').textContent = licenseState.deviceId;
+        document.getElementById('lockPricing').textContent = licenseState.pricingText;
+        document.getElementById('lockSupport').textContent = licenseState.supportContact;
+      }
+    }
+
+    // --- Fast M3U Parser ---
+    function parseM3u(text) {
+      const lines = text.split(/\r?\n/);
+      const out = [];
+      let cur = null;
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        if (line.startsWith('#EXTINF')) {
+          const logoM = line.match(/tvg-logo="([^"]*)"/i);
+          const grpM = line.match(/group-title="([^"]*)"/i);
+          const commaIdx = line.lastIndexOf(',');
+          const name = commaIdx >= 0 ? line.slice(commaIdx + 1).trim() : 'Kanal';
+          cur = { name: name || 'Kanal', logo: logoM ? logoM[1] : '', group: (grpM && grpM[1]) ? grpM[1].trim() : 'Genel' };
+        } else if (!line.startsWith('#') && /^https?:\/\//i.test(line)) {
+          if (!cur) cur = { name: 'Yayın', logo: '', group: 'Genel' };
+          const lowerUrl = line.toLowerCase();
+          const lowerGrp = cur.group.toLowerCase();
+          let type = 'live';
+          if (lowerUrl.includes('/movie/') || lowerGrp.includes('film') || lowerGrp.includes('vod') || lowerGrp.includes('sinema')) type = 'movies';
+          else if (lowerUrl.includes('/series/') || lowerGrp.includes('dizi') || lowerGrp.includes('series') || /s\d+\s*e\d+/i.test(cur.name)) type = 'series';
+
+          // Optimize Xtream .ts live URLs to .m3u8 for iPhone Safari HLS
+          let playUrl = line;
+          if (type === 'live' && /\.ts(\?.*)?$/i.test(playUrl)) {
+            playUrl = playUrl.replace(/\.ts(\?.*)?$/i, '.m3u8$1');
+          }
+          out.push({
+            id: `${out.length}_${cur.name.slice(0, 12)}`,
+            name: cur.name,
+            logo: cur.logo,
+            group: cur.group,
+            url: playUrl,
+            rawUrl: line,
+            type
+          });
+          cur = null;
+        }
+      }
+      return out;
+    }
+
+    async function loadFromXtream() {
+      const srv = document.getElementById('xServer').value.trim();
+      const user = document.getElementById('xUser').value.trim();
+      const pass = document.getElementById('xPass').value.trim();
+      if (!srv || !user || !pass) { statusBanner = { type: 'err', text: 'Lütfen sunucu, kullanıcı adı ve şifreyi girin.' }; render(); return; }
+      await fetchPlaylist({ server: srv, username: user, password: pass, preferHls: true }, user);
+    }
+
+    async function loadFromM3uUrl() {
+      const url = document.getElementById('mUrl').value.trim();
+      if (!url) { statusBanner = { type: 'err', text: 'Lütfen M3U bağlantısını girin.' }; render(); return; }
+      await fetchPlaylist({ url, preferHls: true }, 'M3U Listem');
+    }
+
+    async function fetchPlaylist(payload, label) {
+      statusBanner = { type: 'ok', text: 'Liste indiriliyor... (İlk açılış 15-25 sn sürebilir)' };
+      render();
+      try {
+        const res = await fetch(M3U_PROXY, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Liste indirilemedi');
+        }
+        const parsed = parseM3u(data.content);
+        if (parsed.length === 0) throw new Error('Listede kanal bulunamadı.');
+        channels = parsed;
+        await idbSet('channels', channels);
+        localStorage.setItem('dmtv_list_name', label);
+        // Auto-favorite Turkish national channels if none yet
+        if (favorites.size === 0) {
+          channels.filter(c => /turk ulusal|tr ulusal|^ulusal$/i.test(c.group)).slice(0, 40).forEach(c => favorites.add(c.id));
+          saveFavs();
+        }
+        statusBanner = { type: 'ok', text: `✓ ${channels.length.toLocaleString('tr-TR')} kanal başarıyla yüklendi!` };
+        switchTab('live');
+      } catch (err) {
+        statusBanner = { type: 'err', text: err.message || 'Bağlantı hatası' };
+        render();
+      }
+    }
+
+    function saveFavs() {
+      localStorage.setItem('dmtv_favs', JSON.stringify(Array.from(favorites)));
+    }
+
+    function toggleFav(id, ev) {
+      if (ev) ev.stopPropagation();
+      if (favorites.has(id)) favorites.delete(id);
+      else favorites.add(id);
+      saveFavs();
+      render();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      selectedGroup = 'Tümü';
+      pageLimit = 120;
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      render();
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function render() {
+      const main = document.getElementById('mainView');
+      const bannerHtml = statusBanner.text
+        ? `<div class="${statusBanner.type === 'err' ? 'status-err' : 'status-ok'}">${esc(statusBanner.text)}</div>` : '';
+
+      if (currentTab === 'settings' || channels.length === 0) {
+        const isPaid = licenseState.status === 'lifetime' || licenseState.status === 'yearly';
+        const listName = localStorage.getItem('dmtv_list_name') || '';
+        main.innerHTML = `
+          ${bannerHtml}
+          <div class="card" style="border-color:${isPaid ? 'rgba(34,197,94,0.55)' : 'rgba(245,183,0,0.55)'};">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <div class="muted" style="font-size:12px;">CİHAZ KODUNUZ</div>
+                <div class="code-box">${esc(licenseState.deviceId)}</div>
+                <div style="font-size:13px;font-weight:800;color:${isPaid ? '#4ADE80' : '#F5B700'};margin-top:2px;">${esc(licenseBadgeText())}</div>
+              </div>
+              <button class="btn-sec" onclick="checkLicense(true)">Lisansı Yenile</button>
+            </div>
+          </div>
+
+          ${channels.length > 0 ? `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <strong>Aktif Liste: ${esc(listName || 'DM TV')}</strong>
+                <div class="muted">${channels.length.toLocaleString('tr-TR')} kanal / içerik yüklü</div>
+              </div>
+              <button class="btn-sec" style="color:#F87171;" onclick="clearPlaylist()">Listeyi Sil</button>
+            </div>
+          </div>` : ''}
+
+          <div class="card">
+            <h2>Hesap &amp; Yayın Listesi Ekle</h2>
+            <p class="muted" style="margin:0 0 8px;">iPhone, iPad ve tüm tarayıcılarda Xtream bilgilerinizle veya M3U bağlantınızla giriş yapın.</p>
+            <div class="tabs">
+              <button class="tab-btn ${loginMode === 'xtream' ? 'active' : ''}" onclick="loginMode='xtream';render();">🔑 Xtream Girişi</button>
+              <button class="tab-btn ${loginMode === 'm3u' ? 'active' : ''}" onclick="loginMode='m3u';render();">🔗 M3U Bağlantısı</button>
+            </div>
+            ${loginMode === 'xtream' ? `
+              <input id="xServer" class="field" placeholder="Sunucu Adresi (örn: http://sunucu:port)" />
+              <input id="xUser" class="field" placeholder="Kullanıcı Adı" />
+              <input id="xPass" class="field" type="password" placeholder="Şifre" />
+              <button class="btn-primary" onclick="loadFromXtream()">Giriş Yap ve Kanalları Yükle</button>
+            ` : `
+              <input id="mUrl" class="field" placeholder="http://.../playlist.m3u" />
+              <button class="btn-primary" onclick="loadFromM3uUrl()">M3U Listesini Yükle</button>
+            `}
+          </div>
+        `;
+        return;
+      }
+
+      // Filter channels for active tab
+      let pool = currentTab === 'favorites'
+        ? channels.filter(c => favorites.has(c.id))
+        : channels.filter(c => c.type === currentTab);
+
+      const groups = ['Tümü', ...Array.from(new Set(pool.map(c => c.group))).slice(0, 60)];
+      if (!groups.includes(selectedGroup)) selectedGroup = 'Tümü';
+      if (selectedGroup !== 'Tümü') pool = pool.filter(c => c.group === selectedGroup);
+      if (searchQuery.trim()) {
+        const q = searchQuery.trim().toLowerCase();
+        pool = pool.filter(c => c.name.toLowerCase().includes(q) || c.group.toLowerCase().includes(q));
+      }
+      currentFiltered = pool;
+      const visible = pool.slice(0, pageLimit);
+
+      main.innerHTML = `
+        ${bannerHtml}
+        <input class="search-box" placeholder="Kanal, film veya dizi ara..." value="${esc(searchQuery)}" oninput="searchQuery=this.value;pageLimit=120;render();" />
+        <div class="chips">
+          ${groups.map(g => `<button class="chip ${g === selectedGroup ? 'active' : ''}" onclick="selectedGroup=${JSON.stringify(g).replace(/"/g,'&quot;')};pageLimit=120;render();">${esc(g)}</button>`).join('')}
+        </div>
+        ${visible.length === 0
+          ? `<div class="card" style="text-align:center;padding:30px;"><div class="muted">Bu bölümde içerik bulunamadı.</div></div>`
+          : `<div class="grid">
+              ${visible.map((c, idx) => `
+                <div class="ch-card" onclick="playChannel(${idx})">
+                  <button class="fav-btn ${favorites.has(c.id) ? 'on' : ''}" onclick="toggleFav('${esc(c.id)}', event)">${favorites.has(c.id) ? '★' : '☆'}</button>
+                  <div class="ch-logo-wrap">
+                    ${c.logo ? `<img src="${esc(c.logo)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><span class="ch-fallback" style="display:none;">${esc(c.name.slice(0,3).toUpperCase())}</span>`
+                             : `<span class="ch-fallback">${esc(c.name.slice(0,3).toUpperCase())}</span>`}
+                  </div>
+                  <div class="ch-name">${esc(c.name)}</div>
+                  <div class="ch-grp">${esc(c.group)}</div>
+                </div>
+              `).join('')}
+            </div>`
+        }
+        ${pool.length > visible.length ? `<button class="more-btn" onclick="pageLimit+=120;render();">Daha Fazla Göster (${pool.length - visible.length} kaldı)</button>` : ''}
+      `;
+    }
+
+    async function clearPlaylist() {
+      if (!confirm('Kayıtlı yayın listesini silmek istiyor musunuz?')) return;
+      channels = [];
+      await idbSet('channels', []);
+      localStorage.removeItem('dmtv_list_name');
+      statusBanner = { type: 'ok', text: 'Liste silindi.' };
+      render();
+    }
+
+    // --- Video Playback (Native iOS HLS + hls.js fallback) ---
+    function playChannel(idx) {
+      const ch = currentFiltered[idx];
+      if (!ch) return;
+      activeChannel = ch;
+      document.getElementById('playerModal').style.display = 'flex';
+      document.getElementById('playerTitle').textContent = ch.name;
+      document.getElementById('playerFavBtn').textContent = favorites.has(ch.id) ? '★' : '☆';
+      document.getElementById('vlcLink').href = 'vlc://' + ch.rawUrl;
+      const msgEl = document.getElementById('playerMsg');
+      msgEl.style.display = 'none';
+
+      const video = document.getElementById('videoEl');
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+      video.pause();
+      video.removeAttribute('src');
+
+      const url = ch.url;
+      const isHttpsPage = location.protocol === 'https:';
+      const isHttpStream = /^http:\/\//i.test(url);
+
+      if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        // Native iPhone / iPad Safari HLS playback (AirPlay & PiP supported!)
+        video.src = url;
+        video.play().catch(() => {});
+      } else if (window.Hls && Hls.isSupported() && /\.m3u8(\?|$)/i.test(url)) {
+        hlsInstance = new Hls({ enableWorker: true });
+        hlsInstance.loadSource(url);
+        hlsInstance.attachMedia(video);
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+        hlsInstance.on(Hls.Events.ERROR, (_, d) => {
+          if (d.fatal) showPlayerHint(isHttpsPage && isHttpStream);
+        });
+      } else {
+        video.src = url;
+        video.play().catch(() => {});
+      }
+
+      video.onerror = () => showPlayerHint(isHttpsPage && isHttpStream);
+    }
+
+    function showPlayerHint(mixedContent) {
+      const msgEl = document.getElementById('playerMsg');
+      msgEl.style.display = 'block';
+      msgEl.textContent = mixedContent
+        ? 'Bu kanal sağlayıcısı HTTP (şifresiz) akış gönderiyor. Tarayıcı güvenlik kuralı engellerse sağdaki "VLC ile Aç" butonuyla iPhone VLC uygulamasında anında izleyebilirsiniz.'
+        : 'Yayın açılamadı — başka bir kanal deneyin veya "VLC ile Aç" seçeneğini kullanın.';
+    }
+
+    function closePlayer() {
+      const video = document.getElementById('videoEl');
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+      video.pause();
+      video.removeAttribute('src');
+      document.getElementById('playerModal').style.display = 'none';
+      activeChannel = null;
+    }
+
+    function zap(dir) {
+      if (!activeChannel || currentFiltered.length === 0) return;
+      const idx = currentFiltered.findIndex(c => c.id === activeChannel.id);
+      if (idx < 0) return;
+      const next = (idx + dir + currentFiltered.length) % currentFiltered.length;
+      playChannel(next);
+    }
+
+    function toggleActiveFav() {
+      if (!activeChannel) return;
+      toggleFav(activeChannel.id);
+      document.getElementById('playerFavBtn').textContent = favorites.has(activeChannel.id) ? '★' : '☆';
+    }
+
+    // --- PWA Install Handling ---
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBtn').style.display = 'inline-block';
+    });
+    async function installPwa() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBtn').style.display = 'none';
+    }
+    function dismissIosBanner() {
+      localStorage.setItem('dmtv_ios_banner_hide', '1');
+      document.getElementById('iosBanner').style.display = 'none';
+    }
+
+    // --- Boot ---
+    (async function init() {
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isIos && !isStandalone && !localStorage.getItem('dmtv_ios_banner_hide')) {
+        document.getElementById('iosBanner').style.display = 'block';
+      }
+      const saved = await idbGet('channels');
+      if (Array.isArray(saved) && saved.length > 0) {
+        channels = saved;
+      } else {
+        currentTab = 'settings';
+      }
+      render();
+      checkLicense(false);
+    })();
+  </script>
+</body>
+</html>

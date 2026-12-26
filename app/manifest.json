@@ -1,0 +1,19 @@
+{
+  "name": "DM TV",
+  "short_name": "DM TV",
+  "description": "DM TV — Akıllı Medya Oynatıcı (iPhone, iPad & Web)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080A12",
+  "theme_color": "#080A12",
+  "icons": [
+    {
+      "src": "../assets/dm_tv_logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
