@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T14:50:43.954Z",
+  "updatedAt": "2026-12-26T16:03:07.785Z",
   "trialDays": 7,
   "pricingText": "Yıllık Lisans: €6  •  Ömür Boyu Lisans: €15",
   "supportContact": "Aktivasyon için WhatsApp: +49 157 3760 1699  •  emirhuso12345@gmail.com",
@@ -17,6 +17,13 @@
       "blocked": false,
       "expiresAt": null,
       "trialEndsAt": "2027-01-02T14:49:24.645Z"
+    },
+    "DM-5FFE-2144": {
+      "status": "active",
+      "plan": "lifetime",
+      "blocked": false,
+      "expiresAt": null,
+      "trialEndsAt": "2027-01-02T16:03:07.784Z"
     }
   }
 }
