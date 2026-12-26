@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T14:49:24.783Z",
+  "updatedAt": "2026-12-26T14:50:43.954Z",
   "trialDays": 7,
   "pricingText": "Yıllık Lisans: €6  •  Ömür Boyu Lisans: €15",
   "supportContact": "Aktivasyon için WhatsApp: +49 157 3760 1699  •  emirhuso12345@gmail.com",
@@ -13,9 +13,9 @@
     },
     "DM-60EE-219A": {
       "status": "active",
-      "plan": "yearly",
+      "plan": "lifetime",
       "blocked": false,
-      "expiresAt": "2027-12-26T14:49:24.645Z",
+      "expiresAt": null,
       "trialEndsAt": "2027-01-02T14:49:24.645Z"
     }
   }
