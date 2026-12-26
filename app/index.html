@@ -235,11 +235,12 @@
   <main id="mainView" class="main"></main>
 
   <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="live" onclick="switchTab('live')"><span class="ico">📺</span><span>Canlı TV</span></button>
-    <button class="nav-item" data-tab="movies" onclick="switchTab('movies')"><span class="ico">🎬</span><span>Filmler</span></button>
-    <button class="nav-item" data-tab="series" onclick="switchTab('series')"><span class="ico">🎞️</span><span>Diziler</span></button>
-    <button class="nav-item" data-tab="favorites" onclick="switchTab('favorites')"><span class="ico">⭐</span><span>Favoriler</span></button>
+  <nav class="bottom-nav" style="grid-template-columns: repeat(6, 1fr);">
+    <button class="nav-item active" data-tab="live" onclick="switchTab('live')"><span class="ico">📺</span><span>Canlı</span></button>
+    <button class="nav-item" data-tab="movies" onclick="switchTab('movies')"><span class="ico">🎬</span><span>Film</span></button>
+    <button class="nav-item" data-tab="series" onclick="switchTab('series')"><span class="ico">🎞️</span><span>Dizi</span></button>
+    <button class="nav-item" data-tab="favorites" onclick="switchTab('favorites')"><span class="ico">⭐</span><span>Favori</span></button>
+    <button class="nav-item" data-tab="remote" onclick="switchTab('remote')"><span class="ico">📱</span><span>Kumanda</span></button>
     <button class="nav-item" data-tab="settings" onclick="switchTab('settings')"><span class="ico">⚙️</span><span>Hesap</span></button>
   </nav>
 
@@ -475,9 +476,17 @@
         }
         const parsed = parseM3u(data.content);
         if (parsed.length === 0) throw new Error('Listede kanal bulunamadı.');
+        const resolvedUrl = payload.url || (payload.server ? `${payload.server.replace(/\/+$/,'')}/get.php?username=${encodeURIComponent(payload.username)}&password=${encodeURIComponent(payload.password)}&type=m3u_plus&output=ts` : '');
+        const listId = 'pl_' + Date.now();
+        const savedLists = JSON.parse(localStorage.getItem('dmtv_playlists') || '[]');
+        const entry = { id: listId, name: label || 'M3U Listem', url: resolvedUrl, count: parsed.length };
+        const updatedLists = [entry, ...savedLists.filter(x => x.url !== resolvedUrl)];
+        localStorage.setItem('dmtv_playlists', JSON.stringify(updatedLists));
+        localStorage.setItem('dmtv_active_pl', listId);
+        localStorage.setItem('dmtv_list_name', entry.name);
         channels = parsed;
         await idbSet('channels', channels);
-        localStorage.setItem('dmtv_list_name', label);
+        await idbSet('pl_' + listId, channels);
         // Auto-favorite Turkish national channels if none yet
         if (favorites.size === 0) {
           channels.filter(c => /turk ulusal|tr ulusal|^ulusal$/i.test(c.group)).slice(0, 40).forEach(c => favorites.add(c.id));
@@ -489,6 +498,67 @@
         statusBanner = { type: 'err', text: err.message || 'Bağlantı hatası' };
         render();
       }
+    }
+
+    async function selectSavedPlaylist(id) {
+      const savedLists = JSON.parse(localStorage.getItem('dmtv_playlists') || '[]');
+      const item = savedLists.find(x => x.id === id);
+      if (!item) return;
+      const cached = await idbGet('pl_' + id);
+      if (Array.isArray(cached) && cached.length > 0) {
+        channels = cached;
+        await idbSet('channels', cached);
+        localStorage.setItem('dmtv_active_pl', id);
+        localStorage.setItem('dmtv_list_name', item.name);
+        statusBanner = { type: 'ok', text: `✓ "${item.name}" listesine geçildi (${cached.length} kanal).` };
+        switchTab('live');
+      } else if (item.url) {
+        await fetchPlaylist({ url: item.url, preferHls: true }, item.name);
+      }
+    }
+
+    async function deleteSavedPlaylist(id) {
+      const savedLists = JSON.parse(localStorage.getItem('dmtv_playlists') || '[]').filter(x => x.id !== id);
+      localStorage.setItem('dmtv_playlists', JSON.stringify(savedLists));
+      if (localStorage.getItem('dmtv_active_pl') === id) {
+        if (savedLists.length > 0) {
+          await selectSavedPlaylist(savedLists[0].id);
+        } else {
+          channels = [];
+          await idbSet('channels', []);
+          localStorage.removeItem('dmtv_active_pl');
+          localStorage.removeItem('dmtv_list_name');
+          render();
+        }
+      } else {
+        render();
+      }
+    }
+
+    function shareM3uUrl(name, url) {
+      if (navigator.share) {
+        navigator.share({ title: 'DM TV — ' + name, text: url }).catch(() => {});
+      } else {
+        copyM3uUrl(url);
+      }
+    }
+
+    function copyM3uUrl(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          statusBanner = { type: 'ok', text: '✓ M3U bağlantısı kopyalandı!' };
+          render();
+        }).catch(() => {});
+      } else {
+        prompt('M3U Bağlantısı:', url);
+      }
+    }
+
+    function openTvRemotePortal() {
+      const ip = (document.getElementById('tvIpField')?.value || localStorage.getItem('dmtv_tv_ip') || '').trim();
+      if (!ip) { statusBanner = { type: 'err', text: 'Lütfen TV / Stick IP adresini girin (örn: 192.168.1.50) veya TV ekranındaki iPhone QR kodunu okutun.' }; render(); return; }
+      localStorage.setItem('dmtv_tv_ip', ip);
+      window.location.href = `http://${ip}:8787/remote`;
     }
 
     function saveFavs() {
@@ -520,9 +590,37 @@
       const bannerHtml = statusBanner.text
         ? `<div class="${statusBanner.type === 'err' ? 'status-err' : 'status-ok'}">${esc(statusBanner.text)}</div>` : '';
 
+      if (currentTab === 'remote') {
+        const savedIp = localStorage.getItem('dmtv_tv_ip') || '';
+        main.innerHTML = `
+          ${bannerHtml}
+          <div class="card" style="border-color:rgba(245,183,0,0.55);">
+            <h2>📱 5 Markalı Gerçek TV Kumandası + iPhone Klavyesi</h2>
+            <p class="muted" style="margin:0 0 12px;">
+              <strong>Samsung SolarCell • LG Magic • Sony Bravia • Fire TV Pro • Philips Ambilight</strong> kumanda modelleri, dokunmatik yüzey, iPhone klavyesiyle TV'de yazı yazma, TV ses kontrolü ve tüm TV uygulamalarını kontrol etme özelliği yerel Wi-Fi üzerinden TV'nize doğrudan bağlanır.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+              <span class="chip active">Samsung</span>
+              <span class="chip">LG Magic</span>
+              <span class="chip">Sony Bravia</span>
+              <span class="chip">Fire TV Pro</span>
+              <span class="chip">Philips Ambilight</span>
+            </div>
+            <label class="muted" style="display:block;margin-bottom:6px;font-weight:700;">TV / Fire TV Stick IP Adresi (Aynı Wi-Fi)</label>
+            <input id="tvIpField" class="field" placeholder="Örn: 192.168.1.50" value="${esc(savedIp)}" />
+            <button class="btn-primary" onclick="openTvRemotePortal()">🚀 5 Markalı Akıllı Kumandayı Aç</button>
+            <p class="muted" style="margin:10px 0 0;font-size:12px;">
+              💡 En hızlı yol: TV'de <strong>DM TV → M3U Ekle</strong> ekranındaki <strong>iPhone &amp; iPad QR Kodunu</strong> kameranızla okutup <em>Ana Ekrana Ekle</em> yapın — hem TV lisansınız otomatik geçer hem 5 markalı kumanda anında açılır!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
       if (currentTab === 'settings' || channels.length === 0) {
         const isPaid = licenseState.status === 'lifetime' || licenseState.status === 'yearly';
-        const listName = localStorage.getItem('dmtv_list_name') || '';
+        const savedLists = JSON.parse(localStorage.getItem('dmtv_playlists') || '[]');
+        const activePl = localStorage.getItem('dmtv_active_pl') || '';
         main.innerHTML = `
           ${bannerHtml}
           <div class="card" style="border-color:${isPaid ? 'rgba(34,197,94,0.55)' : 'rgba(245,183,0,0.55)'};">
@@ -536,15 +634,28 @@
             </div>
           </div>
 
-          ${channels.length > 0 ? `
+          ${savedLists.length > 0 ? `
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <div>
-                <strong>Aktif Liste: ${esc(listName || 'DM TV')}</strong>
-                <div class="muted">${channels.length.toLocaleString('tr-TR')} kanal / içerik yüklü</div>
-              </div>
-              <button class="btn-sec" style="color:#F87171;" onclick="clearPlaylist()">Listeyi Sil</button>
-            </div>
+            <h2 style="margin-bottom:10px;">Kayıtlı M3U Listeleri (${savedLists.length})</h2>
+            ${savedLists.map(pl => {
+              const isAct = pl.id === activePl;
+              return `
+              <div style="background:var(--card);border:1.5px solid ${isAct ? 'var(--gold)' : 'var(--border)'};border-radius:12px;padding:11px;margin-bottom:9px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;" onclick="selectSavedPlaylist('${esc(pl.id)}')">
+                  <div>
+                    <strong>${esc(pl.name)} ${isAct ? '✓' : ''}</strong>
+                    <div class="muted">${(pl.count || 0).toLocaleString('tr-TR')} kanal • ${isAct ? 'Aktif Liste' : 'Geçiş yapmak için dokunun'}</div>
+                  </div>
+                  <span style="background:${isAct ? 'rgba(34,197,94,0.2)' : '#252B42'};color:${isAct ? '#4ADE80' : '#FFF'};padding:5px 10px;border-radius:8px;font-size:12px;font-weight:800;">${isAct ? 'Aktif' : 'Geçiş Yap'}</span>
+                </div>
+                ${pl.url ? `<div style="margin-top:8px;background:#090B12;border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-family:monospace;font-size:11px;color:#CBD5E1;word-break:break-all;">${esc(pl.url)}</div>` : ''}
+                <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;">
+                  ${pl.url ? `<button class="btn-sec" style="padding:6px 10px;font-size:12px;color:var(--gold);" onclick="shareM3uUrl(${JSON.stringify(pl.name).replace(/"/g,'&quot;')}, ${JSON.stringify(pl.url).replace(/"/g,'&quot;')})">📤 Paylaş</button>` : ''}
+                  ${pl.url ? `<button class="btn-sec" style="padding:6px 10px;font-size:12px;" onclick="copyM3uUrl(${JSON.stringify(pl.url).replace(/"/g,'&quot;')})">📋 Kopyala</button>` : ''}
+                  <button class="btn-sec" style="padding:6px 10px;font-size:12px;color:#F87171;" onclick="deleteSavedPlaylist('${esc(pl.id)}')">🗑️ Sil</button>
+                </div>
+              </div>`;
+            }).join('')}
           </div>` : ''}
 
           <div class="card">
