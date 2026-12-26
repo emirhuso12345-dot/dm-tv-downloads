@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DM TV — Hazır Bayi Mesajı</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #080A12; color: #F5F7FC; padding: 18px; }
+    .card { max-width: 560px; margin: 12px auto; background: #131624; border: 1px solid rgba(245,183,0,0.35); border-radius: 18px; padding: 20px; }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    .gold { color: #F5B700; }
+    p { margin: 0 0 14px; color: #9AA3BC; font-size: 13px; }
+    textarea { width: 100%; min-height: 360px; background: #090B12; color: #F5F7FC; border: 1px solid #2A3048; border-radius: 12px; padding: 14px; font-size: 14px; line-height: 1.5; font-family: inherit; }
+    .btns { display: grid; gap: 10px; margin-top: 14px; }
+    a, button { display: block; width: 100%; text-align: center; text-decoration: none; border: none; border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .wa { background: linear-gradient(135deg, #25D366, #128C7E); color: #FFF; }
+    .cp { background: #F5B700; color: #090B12; }
+    .vid { background: #1E2336; color: #FFF; border: 1px solid #303752; }
+    .ok { display: none; margin-top: 10px; text-align: center; color: #4ADE80; font-weight: 700; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1><span class="gold">DM</span> TV — Hazır Bayi Mesajı</h1>
+    <p>Tek dokunuşla kopyalayın veya doğrudan WhatsApp'ta açıp bayiye gönderin.</p>
+    <textarea id="msg" readonly>Merhaba,
+
+Android TV, Fire TV Stick, Mi Box ve Android telefonlar için sıfırdan geliştirdiğimiz yeni nesil medya oynatıcımız DM TV yayında.
+
+Müşterileriniz başka uygulamalara her yıl lisans öderken, DM TV Bayi Programı ile artık her cihaz aktivasyonundan doğrudan siz ek gelir kazanabilirsiniz.
+
+DM TV'yi Diğerlerinden Ayıran Özellikler:
+• TV'yi ve Tüm Uygulamaları Tamamen Telefondan Kontrol: Telefondaki DM TV ile aynı Wi-Fi'deki TV'yi otomatik bulup kumanda etme, Sesli Komut ("TRT 1 aç", "Show TV aç", "Netflix aç", "Sesi aç"), TV'de Oynat (telefondan seç, TV'de açılsın), TV klavyesine telefondan yazı gönderme ve QR kod ile iPhone/Android'den anında kumanda
+• Otomatik Liste Aktarımı: TV'deki QR kod ile telefona kurulduğunda TV'deki yayın listesi telefona şifre yazmadan otomatik geçer
+• Sağda Canlı Kanal Önizleme: Kanalın üzerine gelince sağda yayın anında açılır
+• RAW Yayınlarda Dahili FFmpeg Ses Motoru: Sessiz kanal sorunu yok, çoklu ses ve altyazı seçici dahil
+• Xtream + M3U Girişi & Otomatik Güncelleme (OTA)
+• Bayiye Özel Web Kontrol Paneli: Müşterilerinizin cihaz kodlarını tek tıkla Yıllık / Ömür Boyu aktif edin, kilitleyin ve takip edin
+• Özel Marka (White-Label): İsterseniz %100 kendi logonuz, adınız ve kendi Downloader kodunuzla teslim
+
+Tanıtım Videosu & Bayi Kazanç Hesaplayıcı:
+https://emirhuso12345-dot.github.io/dm-tv-downloads/
+
+30 Saniyede Kendi TV'nizde Ücretsiz Test Edin (7 Gün Deneme):
+• TV / Fire TV Downloader Kodu: 5028443
+• Android Telefon Linki: https://aftv.news/5028443
+
+İnceledikten sonra toptan bayi fiyatları veya kendi markanıza özel kurulum için dönüş yapabilirsiniz. İyi çalışmalar dilerim.</textarea>
+
+    <div class="btns">
+      <button type="button" class="wa" onclick="openWa()">💬 WhatsApp'ta Aç ve Bayiye Gönder</button>
+      <button type="button" class="cp" onclick="copyMsg()">📋 Mesajı Kopyala</button>
+      <a class="vid" href="dm-tv-promo.mp4" download="DM-TV-Tanitim.mp4">🎬 Tanıtım Videosunu Telefona İndir (.MP4)</a>
+    </div>
+    <div id="ok" class="ok">✓ Mesaj kopyalandı!</div>
+  </div>
+  <script>
+    function copyMsg() {
+      const el = document.getElementById('msg');
+      el.select();
+      el.setSelectionRange(0, 99999);
+      if (navigator.clipboard) navigator.clipboard.writeText(el.value);
+      else document.execCommand('copy');
+      document.getElementById('ok').style.display = 'block';
+    }
+    function openWa() {
+      const txt = document.getElementById('msg').value;
+      window.location.href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+    }
+  </script>
+</body>
+</html>
