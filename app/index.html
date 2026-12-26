@@ -197,18 +197,25 @@
   <!-- License Lock Screen -->
   <div id="lockScreen" class="lock-screen">
     <div class="lock-card">
-      <div style="font-size:28px;font-weight:900;margin-bottom:8px;"><span class="gold">DM</span> TV</div>
+      <div style="display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn-sec" style="padding:5px 8px;font-size:11px;" onclick="setWebLang('tr')">🇹🇷 TR</button>
+        <button class="btn-sec" style="padding:5px 8px;font-size:11px;" onclick="setWebLang('de')">🇩🇪 DE</button>
+        <button class="btn-sec" style="padding:5px 8px;font-size:11px;" onclick="setWebLang('it')">🇮🇹 IT</button>
+        <button class="btn-sec" style="padding:5px 8px;font-size:11px;" onclick="setWebLang('fr')">🇫🇷 FR</button>
+        <button class="btn-sec" style="padding:5px 8px;font-size:11px;" onclick="setWebLang('bg')">🇧🇬 BG</button>
+      </div>
+      <img id="lockPromoImg" src="../assets/promo_tr.png" alt="DM TV" style="width:100%;border-radius:12px;margin-bottom:10px;border:1px solid var(--border);" />
       <h2 id="lockTitle" style="margin:0 0 8px;">🔒 7 Günlük Deneme Süreniz Doldu</h2>
-      <p class="muted" style="margin:0;">Devam etmek için aşağıdaki Cihaz Kodunuzu ileterek aktivasyon yaptırın:</p>
+      <p id="lockSub" class="muted" style="margin:0;">Devam etmek için aşağıdaki Cihaz Kodunuzu ileterek aktivasyon yaptırın:</p>
       <div class="lock-code" id="lockCode">DM-0000-0000</div>
       <div class="card" style="background:var(--card);margin-bottom:14px;">
-        <div id="lockPricing" style="font-weight:800;font-size:14px;margin-bottom:4px;">Yıllık Lisans: €6  •  Ömür Boyu Lisans: €15</div>
-        <div id="lockSupport" class="muted" style="font-size:12.5px;">Aktivasyon için WhatsApp: +49 157 3760 1699</div>
+        <div id="lockPricing" style="font-weight:800;font-size:13.5px;margin-bottom:4px;">Aylık: €2,99  •  Yıllık: €14,99  •  Ömür Boyu: €24,99</div>
+        <div id="lockSupport" class="muted" style="font-size:12.5px;">WhatsApp: +49 157 3760 1699  •  emirhuso12345@gmail.com</div>
       </div>
       <button class="btn-primary" onclick="checkLicense(true)" id="recheckBtn">Lisansı Yeniden Kontrol Et</button>
       <a href="https://wa.me/4915737601699" target="_blank" rel="noopener"
          style="display:block;margin-top:10px;padding:12px;border-radius:12px;background:#16A34A;color:#FFF;font-weight:800;text-decoration:none;font-size:14px;">
-        💬 WhatsApp'tan Aktivasyon İste
+        💬 WhatsApp (+49 157 3760 1699)
       </a>
     </div>
   </div>
@@ -220,8 +227,15 @@
       <span><span class="gold">DM</span> TV</span>
     </div>
     <div class="top-actions">
-      <button id="installBtn" class="icon-btn gold-btn" style="display:none;" onclick="installPwa()">📲 Kur</button>
-      <button class="icon-btn" onclick="switchTab('settings')">⚙️ Ayarlar</button>
+      <select id="webLangSel" onchange="setWebLang(this.value)" style="background:var(--card);color:var(--gold);border:1px solid var(--border);border-radius:9px;padding:6px 7px;font-size:12px;font-weight:800;">
+        <option value="tr">🇹🇷 TR</option>
+        <option value="de">🇩🇪 DE</option>
+        <option value="it">🇮🇹 IT</option>
+        <option value="fr">🇫🇷 FR</option>
+        <option value="bg">🇧🇬 BG</option>
+      </select>
+      <button id="installBtn" class="icon-btn gold-btn" style="display:none;" onclick="installPwa()">📲</button>
+      <button class="icon-btn" onclick="switchTab('settings')">⚙️</button>
     </div>
   </header>
 
@@ -281,12 +295,37 @@
     let currentFiltered = [];
     let hlsInstance = null;
     let statusBanner = { type: '', text: '' };
+    const WEB_I18N = {
+      tr: { live:'Canlı', movies:'Film', series:'Dizi', fav:'Favori', rem:'Kumanda', set:'Hesap', price:'Aylık: €2,99 • Yıllık: €14,99 • Ömür Boyu: €24,99', life:'Ömür Boyu Aktif', yr:'Yıllık Aktif', mo:'Aylık Aktif', tr:'Ücretsiz Deneme', days:'gün kaldı', exp:'Deneme Süresi Doldu', blk:'Cihaz Kilitli', lockExp:'🔒 7 Günlük Deneme Süreniz Doldu', lockBlk:'🔒 Cihaz Lisansı Kilitli', lockSub:'Devam etmek için Cihaz Kodunuzu iletin:', recheck:'Lisansı Yeniden Kontrol Et' },
+      de: { live:'Live', movies:'Filme', series:'Serien', fav:'Favoriten', rem:'Fernbed.', set:'Konto', price:'Monatlich: 2,99 € • Jährlich: 14,99 € • Lebenslang: 24,99 €', life:'Lebenslang Aktiv', yr:'Jahresabo Aktiv', mo:'Monatsabo Aktiv', tr:'Kostenloser Test', days:'Tage übrig', exp:'Test abgelaufen', blk:'Gerät gesperrt', lockExp:'🔒 7-Tage-Test abgelaufen', lockBlk:'🔒 Gerät gesperrt', lockSub:'Senden Sie Ihren Gerätecode zur Aktivierung:', recheck:'Lizenz erneut prüfen' },
+      it: { live:'Live', movies:'Film', series:'Serie', fav:'Preferiti', rem:'Telecom.', set:'Account', price:'Mensile: 2,99 € • Annuale: 14,99 € • A vita: 24,99 €', life:'A Vita Attivo', yr:'Annuale Attivo', mo:'Mensile Attivo', tr:'Prova Gratuita', days:'giorni rimasti', exp:'Prova Scaduta', blk:'Bloccato', lockExp:'🔒 Prova di 7 giorni terminata', lockBlk:'🔒 Dispositivo Bloccato', lockSub:'Invia il tuo Codice Dispositivo per attivare:', recheck:'Controlla Licenza' },
+      fr: { live:'Direct', movies:'Films', series:'Séries', fav:'Favoris', rem:'Télécom.', set:'Compte', price:'Mensuel: 2,99 € • Annuel: 14,99 € • À vie: 24,99 €', life:'À Vie Actif', yr:'Annuel Actif', mo:'Mensuel Actif', tr:'Essai Gratuit', days:'jours restants', exp:'Essai Expiré', blk:'Bloqué', lockExp:'🔒 Essai de 7 jours expiré', lockBlk:'🔒 Appareil Bloqué', lockSub:'Envoyez votre Code Appareil pour activer :', recheck:'Revérifier la Licence' },
+      bg: { live:'На живо', movies:'Филми', series:'Сериали', fav:'Любими', rem:'Дистанц.', set:'Акаунт', price:'Месечен: 2,99 € • Годишен: 14,99 € • Завинаги: 24,99 €', life:'Завинаги Активен', yr:'Годишен Активен', mo:'Месечен Активен', tr:'Безплатен Тест', days:'дни остават', exp:'Тестът изтече', blk:'Заключено', lockExp:'🔒 7-дневният тест изтече', lockBlk:'🔒 Устройството е заключено', lockSub:'Изпратете кода на устройството за активация:', recheck:'Провери Лиценза' }
+    };
+    let webLang = localStorage.getItem('dmtv_pwa_lang') || ((navigator.language || 'tr').slice(0,2).toLowerCase());
+    if (!WEB_I18N[webLang]) webLang = 'tr';
+    function setWebLang(l) {
+      if (!WEB_I18N[l]) l = 'tr';
+      webLang = l;
+      localStorage.setItem('dmtv_pwa_lang', l);
+      const sel = document.getElementById('webLangSel'); if (sel) sel.value = l;
+      const w = WEB_I18N[l];
+      const map = { live: w.live, movies: w.movies, series: w.series, favorites: w.fav, remote: w.rem, settings: w.set };
+      document.querySelectorAll('.nav-item').forEach(b => {
+        const sp = b.querySelector('span:last-child');
+        if (sp && map[b.dataset.tab]) sp.textContent = map[b.dataset.tab];
+      });
+      const img = document.getElementById('lockPromoImg'); if (img) img.src = '../assets/promo_' + l + '.png';
+      applyLockUi();
+      render();
+    }
+
     let licenseState = {
       deviceId: getOrCreateDeviceId(),
       status: 'trial',
       daysRemaining: 7,
-      pricingText: 'Yıllık Lisans: €6  •  Ömür Boyu Lisans: €15',
-      supportContact: 'Aktivasyon için WhatsApp: +49 157 3760 1699  •  emirhuso12345@gmail.com'
+      pricingText: 'Aylık: €2,99  •  Yıllık: €14,99  •  Ömür Boyu: €24,99',
+      supportContact: 'WhatsApp: +49 157 3760 1699  •  emirhuso12345@gmail.com'
     };
 
     // --- Stable Device ID (DM-XXXX-XXXX) ---
@@ -357,9 +396,9 @@
         if (rec) {
           if (rec.blocked) { st = 'blocked'; days = 0; }
           else if (rec.plan === 'lifetime') { st = 'lifetime'; days = 9999; }
-          else if (rec.plan === 'yearly' && rec.expiresAt) {
+          else if ((rec.plan === 'monthly' || rec.plan === 'yearly') && rec.expiresAt) {
             const exp = Date.parse(rec.expiresAt);
-            if (exp > now) { st = 'yearly'; days = Math.max(1, Math.ceil((exp - now) / DAY_MS)); }
+            if (exp > now) { st = rec.plan; days = Math.max(1, Math.ceil((exp - now) / DAY_MS)); }
             else { st = 'expired'; days = 0; }
           } else if (rec.trialEndsAt) {
             const te = Date.parse(rec.trialEndsAt);
@@ -383,25 +422,29 @@
     }
 
     function licenseBadgeText() {
+      const w = WEB_I18N[webLang] || WEB_I18N.tr;
       switch (licenseState.status) {
-        case 'lifetime': return 'Ömür Boyu Aktif';
-        case 'yearly': return `Yıllık Aktif • ${licenseState.daysRemaining} gün kaldı`;
-        case 'trial': return `Ücretsiz Deneme • ${licenseState.daysRemaining} gün kaldı`;
-        case 'blocked': return 'Cihaz Kilitli';
-        default: return 'Deneme Süresi Doldu';
+        case 'lifetime': return w.life;
+        case 'yearly': return `${w.yr} • ${licenseState.daysRemaining} ${w.days}`;
+        case 'monthly': return `${w.mo} • ${licenseState.daysRemaining} ${w.days}`;
+        case 'trial': return `${w.tr} • ${licenseState.daysRemaining} ${w.days}`;
+        case 'blocked': return w.blk;
+        default: return w.exp;
       }
     }
 
     function applyLockUi() {
+      const w = WEB_I18N[webLang] || WEB_I18N.tr;
       const locked = licenseState.status === 'expired' || licenseState.status === 'blocked';
       const el = document.getElementById('lockScreen');
       el.style.display = locked ? 'flex' : 'none';
       if (locked) {
-        document.getElementById('lockTitle').textContent = licenseState.status === 'blocked'
-          ? '🔒 Cihaz Lisansı Kilitli' : '🔒 7 Günlük Deneme Süreniz Doldu';
+        document.getElementById('lockTitle').textContent = licenseState.status === 'blocked' ? w.lockBlk : w.lockExp;
+        document.getElementById('lockSub').textContent = w.lockSub;
         document.getElementById('lockCode').textContent = licenseState.deviceId;
-        document.getElementById('lockPricing').textContent = licenseState.pricingText;
+        document.getElementById('lockPricing').textContent = w.price;
         document.getElementById('lockSupport').textContent = licenseState.supportContact;
+        document.getElementById('recheckBtn').textContent = w.recheck;
       }
     }
 
@@ -618,11 +661,14 @@
       }
 
       if (currentTab === 'settings' || channels.length === 0) {
-        const isPaid = licenseState.status === 'lifetime' || licenseState.status === 'yearly';
+        const isPaid = licenseState.status === 'lifetime' || licenseState.status === 'yearly' || licenseState.status === 'monthly';
         const savedLists = JSON.parse(localStorage.getItem('dmtv_playlists') || '[]');
         const activePl = localStorage.getItem('dmtv_active_pl') || '';
         main.innerHTML = `
           ${bannerHtml}
+          <div class="card" style="padding:10px;">
+            <img src="../assets/promo_${webLang}.png" alt="DM TV" style="width:100%;border-radius:12px;display:block;" />
+          </div>
           <div class="card" style="border-color:${isPaid ? 'rgba(34,197,94,0.55)' : 'rgba(245,183,0,0.55)'};">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
               <div>
@@ -836,7 +882,7 @@
       } else {
         currentTab = 'settings';
       }
-      render();
+      setWebLang(webLang);
       checkLicense(false);
     })();
   </script>
