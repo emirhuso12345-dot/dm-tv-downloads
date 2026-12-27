@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T23:03:05.282Z",
+  "updatedAt": "2026-12-27T23:03:07.849Z",
   "trialDays": 7,
   "pricingText": "Aylık: €2,99  •  Yıllık: €14,99  •  Ömür Boyu: €24,99",
   "supportContact": "WhatsApp: +49 157 3760 1699  •  emirhuso12345@gmail.com",
@@ -40,6 +40,13 @@
       "trialEndsAt": "2027-01-03T23:03:02.783Z"
     },
     "DM-PHCL-0001": {
+      "status": "active",
+      "plan": "lifetime",
+      "blocked": false,
+      "expiresAt": null,
+      "trialEndsAt": null
+    },
+    "DM-PHCL-0002": {
       "status": "active",
       "plan": "lifetime",
       "blocked": false,
