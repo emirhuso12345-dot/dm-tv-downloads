@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="DM TV" />
+  <meta name="apple-mobile-web-app-title" content="D&M TV" />
   <meta name="theme-color" content="#080A12" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="../assets/dm_tv_logo.png" />
   <link rel="apple-touch-icon" href="../assets/dm_tv_logo.png" />
-  <title>DM TV — iPhone &amp; Web Uygulaması</title>
+  <title>D&M TV — iPhone &amp; Web Uygulaması</title>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js" defer></script>
   <style>
     :root {
@@ -204,7 +204,7 @@
         <button class="btn-sec" style="padding:5px 8px;font-size:11px;" onclick="setWebLang('fr')">🇫🇷 FR</button>
         <button class="btn-sec" style="padding:5px 8px;font-size:11px;" onclick="setWebLang('bg')">🇧🇬 BG</button>
       </div>
-      <img id="lockPromoImg" src="../assets/promo_tr.png" alt="DM TV" style="width:100%;border-radius:12px;margin-bottom:10px;border:1px solid var(--border);" />
+      <img id="lockPromoImg" src="../assets/promo_tr.png" alt="D&M TV" style="width:100%;border-radius:12px;margin-bottom:10px;border:1px solid var(--border);" />
       <h2 id="lockTitle" style="margin:0 0 8px;">🔒 7 Günlük Deneme Süreniz Doldu</h2>
       <p id="lockSub" class="muted" style="margin:0;">Devam etmek için aşağıdaki Cihaz Kodunuzu ileterek aktivasyon yaptırın:</p>
       <div class="lock-code" id="lockCode">DM-0000-0000</div>
@@ -223,8 +223,8 @@
   <!-- Top Header -->
   <header class="topbar">
     <div class="brand">
-      <img src="../assets/dm_tv_logo.png" alt="DM TV" />
-      <span><span class="gold">DM</span> TV</span>
+      <img src="../assets/dm_tv_logo.png" alt="D&M TV" />
+      <span><span class="gold">D&amp;M</span> TV</span>
     </div>
     <div class="top-actions">
       <select id="webLangSel" onchange="setWebLang(this.value)" style="background:var(--card);color:var(--gold);border:1px solid var(--border);border-radius:9px;padding:6px 7px;font-size:12px;font-weight:800;">
@@ -242,7 +242,7 @@
   <!-- iPhone Safari Install Guide -->
   <div id="iosBanner" class="ios-banner">
     <button class="ios-close" onclick="dismissIosBanner()">✕</button>
-    <strong>📲 iPhone'a Uygulama Gibi Kurun:</strong> Alttaki <strong>Paylaş (↑)</strong> butonuna dokunun → <strong>"Ana Ekrana Ekle"</strong> deyin. DM TV altın ikonuyla tam ekran uygulama olarak açılır!
+    <strong>📲 iPhone'a Uygulama Gibi Kurun:</strong> Alttaki <strong>Paylaş (↑)</strong> butonuna dokunun → <strong>"Ana Ekrana Ekle"</strong> deyin. D&M TV altın ikonuyla tam ekran uygulama olarak açılır!
   </div>
 
   <!-- Main View -->
@@ -580,7 +580,7 @@
 
     function shareM3uUrl(name, url) {
       if (navigator.share) {
-        navigator.share({ title: 'DM TV — ' + name, text: url }).catch(() => {});
+        navigator.share({ title: 'D&M TV — ' + name, text: url }).catch(() => {});
       } else {
         copyM3uUrl(url);
       }
@@ -653,7 +653,7 @@
             <input id="tvIpField" class="field" placeholder="Örn: 192.168.1.50" value="${esc(savedIp)}" />
             <button class="btn-primary" onclick="openTvRemotePortal()">🚀 5 Markalı Akıllı Kumandayı Aç</button>
             <p class="muted" style="margin:10px 0 0;font-size:12px;">
-              💡 En hızlı yol: TV'de <strong>DM TV → M3U Ekle</strong> ekranındaki <strong>iPhone &amp; iPad QR Kodunu</strong> kameranızla okutup <em>Ana Ekrana Ekle</em> yapın — hem TV lisansınız otomatik geçer hem 5 markalı kumanda anında açılır!
+              💡 En hızlı yol: TV'de <strong>D&M TV → M3U Ekle</strong> ekranındaki <strong>iPhone &amp; iPad QR Kodunu</strong> kameranızla okutup <em>Ana Ekrana Ekle</em> yapın — hem TV lisansınız otomatik geçer hem 5 markalı kumanda anında açılır!
             </p>
           </div>
         `;
@@ -667,7 +667,7 @@
         main.innerHTML = `
           ${bannerHtml}
           <div class="card" style="padding:10px;">
-            <img src="../assets/promo_${webLang}.png" alt="DM TV" style="width:100%;border-radius:12px;display:block;" />
+            <img src="../assets/promo_${webLang}.png" alt="D&M TV" style="width:100%;border-radius:12px;display:block;" />
           </div>
           <div class="card" style="border-color:${isPaid ? 'rgba(34,197,94,0.55)' : 'rgba(245,183,0,0.55)'};">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">

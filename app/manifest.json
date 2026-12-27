@@ -1,7 +1,7 @@
 {
-  "name": "DM TV",
-  "short_name": "DM TV",
-  "description": "DM TV — Akıllı Medya Oynatıcı (iPhone, iPad & Web)",
+  "name": "D&M TV",
+  "short_name": "D&M TV",
+  "description": "D&M TV — Akıllı Medya Oynatıcı (iPhone, iPad & Web)",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
