@@ -213,10 +213,13 @@
         <div id="lockSupport" class="muted" style="font-size:12.5px;">WhatsApp: +49 157 3760 1699  •  emirhuso12345@gmail.com</div>
       </div>
       <button class="btn-primary" onclick="checkLicense(true)" id="recheckBtn">Lisansı Yeniden Kontrol Et</button>
-      <a href="https://wa.me/4915737601699" target="_blank" rel="noopener"
-         style="display:block;margin-top:10px;padding:12px;border-radius:12px;background:#16A34A;color:#FFF;font-weight:800;text-decoration:none;font-size:14px;">
-        💬 WhatsApp (+49 157 3760 1699)
-      </a>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn-sec" id="lockCopyBtn" style="flex:1;padding:12px;" onclick="copyDeviceCode()">📋 Kodu Kopyala</button>
+        <a id="lockWaBtn" href="https://wa.me/4915737601699" target="_blank" rel="noopener"
+           style="flex:1.4;display:flex;align-items:center;justify-content:center;padding:12px;border-radius:12px;background:#16A34A;color:#FFF;font-weight:800;text-decoration:none;font-size:13.5px;">
+          💬 WhatsApp ile Gönder
+        </a>
+      </div>
     </div>
   </div>
 
@@ -281,7 +284,8 @@
   <script>
     const LICENSE_API = 'https://api.github.com/repos/emirhuso12345-dot/dm-tv-downloads/contents/licenses.json';
     const LICENSE_FALLBACK = 'https://raw.githubusercontent.com/emirhuso12345-dot/dm-tv-downloads/main/licenses.json';
-    const M3U_PROXY = 'https://dm-tv-lisans-paneli.onrender.com/api/m3u-fetch';
+    const CLOUD_PANEL = 'https://dm-tv-lisans-paneli.onrender.com';
+    const M3U_PROXY = CLOUD_PANEL + '/api/m3u-fetch';
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     let currentTab = 'live';
@@ -296,14 +300,50 @@
     let hlsInstance = null;
     let statusBanner = { type: '', text: '' };
     const WEB_I18N = {
-      tr: { live:'Canlı', movies:'Film', series:'Dizi', fav:'Favori', rem:'Kumanda', set:'Hesap', price:'Aylık: €2,99 • Yıllık: €14,99 • Ömür Boyu: €24,99', life:'Ömür Boyu Aktif', yr:'Yıllık Aktif', mo:'Aylık Aktif', tr:'Ücretsiz Deneme', days:'gün kaldı', exp:'Deneme Süresi Doldu', blk:'Cihaz Kilitli', lockExp:'🔒 7 Günlük Deneme Süreniz Doldu', lockBlk:'🔒 Cihaz Lisansı Kilitli', lockSub:'Devam etmek için Cihaz Kodunuzu iletin:', recheck:'Lisansı Yeniden Kontrol Et' },
-      de: { live:'Live', movies:'Filme', series:'Serien', fav:'Favoriten', rem:'Fernbed.', set:'Konto', price:'Monatlich: 2,99 € • Jährlich: 14,99 € • Lebenslang: 24,99 €', life:'Lebenslang Aktiv', yr:'Jahresabo Aktiv', mo:'Monatsabo Aktiv', tr:'Kostenloser Test', days:'Tage übrig', exp:'Test abgelaufen', blk:'Gerät gesperrt', lockExp:'🔒 7-Tage-Test abgelaufen', lockBlk:'🔒 Gerät gesperrt', lockSub:'Senden Sie Ihren Gerätecode zur Aktivierung:', recheck:'Lizenz erneut prüfen' },
-      it: { live:'Live', movies:'Film', series:'Serie', fav:'Preferiti', rem:'Telecom.', set:'Account', price:'Mensile: 2,99 € • Annuale: 14,99 € • A vita: 24,99 €', life:'A Vita Attivo', yr:'Annuale Attivo', mo:'Mensile Attivo', tr:'Prova Gratuita', days:'giorni rimasti', exp:'Prova Scaduta', blk:'Bloccato', lockExp:'🔒 Prova di 7 giorni terminata', lockBlk:'🔒 Dispositivo Bloccato', lockSub:'Invia il tuo Codice Dispositivo per attivare:', recheck:'Controlla Licenza' },
-      fr: { live:'Direct', movies:'Films', series:'Séries', fav:'Favoris', rem:'Télécom.', set:'Compte', price:'Mensuel: 2,99 € • Annuel: 14,99 € • À vie: 24,99 €', life:'À Vie Actif', yr:'Annuel Actif', mo:'Mensuel Actif', tr:'Essai Gratuit', days:'jours restants', exp:'Essai Expiré', blk:'Bloqué', lockExp:'🔒 Essai de 7 jours expiré', lockBlk:'🔒 Appareil Bloqué', lockSub:'Envoyez votre Code Appareil pour activer :', recheck:'Revérifier la Licence' },
-      bg: { live:'На живо', movies:'Филми', series:'Сериали', fav:'Любими', rem:'Дистанц.', set:'Акаунт', price:'Месечен: 2,99 € • Годишен: 14,99 € • Завинаги: 24,99 €', life:'Завинаги Активен', yr:'Годишен Активен', mo:'Месечен Активен', tr:'Безплатен Тест', days:'дни остават', exp:'Тестът изтече', blk:'Заключено', lockExp:'🔒 7-дневният тест изтече', lockBlk:'🔒 Устройството е заключено', lockSub:'Изпратете кода на устройството за активация:', recheck:'Провери Лиценза' }
+      tr: { live:'Canlı', movies:'Film', series:'Dizi', fav:'Favori', rem:'Kumanda', set:'Hesap', price:'Aylık: €2,99 • Yıllık: €14,99 • Ömür Boyu: €24,99', life:'Ömür Boyu Aktif', yr:'Yıllık Aktif', mo:'Aylık Aktif', tr:'Ücretsiz Deneme', days:'gün kaldı', exp:'Deneme Süresi Doldu', blk:'Cihaz Kilitli', lockExp:'🔒 7 Günlük Deneme Süreniz Doldu', lockBlk:'🔒 Cihaz Lisansı Kilitli', lockSub:'Devam etmek için Cihaz Kodunuzu iletin:', recheck:'Lisansı Yeniden Kontrol Et', copy:'📋 Kodu Kopyala', copied:'Cihaz kodunuz kopyalandı!', waBtn:'💬 WhatsApp ile Gönder', waMsg:'Merhaba, D&M TV lisans aktivasyonu istiyorum. Cihaz Kodum:', linkTvTitle:'📺 Bu Lisansı TV\'ye Aktar (1 Lisans = 1 TV + 2 Telefon)', linkTvPh:'TV Cihaz Kodu (Örn: DM-4829-AF12)', linkTvBtn:'TV\'yi Aç', linkOk:'TV başarıyla aktif edildi! (1/1 TV bağlandı)', linkLim:'Bu lisansın TV hakkı dolu (1/1).', linkNeed:'TV aktarımı için önce aktif paketiniz olmalıdır.', linkErr:'TV aktarılamadı, bağlantıyı kontrol edin.' },
+      de: { live:'Live', movies:'Filme', series:'Serien', fav:'Favoriten', rem:'Fernbed.', set:'Konto', price:'Monatlich: 2,99 € • Jährlich: 14,99 € • Lebenslang: 24,99 €', life:'Lebenslang Aktiv', yr:'Jahresabo Aktiv', mo:'Monatsabo Aktiv', tr:'Kostenloser Test', days:'Tage übrig', exp:'Test abgelaufen', blk:'Gerät gesperrt', lockExp:'🔒 7-Tage-Test abgelaufen', lockBlk:'🔒 Gerät gesperrt', lockSub:'Senden Sie Ihren Gerätecode zur Aktivierung:', recheck:'Lizenz erneut prüfen', copy:'📋 Code kopieren', copied:'Gerätecode kopiert!', waBtn:'💬 Per WhatsApp senden', waMsg:'Hallo, ich möchte meine D&M TV Lizenz aktivieren. Mein Gerätecode:', linkTvTitle:'📺 Lizenz an TV übertragen (1 Lizenz = 1 TV + 2 Handys)', linkTvPh:'TV-Gerätecode (z.B. DM-4829-AF12)', linkTvBtn:'TV aktivieren', linkOk:'TV erfolgreich aktiviert! (1/1 TV verknüpft)', linkLim:'TV-Limit erreicht (1/1).', linkNeed:'Aktive Lizenz erforderlich.', linkErr:'TV-Aktivierung fehlgeschlagen.' },
+      it: { live:'Live', movies:'Film', series:'Serie', fav:'Preferiti', rem:'Telecom.', set:'Account', price:'Mensile: 2,99 € • Annuale: 14,99 € • A vita: 24,99 €', life:'A Vita Attivo', yr:'Annuale Attivo', mo:'Mensile Attivo', tr:'Prova Gratuita', days:'giorni rimasti', exp:'Prova Scaduta', blk:'Bloccato', lockExp:'🔒 Prova di 7 giorni terminata', lockBlk:'🔒 Dispositivo Bloccato', lockSub:'Invia il tuo Codice Dispositivo per attivare:', recheck:'Controlla Licenza', copy:'📋 Copia Codice', copied:'Codice copiato!', waBtn:'💬 Invia via WhatsApp', waMsg:'Ciao, vorrei attivare la mia licenza D&M TV. Il mio Codice Dispositivo:', linkTvTitle:'📺 Attiva TV con questa licenza (1 Licenza = 1 TV + 2 Telefoni)', linkTvPh:'Codice TV (es. DM-4829-AF12)', linkTvBtn:'Attiva TV', linkOk:'TV attivata con successo! (1/1)', linkLim:'Limite TV raggiunto (1/1).', linkNeed:'Serve una licenza attiva.', linkErr:'Attivazione TV fallita.' },
+      fr: { live:'Direct', movies:'Films', series:'Séries', fav:'Favoris', rem:'Télécom.', set:'Compte', price:'Mensuel: 2,99 € • Annuel: 14,99 € • À vie: 24,99 €', life:'À Vie Actif', yr:'Annuel Actif', mo:'Mensuel Actif', tr:'Essai Gratuit', days:'jours restants', exp:'Essai Expiré', blk:'Bloqué', lockExp:'🔒 Essai de 7 jours expiré', lockBlk:'🔒 Appareil Bloqué', lockSub:'Envoyez votre Code Appareil pour activer :', recheck:'Revérifier la Licence', copy:'📋 Copier Code', copied:'Code copié !', waBtn:'💬 Envoyer via WhatsApp', waMsg:'Bonjour, je souhaite activer ma licence D&M TV. Mon Code Appareil :', linkTvTitle:'📺 Activer la TV (1 Licence = 1 TV + 2 Mobiles)', linkTvPh:'Code TV (ex. DM-4829-AF12)', linkTvBtn:'Activer TV', linkOk:'TV activée avec succès ! (1/1)', linkLim:'Limite TV atteinte (1/1).', linkNeed:'Licence active requise.', linkErr:'Échec activation TV.' },
+      bg: { live:'На живо', movies:'Филми', series:'Сериали', fav:'Любими', rem:'Дистанц.', set:'Акаунт', price:'Месечен: 2,99 € • Годишен: 14,99 € • Завинаги: 24,99 €', life:'Завинаги Активен', yr:'Годишен Активен', mo:'Месечен Активен', tr:'Безплатен Тест', days:'дни остават', exp:'Тестът изтече', blk:'Заключено', lockExp:'🔒 7-дневният тест изтече', lockBlk:'🔒 Устройството е заключено', lockSub:'Изпратете кода на устройството за активация:', recheck:'Провери Лиценза', copy:'📋 Копирай', copied:'Кодът е копиран!', waBtn:'💬 Изпрати по WhatsApp', waMsg:'Здравейте, искам да активирам лиценза си за D&M TV. Моят код е:', linkTvTitle:'📺 Активирай ТВ (1 Лиценз = 1 ТВ + 2 Телефона)', linkTvPh:'ТВ Код (напр. DM-4829-AF12)', linkTvBtn:'Активирай ТВ', linkOk:'ТВ е активиран успешно! (1/1)', linkLim:'Лимитът за ТВ е запълнен (1/1).', linkNeed:'Нужен е активен лиценз.', linkErr:'Грешка при активиране на ТВ.' }
     };
     let webLang = localStorage.getItem('dmtv_pwa_lang') || ((navigator.language || 'tr').slice(0,2).toLowerCase());
     if (!WEB_I18N[webLang]) webLang = 'tr';
+    function getWaActivationUrl() {
+      const w = WEB_I18N[webLang] || WEB_I18N.tr;
+      return 'https://wa.me/4915737601699?text=' + encodeURIComponent(w.waMsg + ' ' + licenseState.deviceId);
+    }
+    function copyDeviceCode() {
+      const w = WEB_I18N[webLang] || WEB_I18N.tr;
+      if (navigator.clipboard) navigator.clipboard.writeText(licenseState.deviceId).catch(() => {});
+      setStatus('ok', w.copied);
+    }
+    async function linkRemoteTvFromPwa() {
+      const w = WEB_I18N[webLang] || WEB_I18N.tr;
+      const inp = document.getElementById('pwaTvCode');
+      const tvCode = (inp ? inp.value : '').trim().toUpperCase();
+      if (tvCode.length < 6) { setStatus('err', w.linkTvPh); return; }
+      setStatus('ok', '...');
+      try {
+        const r = await fetch(CLOUD_PANEL + '/api/license/link-tv', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sourceDeviceId: licenseState.deviceId, targetTvDeviceId: tvCode })
+        });
+        const d = await r.json();
+        if (r.ok && d.ok) {
+          if (inp) inp.value = '';
+          setStatus('ok', w.linkOk + ' (' + tvCode + ')');
+        } else if (d.error === 'tv_limit_reached') {
+          setStatus('err', w.linkLim);
+        } else if (d.error === 'not_paid' || d.error === 'secondary_device') {
+          setStatus('err', w.linkNeed);
+        } else {
+          setStatus('err', d.message || w.linkErr);
+        }
+      } catch (e) {
+        setStatus('err', w.linkErr);
+      }
+    }
     function setWebLang(l) {
       if (!WEB_I18N[l]) l = 'tr';
       webLang = l;
@@ -316,6 +356,8 @@
         if (sp && map[b.dataset.tab]) sp.textContent = map[b.dataset.tab];
       });
       const img = document.getElementById('lockPromoImg'); if (img) img.src = '../assets/promo_' + l + '.png';
+      const lcb = document.getElementById('lockCopyBtn'); if (lcb) lcb.textContent = w.copy;
+      const lwa = document.getElementById('lockWaBtn'); if (lwa) { lwa.textContent = w.waBtn; lwa.href = getWaActivationUrl(); }
       applyLockUi();
       render();
     }
@@ -676,7 +718,18 @@
                 <div class="code-box">${esc(licenseState.deviceId)}</div>
                 <div style="font-size:13px;font-weight:800;color:${isPaid ? '#4ADE80' : '#F5B700'};margin-top:2px;">${esc(licenseBadgeText())}</div>
               </div>
-              <button class="btn-sec" onclick="checkLicense(true)">Lisansı Yenile</button>
+              <button class="btn-sec" onclick="checkLicense(true)">${esc((WEB_I18N[webLang]||WEB_I18N.tr).recheck)}</button>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:11px;flex-wrap:wrap;">
+              <button class="btn-sec" style="flex:1;padding:10px;font-size:12.5px;" onclick="copyDeviceCode()">${esc((WEB_I18N[webLang]||WEB_I18N.tr).copy)}</button>
+              <a href="${getWaActivationUrl()}" target="_blank" rel="noopener" style="flex:1.4;display:flex;align-items:center;justify-content:center;padding:10px;border-radius:11px;background:#16A34A;color:#FFF;font-weight:800;text-decoration:none;font-size:12.5px;">${esc((WEB_I18N[webLang]||WEB_I18N.tr).waBtn)}</a>
+            </div>
+            <div style="margin-top:12px;padding:11px;background:var(--card);border:1px solid rgba(245,183,0,0.4);border-radius:12px;">
+              <div style="font-size:12px;font-weight:800;color:var(--gold);margin-bottom:7px;">${esc((WEB_I18N[webLang]||WEB_I18N.tr).linkTvTitle)}</div>
+              <div style="display:flex;gap:8px;">
+                <input id="pwaTvCode" class="field" style="margin:0;flex:1;text-transform:uppercase;font-family:monospace;" placeholder="${esc((WEB_I18N[webLang]||WEB_I18N.tr).linkTvPh)}" />
+                <button class="btn-primary" style="width:auto;padding:0 14px;font-size:13px;" onclick="linkRemoteTvFromPwa()">${esc((WEB_I18N[webLang]||WEB_I18N.tr).linkTvBtn)}</button>
+              </div>
             </div>
           </div>
 
