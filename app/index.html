@@ -419,20 +419,32 @@
       const btn = document.getElementById('recheckBtn');
       if (btn) btn.disabled = true;
       try {
-        let data = null;
+        // 1. Check live Render Cloud Panel status first (instant after QR claim or admin activation!)
+        let liveRec = null;
         try {
-          const r = await fetch(`${LICENSE_API}?t=${Date.now()}`, { headers: { 'Accept': 'application/vnd.github.raw' } });
-          if (r.ok) data = await r.json();
+          const rLive = await fetch(`${CLOUD_PANEL}/api/license/status/${encodeURIComponent(licenseState.deviceId)}?t=${Date.now()}`);
+          if (rLive.ok) {
+            const jLive = await rLive.json();
+            if (jLive && jLive.ok && jLive.found) liveRec = jLive;
+          }
         } catch {}
-        if (!data) {
-          const r2 = await fetch(`${LICENSE_FALLBACK}?t=${Date.now()}`);
-          if (r2.ok) data = await r2.json();
+
+        let data = null;
+        if (!liveRec) {
+          try {
+            const r = await fetch(`${LICENSE_API}?t=${Date.now()}`, { headers: { 'Accept': 'application/vnd.github.raw' } });
+            if (r.ok) data = await r.json();
+          } catch {}
+          if (!data) {
+            const r2 = await fetch(`${LICENSE_FALLBACK}?t=${Date.now()}`);
+            if (r2.ok) data = await r2.json();
+          }
         }
         const now = Date.now();
         const trialDays = (data && Number(data.trialDays)) || 7;
-        const pricing = (data && data.pricingText) || licenseState.pricingText;
-        const support = (data && data.supportContact) || licenseState.supportContact;
-        const rec = data && data.devices && data.devices[licenseState.deviceId];
+        const pricing = (liveRec && liveRec.pricingText) || (data && data.pricingText) || licenseState.pricingText;
+        const support = (liveRec && liveRec.supportContact) || (data && data.supportContact) || licenseState.supportContact;
+        const rec = liveRec || (data && data.devices && data.devices[licenseState.deviceId]);
 
         let st = 'trial', days = trialDays;
         if (rec) {
@@ -922,6 +934,42 @@
       document.getElementById('iosBanner').style.display = 'none';
     }
 
+    // --- Automatic TV -> iPhone License & Playlist Claim via QR (?tvCode=DM-XXXX-XXXX) ---
+    async function tryClaimFromTvQr() {
+      const qp = new URLSearchParams(window.location.search);
+      const urlLang = (qp.get('lang') || '').toLowerCase().slice(0, 2);
+      if (urlLang && WEB_I18N[urlLang]) webLang = urlLang;
+      const tvCode = (qp.get('tvCode') || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      if (!tvCode || tvCode.length < 6) return;
+      try {
+        const r = await fetch(CLOUD_PANEL + '/api/license/claim-phone', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            tvDeviceId: tvCode,
+            phoneDeviceId: licenseState.deviceId,
+            model: 'iPhone/iPad (TV QR)'
+          })
+        });
+        const d = await r.json();
+        if (r.ok && d.ok) {
+          licenseState.status = d.plan;
+          licenseState.daysRemaining = d.daysRemaining || 9999;
+          applyLockUi();
+          const pLbl = d.plan === 'lifetime' ? 'Ömür Boyu' : (d.plan === 'yearly' ? 'Yıllık' : 'Aylık');
+          statusBanner = { type: 'ok', text: `✓ TV (${tvCode}) ${pLbl} paketi otomatik telefonunuza aktarıldı (${d.slot}/${d.maxSlots})!` };
+          // Also auto-load TV's M3U playlist if phone has no channels yet!
+          if (d.tvPlaylistUrl && channels.length === 0 && typeof loadM3uFromUrl === 'function') {
+            try { await loadM3uFromUrl(d.tvPlaylistUrl); } catch {}
+          }
+          render();
+        } else if (d && d.error === 'phone_limit_reached') {
+          statusBanner = { type: 'err', text: d.message };
+          render();
+        }
+      } catch {}
+    }
+
     // --- Boot ---
     (async function init() {
       const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -935,6 +983,7 @@
       } else {
         currentTab = 'settings';
       }
+      await tryClaimFromTvQr();
       setWebLang(webLang);
       checkLicense(false);
     })();
