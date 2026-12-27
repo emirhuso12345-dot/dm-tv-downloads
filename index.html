@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>D&M TV — Smart Media Player &amp; Partner Program</title>
-  <meta name="description" content="D&M TV: Android TV, Fire TV Stick, iPhone &amp; Android Smart Media Player + 5-Brand Smart TV Remote. 7 days free trial." />
+  <meta name="description" content="D&M TV: Samsung TV, LG TV, Android TV, Fire TV Stick, iPhone &amp; Android Smart Media Player + 5-Brand Smart TV Remote. 7 days free trial." />
   <link rel="icon" type="image/png" href="assets/dm_tv_logo.png" />
   <style>
     :root {
@@ -180,6 +180,27 @@
     .feat h3 { margin: 0 0 8px; font-size: 17px; }
     .feat p { margin: 0; font-size: 14px; color: var(--muted); }
 
+    /* Smart TV Setup Grid */
+    .tv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 920px) { .tv-grid { grid-template-columns: 1fr; } }
+    .tv-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tv-card.highlight-tv {
+      border: 1.5px solid rgba(245, 183, 0, 0.55);
+      background: linear-gradient(180deg, rgba(245,183,0,0.10), rgba(19,23,37,0.96));
+    }
+    .tv-steps { list-style: none; padding: 0; margin: 14px 0 18px; display: grid; gap: 10px; font-size: 13.5px; color: #D4DAEB; }
+    .tv-steps li { background: rgba(7, 9, 16, 0.55); border: 1px solid rgba(255,255,255,0.07); border-radius: 11px; padding: 10px 12px; }
+    .msx-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: #080A12; border: 1.5px dashed var(--gold); border-radius: 12px; padding: 10px 13px;
+      margin: 10px 0 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+      font-weight: 800; color: var(--gold); cursor: pointer; word-break: break-all;
+    }
+    .tv-actions { display: grid; gap: 8px; margin-top: 8px; }
+
     /* Demo Box */
     .demo-box {
       background: linear-gradient(135deg, #15192B, #0D101B);
@@ -213,6 +234,7 @@
         <span><span class="gold">D&amp;M</span> TV</span>
       </a>
       <div class="nav-links">
+        <a href="#smarttv" data-i="navSmartTv">Samsung &amp; LG TV</a>
         <a href="#fiyatlar" data-i="navPricing">Fiyatlar</a>
         <a href="#ozellikler" data-i="navFeatures">Özellikler</a>
         <a href="#kazanc" data-i="navPartner">Bayi Kazancı</a>
@@ -232,14 +254,15 @@
     <div class="container">
       <div class="hero-grid">
         <div>
-          <span class="eyebrow" data-i="eyebrow">★ Android TV • Fire TV • Android • iPhone &amp; iPad • 5 Dil</span>
+          <span class="eyebrow" data-i="eyebrow">★ Samsung TV • LG TV • Android TV • Fire TV • iPhone &amp; iPad • 5 Dil</span>
           <h1 data-i="heroTitle">Televizyonun. Akıllı Telefonun. <span class="gold">Tek Bağlantı.</span></h1>
           <p class="hero-sub" data-i="heroSub">
             TV keyfini çıkarın, 5 farklı marka gerçekçi akıllı kumanda ve telefon klavyesiyle TV'nizdeki tüm uygulamaları kolayca yönetin. <strong>7 gün ücretsiz deneyin!</strong>
           </p>
           <div class="hero-actions">
-            <a href="#demo" class="btn btn-gold" data-i="ctaTry">📺 7 Gün Ücretsiz Dene (5028443)</a>
-            <a href="app/" class="btn btn-outline" style="border-color:rgba(245,183,0,0.55);color:var(--gold-light);" data-i="ctaIos">🍎 iPhone / iPad İçin Yükle</a>
+            <a href="#smarttv" class="btn btn-gold" data-i="ctaSmartTv">📺 Samsung &amp; LG TV Kurulumu</a>
+            <a href="https://dm-tv-lisans-paneli.onrender.com/portal" target="_blank" rel="noopener" class="btn btn-outline" style="border-color:rgba(245,183,0,0.55);color:var(--gold-light);" data-i="ctaPortal">🌐 Smart TV M3U Portalı</a>
+            <a href="app/" class="btn btn-outline" data-i="ctaIos">🍎 iPhone / iPad İçin Yükle</a>
             <a href="https://github.com/emirhuso12345-dot/dm-tv-downloads/releases/latest/download/DM-TV.apk" class="btn btn-outline" data-i="ctaApk">📲 Android APK İndir</a>
             <a href="https://wa.me/4915737601699" target="_blank" rel="noopener" class="btn btn-green" data-i="ctaWa">💬 WhatsApp İletişim</a>
           </div>
@@ -270,6 +293,84 @@
       </div>
     </div>
   </header>
+
+  <!-- Samsung, LG & All Smart TVs Setup Guide -->
+  <section id="smarttv">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag" data-i="stTag">Tüm Televizyonlarda Çalışır</div>
+        <h2 data-i="stHead">Samsung, LG &amp; Diğer Akıllı TV'lerde <span class="gold">Nasıl Çalışır?</span></h2>
+        <p class="sec-sub" data-i="stSub">Cihazınız hangi marka olursa olsun 30 saniyede kurun, 7 gün ücretsiz deneyin.</p>
+      </div>
+
+      <div class="tv-grid">
+        <!-- Samsung / LG / Hisense / Philips / Sony via Media Station X -->
+        <div class="tv-card highlight-tv">
+          <div>
+            <span class="price-badge" data-i="st1Badge">Samsung • LG • Hisense • Philips</span>
+            <h3 style="margin:0 0 6px;font-size:21px;" data-i="st1Title">Samsung (Tizen) &amp; LG (webOS) TV</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--muted);" data-i="st1Desc">
+              Ek cihaz almadan doğrudan TV uygulama mağazasındaki ücretsiz <strong>Media Station X</strong> üzerinden çalışır.
+            </p>
+            <ul class="tv-steps">
+              <li data-i="st1S1"><strong>1.</strong> Samsung/LG TV mağazasından ücretsiz <strong>Media Station X</strong> uygulamasını indirin.</li>
+              <li data-i="st1S2"><strong>2.</strong> Uygulamada <strong>Settings → Start Parameter → Setup</strong> bölümüne aşağıdaki adresi yazıp onaylayın:</li>
+              <li data-i="st1S3"><strong>3.</strong> TV'de açılan QR kodu telefonla okutun veya <strong>M3U Portalı</strong> üzerinden listenizi 10 saniyede TV'ye gönderin!</li>
+            </ul>
+            <div class="msx-pill" onclick="copyMsxUrl()" title="Copy">
+              <span>dm-tv-lisans-paneli.onrender.com</span>
+              <span style="font-size:11px;background:rgba(245,183,0,0.18);padding:4px 8px;border-radius:7px;" data-i="copyBtn">KOPYALA</span>
+            </div>
+          </div>
+          <div class="tv-actions">
+            <a href="https://dm-tv-lisans-paneli.onrender.com/portal" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;" data-i="st1Btn">📲 Smart TV M3U Portalını Aç</a>
+          </div>
+        </div>
+
+        <!-- Fire TV Stick & Android TV -->
+        <div class="tv-card">
+          <div>
+            <span class="price-badge" style="background:#16A34A;color:#FFF;" data-i="st2Badge">Android TV • Fire TV Stick • Mi Box</span>
+            <h3 style="margin:0 0 6px;font-size:21px;" data-i="st2Title">Fire TV Stick &amp; Android TV</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--muted);" data-i="st2Desc">
+              Tam yerel D&amp;M TV uygulaması: RAW FFmpeg ses motoru, otomatik güncelleme ve 5 markalı telefon kumandası!
+            </p>
+            <ul class="tv-steps">
+              <li data-i="st2S1"><strong>1.</strong> TV'nizde ücretsiz <strong>Downloader</strong> uygulamasını açın.</li>
+              <li data-i="st2S2"><strong>2.</strong> Adres kutusuna kısa kodumuz <strong>5028443</strong> yazıp <strong>Go</strong> tuşuna basın.</li>
+              <li data-i="st2S3"><strong>3.</strong> D&amp;M TV otomatik iner ve kurulur. 7 gün ücretsiz test anında başlar!</li>
+            </ul>
+            <div class="msx-pill" onclick="copyCode()" title="Copy">
+              <span>Downloader: 5028443</span>
+              <span style="font-size:11px;background:rgba(245,183,0,0.18);padding:4px 8px;border-radius:7px;" data-i="copyBtn">KOPYALA</span>
+            </div>
+          </div>
+          <div class="tv-actions">
+            <a href="https://github.com/emirhuso12345-dot/dm-tv-downloads/releases/latest/download/DM-TV.apk" class="btn btn-outline" style="width:100%;" data-i="ctaApk">📲 Android APK İndir</a>
+          </div>
+        </div>
+
+        <!-- iPhone, iPad & Android Phones -->
+        <div class="tv-card">
+          <div>
+            <span class="price-badge" style="background:#2563EB;color:#FFF;" data-i="st3Badge">iPhone • iPad • Android Telefon</span>
+            <h3 style="margin:0 0 6px;font-size:21px;" data-i="st3Title">Akıllı Telefon &amp; Kumanda</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--muted);" data-i="st3Desc">
+              Tek lisansla 1 TV + 2 telefon dahil! Dışarıda izleyin, evde telefonunuzu gerçek Smart TV kumandasına çevirin.
+            </p>
+            <ul class="tv-steps">
+              <li data-i="st3S1"><strong>1.</strong> <strong>iPhone / iPad:</strong> Safari ile Web Uygulamamızı açıp "Ana Ekrana Ekle" deyin.</li>
+              <li data-i="st3S2"><strong>2.</strong> <strong>Android Telefon:</strong> APK'yı indirin veya TV'deki QR kodu okutarak tek tıkla eşleyin.</li>
+              <li data-i="st3S3"><strong>3.</strong> Telefon lisansınızı tek tıkla TV'nize de aktarabilirsiniz (1 TV + 2 Telefon).</li>
+            </ul>
+          </div>
+          <div class="tv-actions">
+            <a href="app/" class="btn btn-outline" style="width:100%;border-color:rgba(245,183,0,0.5);color:var(--gold-light);" data-i="ctaIos">🍎 iPhone / iPad İçin Yükle</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- 3-Tier Customer Pricing (€2.99 / €14.99 / €24.99) -->
   <section id="fiyatlar">
@@ -437,11 +538,30 @@
   <script>
     const T = {
       tr: {
-        navPricing:'Fiyatlar', navFeatures:'Özellikler', navPartner:'Bayi Kazancı', navDemo:'İndir & Dene',
-        eyebrow:'★ Android TV • Fire TV • Android • iPhone & iPad • 5 Dil',
+        navSmartTv:'Samsung & LG TV', navPricing:'Fiyatlar', navFeatures:'Özellikler', navPartner:'Bayi Kazancı', navDemo:'İndir & Dene',
+        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Dil',
         heroTitle:'Televizyonun. Akıllı Telefonun. <span class="gold">Tek Bağlantı.</span>',
         heroSub:'TV keyfini çıkarın, 5 marka gerçekçi akıllı kumanda ve telefon klavyesiyle TV\'nizdeki tüm uygulamaları kolayca yönetin. <strong>7 gün ücretsiz deneyin!</strong>',
+        ctaSmartTv:'📺 Samsung & LG TV Kurulumu', ctaPortal:'🌐 Smart TV M3U Portalı',
         ctaTry:'📺 7 Gün Ücretsiz Dene (5028443)', ctaIos:'🍎 iPhone / iPad İçin Yükle', ctaApk:'📲 Android APK İndir', ctaWa:'💬 WhatsApp İletişim',
+        stTag:'Tüm Televizyonlarda Çalışır', stHead:'Samsung, LG & Diğer Akıllı TV\'lerde <span class="gold">Nasıl Çalışır?</span>',
+        stSub:'Cihazınız hangi marka olursa olsun 30 saniyede kurun, 7 gün ücretsiz deneyin.',
+        st1Badge:'Samsung • LG • Hisense • Philips', st1Title:'Samsung (Tizen) & LG (webOS) TV',
+        st1Desc:'Ek cihaz almadan doğrudan TV uygulama mağazasındaki ücretsiz <strong>Media Station X</strong> üzerinden çalışır.',
+        st1S1:'<strong>1.</strong> Samsung/LG TV mağazasından ücretsiz <strong>Media Station X</strong> uygulamasını indirin.',
+        st1S2:'<strong>2.</strong> Uygulamada <strong>Settings → Start Parameter → Setup</strong> bölümüne aşağıdaki adresi yazıp onaylayın:',
+        st1S3:'<strong>3.</strong> TV\'de açılan QR kodu telefonla okutun veya <strong>M3U Portalı</strong> üzerinden listenizi 10 saniyede TV\'ye gönderin!',
+        st1Btn:'📲 Smart TV M3U Portalını Aç',
+        st2Badge:'Android TV • Fire TV Stick • Mi Box', st2Title:'Fire TV Stick & Android TV',
+        st2Desc:'Tam yerel D&M TV uygulaması: RAW FFmpeg ses motoru, otomatik güncelleme ve 5 markalı telefon kumandası!',
+        st2S1:'<strong>1.</strong> TV\'nizde ücretsiz <strong>Downloader</strong> uygulamasını açın.',
+        st2S2:'<strong>2.</strong> Adres kutusuna kısa kodumuz <strong>5028443</strong> yazıp <strong>Go</strong> tuşuna basın.',
+        st2S3:'<strong>3.</strong> D&M TV otomatik iner ve kurulur. 7 gün ücretsiz test anında başlar!',
+        st3Badge:'iPhone • iPad • Android Telefon', st3Title:'Akıllı Telefon & Kumanda',
+        st3Desc:'Tek lisansla 1 TV + 2 telefon dahil! Dışarıda izleyin, evde telefonunuzu gerçek Smart TV kumandasına çevirin.',
+        st3S1:'<strong>1.</strong> <strong>iPhone / iPad:</strong> Safari ile Web Uygulamamızı açıp "Ana Ekrana Ekle" deyin.',
+        st3S2:'<strong>2.</strong> <strong>Android Telefon:</strong> APK\'yı indirin veya TV\'deki QR kodu okutarak tek tıkla eşleyin.',
+        st3S3:'<strong>3.</strong> Telefon lisansınızı tek tıkla TV\'nize de aktarabilirsiniz (1 TV + 2 Telefon).',
         promoLabel:'📣 Resmi D&M TV Tanıtım Görseli (TR)', promoDownload:'⬇ Görseli İndir',
         videoTitle:'🎬 <strong>D&M TV Resmi Tanıtım Videosu</strong> (1080p HD)', videoDl:'⬇ Videoyu İndir',
         priceTag:'Şeffaf Lisans Paketleri', priceHead:'7 Gün Ücretsiz Deneyin, <span class="gold">Sonra Paketinizi Seçin</span>',
@@ -463,11 +583,30 @@
         demoTag:'30 Saniyede Kurun', demoHead:'Hemen İndirin, <span class="gold">7 Gün Ücretsiz</span> Deneyin', copyBtn:'KOPYALA'
       },
       de: {
-        navPricing:'Preise', navFeatures:'Funktionen', navPartner:'Partner', navDemo:'Download',
-        eyebrow:'★ Android TV • Fire TV • Android • iPhone & iPad • 5 Sprachen',
+        navSmartTv:'Samsung & LG TV', navPricing:'Preise', navFeatures:'Funktionen', navPartner:'Partner', navDemo:'Download',
+        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Sprachen',
         heroTitle:'Dein Fernseher. Dein Smartphone. <span class="gold">Eine Verbindung.</span>',
         heroSub:'Fernsehen genießen und deinen Smart-TV mit 5 Marken-Fernbedienungen und Smartphone-Tastatur bequem steuern. <strong>7 Tage kostenlos testen!</strong>',
+        ctaSmartTv:'📺 Samsung & LG TV Einrichtung', ctaPortal:'🌐 Smart TV M3U Portal',
         ctaTry:'📺 7 Tage gratis testen (5028443)', ctaIos:'🍎 Für iPhone / iPad installieren', ctaApk:'📲 Android APK laden', ctaWa:'💬 WhatsApp Kontakt',
+        stTag:'Läuft auf allen Smart-TVs', stHead:'So funktioniert es auf <span class="gold">Samsung, LG & Smart-TVs</span>',
+        stSub:'Egal welche TV-Marke Sie nutzen — in 30 Sekunden eingerichtet und 7 Tage kostenlos testen.',
+        st1Badge:'Samsung • LG • Hisense • Philips', st1Title:'Samsung (Tizen) & LG (webOS) TV',
+        st1Desc:'Funktioniert ohne Zusatzgerät direkt über die kostenlose App <strong>Media Station X</strong> aus dem TV App Store.',
+        st1S1:'<strong>1.</strong> Installieren Sie die kostenlose App <strong>Media Station X</strong> im Samsung/LG TV Store.',
+        st1S2:'<strong>2.</strong> Öffnen Sie <strong>Settings → Start Parameter → Setup</strong> und geben Sie diese Adresse ein:',
+        st1S3:'<strong>3.</strong> Scannen Sie den QR-Code auf dem TV oder senden Sie Ihre Liste im <strong>M3U Portal</strong> in 10 Sekunden an den TV!',
+        st1Btn:'📲 Smart TV M3U Portal öffnen',
+        st2Badge:'Android TV • Fire TV Stick • Mi Box', st2Title:'Fire TV Stick & Android TV',
+        st2Desc:'Native D&M TV App: RAW FFmpeg Audio-Engine, automatische Updates und 5 Marken-Fernbedienungen!',
+        st2S1:'<strong>1.</strong> Öffnen Sie die kostenlose <strong>Downloader</strong>-App auf Ihrem TV.',
+        st2S2:'<strong>2.</strong> Geben Sie den Kurzcode <strong>5028443</strong> ein und klicken Sie auf <strong>Go</strong>.',
+        st2S3:'<strong>3.</strong> D&M TV lädt automatisch herunter. 7 Tage Gratis-Test startet sofort!',
+        st3Badge:'iPhone • iPad • Android Smartphone', st3Title:'Smartphone & Fernbedienung',
+        st3Desc:'1 Lizenz = 1 TV + 2 Smartphones inklusive! Unterwegs schauen und zu Hause den TV steuern.',
+        st3S1:'<strong>1.</strong> <strong>iPhone / iPad:</strong> Web-App in Safari öffnen und "Zum Home-Bildschirm" hinzufügen.',
+        st3S2:'<strong>2.</strong> <strong>Android Handy:</strong> APK laden oder TV-QR-Code scannen.',
+        st3S3:'<strong>3.</strong> Übertragen Sie Ihre Handy-Lizenz mit 1 Klick auch auf Ihren TV (1 TV + 2 Handys).',
         promoLabel:'📣 Offizielles D&M TV Werbebild (DE)', promoDownload:'⬇ Bild herunterladen',
         videoTitle:'🎬 <strong>Offizielles D&M TV Video</strong> (1080p HD)', videoDl:'⬇ Video laden',
         priceTag:'Klare Lizenzpakete', priceHead:'7 Tage kostenlos testen, <span class="gold">dann Paket wählen</span>',
@@ -489,11 +628,30 @@
         demoTag:'In 30 Sekunden installiert', demoHead:'Jetzt laden & <span class="gold">7 Tage gratis</span> testen', copyBtn:'KOPIEREN'
       },
       it: {
-        navPricing:'Prezzi', navFeatures:'Funzioni', navPartner:'Partner', navDemo:'Download',
-        eyebrow:'★ Android TV • Fire TV • Android • iPhone & iPad • 5 Lingue',
+        navSmartTv:'Samsung & LG TV', navPricing:'Prezzi', navFeatures:'Funzioni', navPartner:'Partner', navDemo:'Download',
+        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Lingue',
         heroTitle:'La tua TV. Il tuo Smartphone. <span class="gold">Un\'unica Connessione.</span>',
         heroSub:'Goditi la TV e controlla la tua Smart TV con 5 telecomandi realistici e la tastiera dello smartphone. <strong>Prova gratis 7 giorni!</strong>',
+        ctaSmartTv:'📺 Guida Samsung & LG TV', ctaPortal:'🌐 Portale M3U Smart TV',
         ctaTry:'📺 Prova gratis 7 giorni (5028443)', ctaIos:'🍎 Installa su iPhone / iPad', ctaApk:'📲 Scarica APK Android', ctaWa:'💬 Contatto WhatsApp',
+        stTag:'Funziona su Tutte le Smart TV', stHead:'Come funziona su <span class="gold">Samsung, LG & Smart TV</span>',
+        stSub:'Qualunque marca tu abbia, installa in 30 secondi e prova gratis per 7 giorni.',
+        st1Badge:'Samsung • LG • Hisense • Philips', st1Title:'Samsung (Tizen) & LG (webOS) TV',
+        st1Desc:'Funziona senza box esterni tramite l\'app gratuita <strong>Media Station X</strong> dallo store della TV.',
+        st1S1:'<strong>1.</strong> Installa l\'app gratuita <strong>Media Station X</strong> dallo store Samsung/LG TV.',
+        st1S2:'<strong>2.</strong> Vai su <strong>Settings → Start Parameter → Setup</strong> e inserisci questo indirizzo:',
+        st1S3:'<strong>3.</strong> Scansiona il QR sulla TV o usa il <strong>Portale M3U</strong> per inviare la tua lista in 10 secondi!',
+        st1Btn:'📲 Apri Portale M3U Smart TV',
+        st2Badge:'Android TV • Fire TV Stick • Mi Box', st2Title:'Fire TV Stick & Android TV',
+        st2Desc:'App nativa D&M TV: motore audio RAW FFmpeg, aggiornamenti automatici e 5 telecomandi di marca!',
+        st2S1:'<strong>1.</strong> Apri l\'app gratuita <strong>Downloader</strong> sulla TV.',
+        st2S2:'<strong>2.</strong> Inserisci il codice <strong>5028443</strong> e premi <strong>Go</strong>.',
+        st2S3:'<strong>3.</strong> D&M TV si installa subito con 7 giorni di prova gratuita!',
+        st3Badge:'iPhone • iPad • Android', st3Title:'Smartphone & Telecomando',
+        st3Desc:'1 Licenza = 1 TV + 2 Smartphone inclusi! Guarda ovunque e controlla la TV dal telefono.',
+        st3S1:'<strong>1.</strong> <strong>iPhone / iPad:</strong> Apri la Web App in Safari e tocca "Aggiungi a Home".',
+        st3S2:'<strong>2.</strong> <strong>Android:</strong> Scarica l\'APK o scansiona il codice QR sulla TV.',
+        st3S3:'<strong>3.</strong> Trasferisci la licenza dal telefono alla TV in un clic (1 TV + 2 Telefoni).',
         promoLabel:'📣 Immagine Promozionale D&M TV (IT)', promoDownload:'⬇ Scarica Immagine',
         videoTitle:'🎬 <strong>Video Ufficiale D&M TV</strong> (1080p HD)', videoDl:'⬇ Scarica Video',
         priceTag:'Piani Chiari', priceHead:'Prova gratis 7 giorni, <span class="gold">poi scegli il piano</span>',
@@ -515,11 +673,30 @@
         demoTag:'Pronto in 30 secondi', demoHead:'Scarica ora e <span class="gold">prova gratis 7 giorni</span>', copyBtn:'COPIA'
       },
       fr: {
-        navPricing:'Tarifs', navFeatures:'Fonctions', navPartner:'Partenaire', navDemo:'Télécharger',
-        eyebrow:'★ Android TV • Fire TV • Android • iPhone & iPad • 5 Langues',
+        navSmartTv:'Samsung & LG TV', navPricing:'Tarifs', navFeatures:'Fonctions', navPartner:'Partenaire', navDemo:'Télécharger',
+        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Langues',
         heroTitle:'Votre Téléviseur. Votre Smartphone. <span class="gold">Une Connexion.</span>',
         heroSub:'Profitez de la TV et contrôlez votre Smart TV avec 5 télécommandes réalistes et le clavier de votre téléphone. <strong>7 jours d\'essai gratuit !</strong>',
+        ctaSmartTv:'📺 Guide Samsung & LG TV', ctaPortal:'🌐 Portail M3U Smart TV',
         ctaTry:'📺 7 jours gratuits (5028443)', ctaIos:'🍎 Installer sur iPhone / iPad', ctaApk:'📲 Télécharger APK Android', ctaWa:'💬 Contact WhatsApp',
+        stTag:'Compatible Toutes Smart TV', stHead:'Comment ça marche sur <span class="gold">Samsung, LG & Smart TV</span> ?',
+        stSub:'Quelle que soit votre TV, installez en 30 secondes avec 7 jours d\'essai gratuit.',
+        st1Badge:'Samsung • LG • Hisense • Philips', st1Title:'Samsung (Tizen) & LG (webOS) TV',
+        st1Desc:'Fonctionne sans boîtier externe via l\'application gratuite <strong>Media Station X</strong> du store TV.',
+        st1S1:'<strong>1.</strong> Installez l\'app gratuite <strong>Media Station X</strong> depuis le store Samsung/LG TV.',
+        st1S2:'<strong>2.</strong> Ouvrez <strong>Settings → Start Parameter → Setup</strong> et entrez cette adresse :',
+        st1S3:'<strong>3.</strong> Scannez le QR affiché sur la TV ou envoyez votre liste via le <strong>Portail M3U</strong> en 10 secondes !',
+        st1Btn:'📲 Ouvrir le Portail M3U Smart TV',
+        st2Badge:'Android TV • Fire TV Stick • Mi Box', st2Title:'Fire TV Stick & Android TV',
+        st2Desc:'Application native D&M TV : audio RAW FFmpeg, mises à jour automatiques et 5 télécommandes !',
+        st2S1:'<strong>1.</strong> Ouvrez l\'application gratuite <strong>Downloader</strong> sur votre TV.',
+        st2S2:'<strong>2.</strong> Entrez le code <strong>5028443</strong> puis cliquez sur <strong>Go</strong>.',
+        st2S3:'<strong>3.</strong> D&M TV s\'installe automatiquement avec 7 jours d\'essai gratuit !',
+        st3Badge:'iPhone • iPad • Android', st3Title:'Smartphone & Télécommande',
+        st3Desc:'1 Licence = 1 TV + 2 Smartphones inclus ! Regardez partout et pilotez votre TV.',
+        st3S1:'<strong>1.</strong> <strong>iPhone / iPad :</strong> Ouvrez la Web App dans Safari et "Sur l\'écran d\'accueil".',
+        st3S2:'<strong>2.</strong> <strong>Android :</strong> Téléchargez l\'APK ou scannez le QR code sur la TV.',
+        st3S3:'<strong>3.</strong> Transférez votre licence téléphone vers votre TV en 1 clic (1 TV + 2 Téléphones).',
         promoLabel:'📣 Visuel Officiel D&M TV (FR)', promoDownload:'⬇ Télécharger l\'image',
         videoTitle:'🎬 <strong>Vidéo Officielle D&M TV</strong> (1080p HD)', videoDl:'⬇ Télécharger Vidéo',
         priceTag:'Tarifs Transparents', priceHead:'Essayez 7 jours gratuits, <span class="gold">puis choisissez</span>',
@@ -541,11 +718,30 @@
         demoTag:'Installé en 30 secondes', demoHead:'Téléchargez et <span class="gold">essayez 7 jours gratuits</span>', copyBtn:'COPIER'
       },
       bg: {
-        navPricing:'Цени', navFeatures:'Функции', navPartner:'Партньори', navDemo:'Изтегли',
-        eyebrow:'★ Android TV • Fire TV • Android • iPhone & iPad • 5 Езика',
+        navSmartTv:'Samsung & LG TV', navPricing:'Цени', navFeatures:'Функции', navPartner:'Партньори', navDemo:'Изтегли',
+        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Езика',
         heroTitle:'Твоят телевизор. Твоят смартфон. <span class="gold">Една връзка.</span>',
         heroSub:'Наслади се на телевизията и управлявай своя Smart TV с 5 маркови дистанционни и клавиатурата на телефона. <strong>7 дни безплатен тест!</strong>',
+        ctaSmartTv:'📺 Инсталация Samsung & LG TV', ctaPortal:'🌐 Smart TV M3U Портал',
         ctaTry:'📺 7 дни безплатен тест (5028443)', ctaIos:'🍎 Инсталирай за iPhone / iPad', ctaApk:'📲 Изтегли Android APK', ctaWa:'💬 WhatsApp Контакт',
+        stTag:'Работи на всички телевизори', stHead:'Как работи на <span class="gold">Samsung, LG и други Smart TV</span>?',
+        stSub:'Без значение каква марка е телевизорът ви — инсталирайте за 30 секунди с 7 дни безплатен тест.',
+        st1Badge:'Samsung • LG • Hisense • Philips', st1Title:'Samsung (Tizen) & LG (webOS) TV',
+        st1Desc:'Работи без допълнително устройство чрез безплатното приложение <strong>Media Station X</strong> от магазина на ТВ.',
+        st1S1:'<strong>1.</strong> Инсталирайте безплатното <strong>Media Station X</strong> от магазина на Samsung/LG TV.',
+        st1S2:'<strong>2.</strong> Отворете <strong>Settings → Start Parameter → Setup</strong> и въведете този адрес:',
+        st1S3:'<strong>3.</strong> Сканирайте QR кода на телевизора или изпратете списъка си през <strong>M3U Портала</strong> за 10 секунди!',
+        st1Btn:'📲 Отвори Smart TV M3U Портала',
+        st2Badge:'Android TV • Fire TV Stick • Mi Box', st2Title:'Fire TV Stick & Android TV',
+        st2Desc:'Пълно нативно D&M TV приложение: RAW FFmpeg звук, авто-актуализации и 5 маркови дистанционни!',
+        st2S1:'<strong>1.</strong> Отворете безплатното приложение <strong>Downloader</strong> на телевизора.',
+        st2S2:'<strong>2.</strong> Въведете кратък код <strong>5028443</strong> и натиснете <strong>Go</strong>.',
+        st2S3:'<strong>3.</strong> D&M TV се изтегля и инсталира автоматично със 7 дни безплатен тест!',
+        st3Badge:'iPhone • iPad • Android Телефон', st3Title:'Смартфон & Дистанционно',
+        st3Desc:'1 Лиценз = 1 ТВ + 2 телефона включени! Гледайте навсякъде и управлявайте телевизора.',
+        st3S1:'<strong>1.</strong> <strong>iPhone / iPad:</strong> Отворете Web App в Safari и изберете "Добави на начален екран".',
+        st3S2:'<strong>2.</strong> <strong>Android:</strong> Изтеглете APK или сканирайте QR кода от телевизора.',
+        st3S3:'<strong>3.</strong> Прехвърлете лиценза от телефона към телевизора с 1 клик (1 ТВ + 2 Телефона).',
         promoLabel:'📣 Официална рекламна визия D&M TV (BG)', promoDownload:'⬇ Изтегли снимката',
         videoTitle:'🎬 <strong>Официално видео D&M TV</strong> (1080p HD)', videoDl:'⬇ Изтегли видео',
         priceTag:'Ясни лицензни пакети', priceHead:'Тествайте 7 дни безплатно, <span class="gold">после изберете пакет</span>',
@@ -606,6 +802,13 @@
       navigator.clipboard?.writeText('5028443').catch(() => {});
       const t = document.getElementById('toast');
       t.textContent = '5028443 ✓';
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2200);
+    }
+    function copyMsxUrl() {
+      navigator.clipboard?.writeText('dm-tv-lisans-paneli.onrender.com').catch(() => {});
+      const t = document.getElementById('toast');
+      t.textContent = 'dm-tv-lisans-paneli.onrender.com ✓';
       t.style.display = 'block';
       setTimeout(() => t.style.display = 'none', 2200);
     }
