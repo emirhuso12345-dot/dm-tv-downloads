@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T21:03:51.693Z",
+  "updatedAt": "2026-12-27T21:03:54.187Z",
   "trialDays": 7,
   "pricingText": "Aylık: €2,99  •  Yıllık: €14,99  •  Ömür Boyu: €24,99",
   "supportContact": "WhatsApp: +49 157 3760 1699  •  emirhuso12345@gmail.com",
@@ -24,13 +24,6 @@
       "blocked": false,
       "expiresAt": null,
       "trialEndsAt": "2027-01-03T20:24:45.080Z"
-    },
-    "DM-MSX9-0001": {
-      "status": "expired",
-      "plan": "trial",
-      "blocked": false,
-      "expiresAt": null,
-      "trialEndsAt": "2026-12-27T21:03:50.693Z"
     }
   }
 }
