@@ -651,6 +651,17 @@
       }
     }
 
+    function openCloudSmartTvRemote() {
+      const code = (document.getElementById('smartTvCodeField')?.value || localStorage.getItem('dmtv_smart_tv_code') || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      if (code.length < 6) {
+        statusBanner = { type: 'err', text: 'Lütfen Samsung / LG TV ekranında görünen DM-XXXX-XXXX kodunu girin.' };
+        render();
+        return;
+      }
+      localStorage.setItem('dmtv_smart_tv_code', code);
+      window.location.href = `${CLOUD_PANEL}/remote?code=${encodeURIComponent(code)}&lang=${encodeURIComponent(webLang)}`;
+    }
+
     function openTvRemotePortal() {
       const ip = (document.getElementById('tvIpField')?.value || localStorage.getItem('dmtv_tv_ip') || '').trim();
       if (!ip) { statusBanner = { type: 'err', text: 'Lütfen TV / Stick IP adresini girin (örn: 192.168.1.50) veya TV ekranındaki iPhone QR kodunu okutun.' }; render(); return; }
@@ -689,26 +700,26 @@
 
       if (currentTab === 'remote') {
         const savedIp = localStorage.getItem('dmtv_tv_ip') || '';
+        const savedSmartCode = localStorage.getItem('dmtv_smart_tv_code') || '';
         main.innerHTML = `
           ${bannerHtml}
-          <div class="card" style="border-color:rgba(245,183,0,0.55);">
-            <h2>📱 5 Markalı Gerçek TV Kumandası + iPhone Klavyesi</h2>
+          <div class="card" style="border-color:rgba(245,183,0,0.65);">
+            <h2>📺 Samsung &amp; LG Smart TV Kumandası (Bulut)</h2>
             <p class="muted" style="margin:0 0 12px;">
-              <strong>Samsung SolarCell • LG Magic • Sony Bravia • Fire TV Pro • Philips Ambilight</strong> kumanda modelleri, dokunmatik yüzey, iPhone klavyesiyle TV'de yazı yazma, TV ses kontrolü ve tüm TV uygulamalarını kontrol etme özelliği yerel Wi-Fi üzerinden TV'nize doğrudan bağlanır.
+              <strong>Samsung SolarCell • LG Magic • Sony Bravia • Fire TV Pro • Philips Ambilight</strong> kumandası + Touchpad + telefon klavyesiyle TV'de arama ve ses kontrolü — aynı Wi-Fi gerekmeden doğrudan TV kodunla bağlanır!
             </p>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
-              <span class="chip active">Samsung</span>
-              <span class="chip">LG Magic</span>
-              <span class="chip">Sony Bravia</span>
-              <span class="chip">Fire TV Pro</span>
-              <span class="chip">Philips Ambilight</span>
-            </div>
+            <label class="muted" style="display:block;margin-bottom:6px;font-weight:700;">Samsung / LG TV Cihaz Kodu (Örn: DM-9C44-9A1C)</label>
+            <input id="smartTvCodeField" class="field" style="text-transform:uppercase;font-family:monospace;font-weight:900;color:var(--gold);" placeholder="Örn: DM-9C44-9A1C" value="${esc(savedSmartCode)}" />
+            <button class="btn-primary" onclick="openCloudSmartTvRemote()">🎮 5 Markalı Smart TV Kumandasını Aç</button>
+          </div>
+          <div class="card">
+            <h2>🔥 Fire TV Stick &amp; Android TV Kumandası (Yerel Wi-Fi)</h2>
+            <p class="muted" style="margin:0 0 12px;">
+              Fire TV Stick ve Android TV'de yerel Wi-Fi üzerinden TV'deki tüm uygulamaları (Netflix, YouTube vb.) ve sistemi yönetin.
+            </p>
             <label class="muted" style="display:block;margin-bottom:6px;font-weight:700;">TV / Fire TV Stick IP Adresi (Aynı Wi-Fi)</label>
             <input id="tvIpField" class="field" placeholder="Örn: 192.168.1.50" value="${esc(savedIp)}" />
-            <button class="btn-primary" onclick="openTvRemotePortal()">🚀 5 Markalı Akıllı Kumandayı Aç</button>
-            <p class="muted" style="margin:10px 0 0;font-size:12px;">
-              💡 En hızlı yol: TV'de <strong>D&M TV → M3U Ekle</strong> ekranındaki <strong>iPhone &amp; iPad QR Kodunu</strong> kameranızla okutup <em>Ana Ekrana Ekle</em> yapın — hem TV lisansınız otomatik geçer hem 5 markalı kumanda anında açılır!
-            </p>
+            <button class="btn-sec" style="width:100%;padding:12px;" onclick="openTvRemotePortal()">🚀 Yerel Wi-Fi Kumandasını Aç</button>
           </div>
         `;
         return;
@@ -941,6 +952,7 @@
       if (urlLang && WEB_I18N[urlLang]) webLang = urlLang;
       const tvCode = (qp.get('tvCode') || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
       if (!tvCode || tvCode.length < 6) return;
+      localStorage.setItem('dmtv_smart_tv_code', tvCode);
       try {
         const r = await fetch(CLOUD_PANEL + '/api/license/claim-phone', {
           method: 'POST',
