@@ -219,7 +219,7 @@
 
     /* UNOBSTRUCTED CRYSTAL-CLEAR FIREPLACE + GIANT D&M TV SHOWCASE */
     .cinema-stage {
-      position: relative; max-width: 1040px; margin: 0 auto 28px;
+      position: relative; max-width: 960px; margin: 0 auto 24px;
       padding: 2.5px; border-radius: 26px;
       background: linear-gradient(135deg, rgba(255, 232, 140, 0.92), rgba(245, 183, 0, 0.45), rgba(255, 128, 28, 0.78), rgba(255, 232, 140, 0.92));
       animation: borderHalo 4s ease-in-out infinite;
@@ -816,9 +816,9 @@
       <div class="glass-card calc-card">
         <div>
           <div class="calc-toggle">
-            <button type="button" class="plan-tab active" id="tabMonthly" onclick="setCalcMode('monthly')">€2,99 / Ay</button>
-            <button type="button" class="plan-tab" id="tabYearly" onclick="setCalcMode('yearly')">€14,99 / Yıl</button>
-            <button type="button" class="plan-tab" id="tabLifetime" onclick="setCalcMode('lifetime')">€24,99 Ömür Boyu</button>
+            <button type="button" class="plan-tab active" id="tabMonthly" onclick="setCalcMode('monthly')" data-i="tabM">€2,99 / Ay</button>
+            <button type="button" class="plan-tab" id="tabYearly" onclick="setCalcMode('yearly')" data-i="tabY">€14,99 / Yıl</button>
+            <button type="button" class="plan-tab" id="tabLifetime" onclick="setCalcMode('lifetime')" data-i="tabL">€24,99 Ömür Boyu</button>
           </div>
           <div class="slider-label">
             <span data-i="calcCust">Aylık Müşteri Sayısı</span>
@@ -998,6 +998,7 @@
         f6T:'Bulut Lisans Kontrol Paneli', f6P:'Aylık (€2,99), Yıllık (€14,99) veya Ömür Boyu (€24,99) aktivasyonları tek tıkla yönetin.',
         calcTag:'Bayi Kazanç Hesaplayıcı', calcHead:'Bayi Olarak <span class="gold">Her Aktivasyonda Kazanın</span>',
         calcCust:'Aylık Müşteri Sayısı', calcRevM:'Aylık Ciro', calcRevY:'Yıllık Toplam Ciro',
+        tabM:'€2,99 / Ay', tabY:'€14,99 / Yıl', tabL:'€24,99 Ömür Boyu',
         demoTag:'30 Saniyede Kurun', demoHead:'Hemen İndirin, <span class="gold">7 Gün Ücretsiz</span> Deneyin', copyBtn:'KOPYALA'
       },
       de: {
@@ -1045,6 +1046,7 @@
         f6T:'Cloud-Lizenz-Kontrollpanel', f6P:'Monatlich (2,99 €), Jährlich (14,99 €) oder Lebenslang (24,99 €) mit einem Klick aktivieren.',
         calcTag:'Partner-Rechner', calcHead:'Als Partner <span class="gold">bei jeder Aktivierung verdienen</span>',
         calcCust:'Kunden pro Monat', calcRevM:'Monatsumsatz', calcRevY:'Jahresumsatz',
+        tabM:'€2,99 / Monat', tabY:'€14,99 / Jahr', tabL:'€24,99 Lebenslang',
         demoTag:'In 30 Sekunden installiert', demoHead:'Jetzt laden & <span class="gold">7 Tage gratis</span> testen', copyBtn:'KOPIEREN'
       },
       it: {
@@ -1092,6 +1094,7 @@
         f6T:'Pannello Licenze Cloud', f6P:'Attiva Mensile (2,99 €), Annuale (14,99 €) o A vita (24,99 €) in un clic.',
         calcTag:'Calcolatore Partner', calcHead:'Guadagna <span class="gold">su ogni attivazione</span>',
         calcCust:'Clienti al mese', calcRevM:'Ricavo Mensile', calcRevY:'Ricavo Annuale',
+        tabM:'€2,99 / Mese', tabY:'€14,99 / Anno', tabL:'€24,99 A Vita',
         demoTag:'Pronto in 30 secondi', demoHead:'Scarica ora e <span class="gold">prova gratis 7 giorni</span>', copyBtn:'COPIA'
       },
       fr: {
@@ -1139,6 +1142,7 @@
         f6T:'Panneau de Licences Cloud', f6P:'Activez Mensuel (2,99 €), Annuel (14,99 €) ou À vie (24,99 €) en un clic.',
         calcTag:'Calculateur Partenaire', calcHead:'Gagnez <span class="gold">sur chaque activation</span>',
         calcCust:'Clients par mois', calcRevM:'Revenu Mensuel', calcRevY:'Revenu Annuel',
+        tabM:'€2,99 / Mois', tabY:'€14,99 / An', tabL:'€24,99 À Vie',
         demoTag:'Installé en 30 secondes', demoHead:'Téléchargez et <span class="gold">essayez 7 jours gratuits</span>', copyBtn:'COPIER'
       },
       bg: {
@@ -1186,6 +1190,7 @@
         f6T:'Облачен лицензен панел', f6P:'Активирайте Месечен (2,99 €), Годишен (14,99 €) или Завинаги (24,99 €) с 1 клик.',
         calcTag:'Партньорски калкулатор', calcHead:'Печелете <span class="gold">от всяка активация</span>',
         calcCust:'Клиенти на месец', calcRevM:'Месечен оборот', calcRevY:'Годишен оборот',
+        tabM:'€2,99 / Мес.', tabY:'€14,99 / Год.', tabL:'€24,99 Завинаги',
         demoTag:'Инсталация за 30 сек.', demoHead:'Изтеглете и <span class="gold">тествайте 7 дни безплатно</span>', copyBtn:'КОПИРАЙ'
       }
     };
@@ -1201,7 +1206,7 @@
         sub: '7/24 Online • TR / DE / IT / FR / BG',
         ph: 'Sorunuzu yazın (Samsung, Fire TV, Fiyat, Bayi...)',
         waFoot: '💬 WhatsApp ile Hemen Aktivasyon (+49 157 3760 1699)',
-        welcome: 'Merhaba! 👋 Ben **D&M TV 7/24 AI Asistanı**.\nSamsung/LG TV (`tv.dmtvapp.de`), Fire TV (5028443), iPhone kurulumu, fiyatlar (€2,99 / €14,99 / €24,99) veya bayilik hakkında anında sorabilirsiniz!',
+        welcome: 'Merhaba! 👋 Ben **D&M TV 7/24 AI Asistanı**.\nSamsung/LG TV (**tv.dmtvapp.de**), Fire TV (5028443), iPhone kurulumu, fiyatlar (€2,99 / €14,99 / €24,99) veya bayilik hakkında anında sorabilirsiniz!',
         chips: [
           ['📺 Samsung / LG TV', 'Samsung ve LG TV kurulumu nasıl yapılır?'],
           ['🔥 Fire TV (5028443)', 'Fire TV Stick ve Android TV nasıl kurulur?'],
