@@ -3,330 +3,538 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>D&M TV — Smart Media Player &amp; Partner Program</title>
+  <title>D&amp;M TV — Smart Media Player &amp; Partner Program</title>
   <meta name="description" content="D&M TV: Samsung TV, LG TV, Android TV, Fire TV Stick, iPhone &amp; Android Smart Media Player + 5-Brand Smart TV Remote. 7 days free trial." />
   <link rel="icon" type="image/png" href="assets/dm_tv_logo.png" />
   <style>
     :root {
-      --bg: #070910;
-      --bg2: #0E111C;
-      --card: rgba(19, 23, 37, 0.88);
-      --border: rgba(255, 255, 255, 0.09);
+      --bg: #05060B;
+      --glass: rgba(11, 14, 25, 0.72);
+      --glass-strong: rgba(13, 16, 29, 0.86);
+      --border: rgba(255, 215, 102, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.11);
       --gold: #F5B700;
-      --gold-light: #FFD966;
-      --gold-dim: rgba(245, 183, 0, 0.14);
+      --gold-bright: #FFE484;
+      --amber: #FF8A1E;
       --green: #22C55E;
-      --text: #F5F7FC;
-      --muted: #9AA3BC;
+      --green-bright: #4ADE80;
+      --text: #F9FAFF;
+      --muted: #B6C0D8;
     }
+
     * { box-sizing: border-box; scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
     body {
-      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
-      background:
-        radial-gradient(900px 520px at 15% -5%, rgba(245, 183, 0, 0.14), transparent 60%),
-        radial-gradient(800px 500px at 90% 10%, rgba(56, 102, 240, 0.12), transparent 60%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.56;
+      position: relative;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
 
-    /* Navbar */
+    /* =====================================================================
+       FIXED FULL-SCREEN ANIMATED FIREPLACE AMBIENCE + RISING GOLDEN EMBERS
+       ===================================================================== */
+    .bg-stage {
+      position: fixed; inset: 0; z-index: -3; overflow: hidden; pointer-events: none;
+      background: #05060B;
+    }
+    .bg-stage video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.42) saturate(1.28) blur(2.5px);
+      transform: scale(1.04);
+    }
+    .bg-vignette {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 88%, rgba(255, 132, 24, 0.24), transparent 68%),
+        radial-gradient(ellipse 75% 48% at 50% 18%, rgba(245, 183, 0, 0.14), transparent 64%),
+        linear-gradient(180deg, rgba(5, 6, 12, 0.62) 0%, rgba(7, 9, 18, 0.42) 38%, rgba(6, 8, 16, 0.72) 100%);
+      animation: fireBreathe 4.2s ease-in-out infinite;
+    }
+    #emberCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: -1; pointer-events: none; opacity: 0.92;
+    }
+
+    @keyframes fireBreathe {
+      0%, 100% { opacity: 0.92; }
+      50% { opacity: 1; }
+    }
+    @keyframes goldSweep {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 240% 50%; }
+    }
+    @keyframes btnGleam {
+      0%, 62% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+      72% { opacity: 0.85; }
+      100% { transform: translateX(260%) skewX(-24deg); opacity: 0; }
+    }
+    @keyframes borderHalo {
+      0%, 100% { box-shadow: 0 0 36px rgba(245, 183, 0, 0.26), 0 0 85px rgba(255, 125, 20, 0.18), 0 28px 90px rgba(0, 0, 0, 0.82); }
+      50% { box-shadow: 0 0 54px rgba(255, 210, 70, 0.42), 0 0 115px rgba(255, 125, 20, 0.30), 0 28px 90px rgba(0, 0, 0, 0.82); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75); }
+      50% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+
+    /* Radiant Shimmering Metallic Gold Typography */
+    .gold-shimmer {
+      background: linear-gradient(100deg, #FFF6C8 0%, #FFD654 22%, #FFFBE3 44%, #F5B700 66%, #FF9E2C 84%, #FFF6C8 100%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldSweep 5.2s linear infinite;
+      filter: drop-shadow(0 0 22px rgba(245, 183, 0, 0.45));
+    }
+    .gold {
+      background: linear-gradient(100deg, #FFE885, #F5B700, #FFF3B8, #F5B700);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldSweep 6s linear infinite;
+      filter: drop-shadow(0 0 14px rgba(245, 183, 0, 0.38));
+    }
+
+    .glow-divider {
+      height: 1px; max-width: 960px; margin: 0 auto;
+      background: linear-gradient(90deg, transparent, rgba(245, 183, 0, 0.45), rgba(255, 238, 170, 0.92), rgba(245, 183, 0, 0.45), transparent);
+      box-shadow: 0 0 16px rgba(245, 183, 0, 0.45);
+    }
+
+    /* Glass Navbar */
     nav {
-      position: sticky; top: 0; z-index: 50;
-      backdrop-filter: blur(16px);
-      background: rgba(7, 9, 16, 0.88);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 60;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: rgba(7, 9, 17, 0.68);
+      border-bottom: 1px solid rgba(255, 212, 92, 0.22);
+      box-shadow: 0 6px 32px rgba(0, 0, 0, 0.45);
     }
     .nav-inner {
       display: flex; align-items: center; justify-content: space-between;
       min-height: 70px; gap: 12px; flex-wrap: wrap; padding: 8px 0;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px; letter-spacing: 1px; }
-    .brand img { width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(245,183,0,0.45); }
-    .gold { color: var(--gold); }
-    .nav-links { display: flex; gap: 20px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
-    .nav-links a:hover { color: #FFF; }
-    @media (max-width: 900px) { .nav-links { display: none; } }
+    .brand {
+      display: flex; align-items: center; gap: 11px;
+      font-weight: 900; font-size: 23px; letter-spacing: 1px;
+      text-shadow: 0 0 18px rgba(245, 183, 0, 0.4);
+    }
+    .brand img {
+      width: 38px; height: 38px; border-radius: 11px;
+      border: 1.5px solid rgba(255, 216, 98, 0.72);
+      box-shadow: 0 0 18px rgba(245, 183, 0, 0.45);
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 13.5px; font-weight: 700; color: #D4DCF0; }
+    .nav-links a { transition: 0.18s ease; }
+    .nav-links a:hover { color: var(--gold-bright); text-shadow: 0 0 14px rgba(245, 183, 0, 0.65); }
+    @media (max-width: 920px) { .nav-links { display: none; } }
 
     .lang-bar { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
-    .lang-btn {
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
-      color: var(--muted); border-radius: 8px; padding: 6px 9px; font-size: 12px; font-weight: 800; cursor: pointer;
+    .lang-btn, .vlang-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 214, 98, 0.25);
+      color: #DCE3F5; border-radius: 9px; padding: 6px 10px;
+      font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.18s ease;
     }
-    .lang-btn.active { background: var(--gold); color: #090B12; border-color: var(--gold); }
+    .lang-btn:hover, .vlang-btn:hover { border-color: var(--gold-bright); color: #FFF; box-shadow: 0 0 14px rgba(245, 183, 0, 0.35); }
+    .lang-btn.active, .vlang-btn.active {
+      background: linear-gradient(135deg, #FFE27A, #F5B700);
+      color: #090B12; border-color: #FFF0B2;
+      box-shadow: 0 0 18px rgba(245, 183, 0, 0.62);
+    }
 
+    /* Radiant Luminous Buttons */
     .btn {
+      position: relative; overflow: hidden;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 18px; border-radius: 12px; font-weight: 800; font-size: 14px;
-      border: 1px solid transparent; cursor: pointer; transition: 0.18s ease;
+      padding: 13px 20px; border-radius: 14px; font-weight: 800; font-size: 14.2px;
+      border: 1.5px solid transparent; cursor: pointer; transition: 0.2s ease;
     }
-    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
-    .btn-gold { background: linear-gradient(135deg, #F5B700, #E09A00); color: #090B12; box-shadow: 0 10px 30px rgba(245,183,0,0.22); }
-    .btn-outline { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.16); color: #FFF; }
-    .btn-green { background: linear-gradient(135deg, #22C55E, #16A34A); color: #05120A; }
+    .btn::after {
+      content: ""; position: absolute; top: -15%; left: 0; width: 42%; height: 130%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: translateX(-140%) skewX(-24deg); pointer-events: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold {
+      background: linear-gradient(135deg, #FFE47A 0%, #F5B700 52%, #E59400 100%);
+      color: #090B12; border-color: rgba(255, 245, 195, 0.85);
+      box-shadow: 0 0 26px rgba(245, 183, 0, 0.52), 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .btn-gold::after { animation: btnGleam 3.6s ease-in-out infinite; }
+    .btn-gold:hover { box-shadow: 0 0 42px rgba(255, 214, 72, 0.78), 0 14px 36px rgba(0, 0, 0, 0.55); filter: brightness(1.06); }
 
-    /* Hero + Official Promo Card */
-    .hero { padding: 48px 0 42px; }
-    .hero-grid {
-      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px; align-items: center;
-      margin-bottom: 42px;
+    .btn-outline {
+      background: rgba(14, 19, 36, 0.72);
+      backdrop-filter: blur(12px);
+      border-color: rgba(255, 214, 96, 0.42); color: #FFF8DE;
+      box-shadow: 0 0 20px rgba(245, 183, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
-    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } }
+    .btn-outline:hover {
+      background: rgba(245, 183, 0, 0.16); border-color: var(--gold-bright);
+      color: #FFF; box-shadow: 0 0 28px rgba(245, 183, 0, 0.42);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #4ADE80 0%, #22C55E 55%, #16A34A 100%);
+      color: #031509; border-color: rgba(187, 247, 208, 0.85);
+      box-shadow: 0 0 26px rgba(34, 197, 94, 0.48), 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .btn-green::after { animation: btnGleam 4.5s ease-in-out infinite 1.2s; }
+    .btn-green:hover { box-shadow: 0 0 42px rgba(74, 222, 128, 0.74), 0 14px 36px rgba(0, 0, 0, 0.5); }
+
+    /* =====================================================================
+       LUXURY CINEMATIC HERO WITH ANIMATED FIREPLACE + GIANT D&M TV STAGE
+       ===================================================================== */
+    .hero { padding: 34px 0 56px; text-align: center; }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 7px 14px; border-radius: 999px;
-      background: var(--gold-dim); border: 1px solid rgba(245,183,0,0.35);
-      color: var(--gold-light); font-size: 12px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 18px; border-radius: 999px;
+      background: rgba(18, 14, 8, 0.74);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 212, 92, 0.55);
+      color: var(--gold-bright); font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+      box-shadow: 0 0 24px rgba(245, 183, 0, 0.28);
+    }
+    .spark-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--green-bright);
+      animation: pulseDot 1.8s infinite; flex-shrink: 0;
     }
     h1 {
-      font-size: clamp(30px, 4.4vw, 50px); line-height: 1.1; font-weight: 900;
-      margin: 16px 0 14px; letter-spacing: -0.5px;
+      font-size: clamp(32px, 5vw, 58px); line-height: 1.08; font-weight: 900;
+      margin: 18px auto 14px; max-width: 920px; letter-spacing: -0.6px;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.75), 0 0 36px rgba(245, 183, 0, 0.22);
     }
-    .hero-sub { font-size: clamp(15px, 1.8vw, 18px); color: var(--muted); margin: 0 0 24px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    @media (max-width: 880px) { .hero-actions { justify-content: center; } }
+    .hero-sub {
+      font-size: clamp(15.5px, 1.85vw, 19px); color: #DDE4F7;
+      max-width: 780px; margin: 0 auto 24px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+    }
 
-    .promo-frame {
-      background: linear-gradient(145deg, rgba(245,183,0,0.35), rgba(34,197,94,0.2));
+    /* UNOBSTRUCTED CRYSTAL-CLEAR FIREPLACE + GIANT D&M TV SHOWCASE */
+    .cinema-stage {
+      position: relative; max-width: 1040px; margin: 0 auto 28px;
+      padding: 2.5px; border-radius: 26px;
+      background: linear-gradient(135deg, rgba(255, 232, 140, 0.92), rgba(245, 183, 0, 0.45), rgba(255, 128, 28, 0.78), rgba(255, 232, 140, 0.92));
+      animation: borderHalo 4s ease-in-out infinite;
+    }
+    .cinema-inner {
+      position: relative; border-radius: 24px; overflow: hidden; background: #07080F;
+    }
+    .cinema-inner video {
+      display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+    }
+    .stage-badge {
+      position: absolute; display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.5px;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: rgba(8, 10, 18, 0.72); border: 1px solid rgba(255, 214, 98, 0.52); color: #FFF7DA;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55), 0 0 16px rgba(245, 183, 0, 0.25);
+    }
+    .stage-badge.tl { top: 14px; left: 14px; }
+    .stage-badge.tr { top: 14px; right: 14px; }
+    .stage-badge.bc {
+      bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: rgba(16, 11, 5, 0.80); border-color: rgba(255, 186, 48, 0.72);
+      color: var(--gold-bright); white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      .stage-badge { font-size: 10px; padding: 5px 9px; }
+      .stage-badge.tr { display: none; }
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; justify-content: center; margin-bottom: 18px; }
+    .trust-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px;
+      font-size: 13px; font-weight: 700; color: #E2E8F8;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+    .trust-strip span { display: inline-flex; align-items: center; gap: 6px; }
+    .trust-strip b { color: var(--gold-bright); }
+
+    /* Media Showcase Grid (Official 5-Lang Promo Card + 5-Lang Studio Video) */
+    .media-grid {
+      display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 24px; align-items: stretch;
+      margin-top: 44px; text-align: left;
+    }
+    @media (max-width: 920px) { .media-grid { grid-template-columns: 1fr; } }
+    .promo-frame, .video-shell {
+      background: linear-gradient(145deg, rgba(255, 224, 118, 0.65), rgba(245, 183, 0, 0.22), rgba(255, 136, 28, 0.45));
       padding: 2px; border-radius: 22px;
-      box-shadow: 0 28px 80px rgba(0,0,0,0.65);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 36px rgba(245, 183, 0, 0.16);
+      display: flex;
     }
-    .promo-inner { background: #111828; border-radius: 20px; overflow: hidden; }
-    .promo-inner img { width: 100%; display: block; aspect-ratio: 4/3; object-fit: cover; }
-    .promo-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      padding: 11px 16px; background: #0D1220; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted);
-    }
-
-    /* Video Showcase */
-    .video-shell {
-      max-width: 960px; margin: 0 auto;
-      background: linear-gradient(180deg, rgba(245,183,0,0.22), rgba(255,255,255,0.04));
-      padding: 2px; border-radius: 22px;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
-    }
-    .video-inner { background: #0A0C14; border-radius: 20px; overflow: hidden; }
-    .video-inner video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-    .video-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 14px 20px; background: #101422; border-top: 1px solid var(--border);
-      font-size: 13px; color: var(--muted);
-    }
-
-    section { padding: 66px 0; }
-    .sec-head { text-align: center; max-width: 740px; margin: 0 auto 40px; }
-    .sec-tag { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
-    h2 { font-size: clamp(25px, 3.5vw, 38px); font-weight: 900; margin: 10px 0 12px; line-height: 1.15; }
-    .sec-sub { color: var(--muted); font-size: 15.5px; margin: 0; }
-
-    /* 3-Tier Customer Pricing Grid */
-    .pricing3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    @media (max-width: 860px) { .pricing3 { grid-template-columns: 1fr; } }
-    .price-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 28px;
+    .promo-inner, .video-inner {
+      background: rgba(10, 13, 24, 0.90); backdrop-filter: blur(18px);
+      border-radius: 20px; overflow: hidden; width: 100%;
       display: flex; flex-direction: column; justify-content: space-between;
     }
+    .promo-inner img { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: cover; flex: 1; }
+    .video-inner video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; flex: 1; }
+    .promo-bar, .video-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 13px 16px;
+      background: rgba(13, 17, 32, 0.92); border-top: 1px solid rgba(255, 214, 98, 0.2);
+      font-size: 12.8px; color: #CBD5EC;
+    }
+
+    /* Sections & Glassmorphic Luxury Cards */
+    section { padding: 70px 0; }
+    .sec-head { text-align: center; max-width: 760px; margin: 0 auto 42px; }
+    .sec-tag {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(245, 183, 0, 0.14); border: 1px solid rgba(245, 183, 0, 0.45);
+      color: var(--gold-bright); font-size: 11.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+      box-shadow: 0 0 18px rgba(245, 183, 0, 0.22);
+    }
+    h2 {
+      font-size: clamp(26px, 3.8vw, 42px); font-weight: 900; margin: 14px 0 12px; line-height: 1.14;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.72);
+    }
+    .sec-sub { color: #CBD5EC; font-size: 16px; margin: 0; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 190, 0.14);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 224, 118, 0.65);
+      box-shadow: 0 24px 68px rgba(0, 0, 0, 0.68), 0 0 36px rgba(245, 183, 0, 0.22), inset 0 1px 0 rgba(255, 245, 200, 0.25);
+    }
+
+    /* Smart TV Setup Grid */
+    .tv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    @media (max-width: 920px) { .tv-grid { grid-template-columns: 1fr; } }
+    .tv-card { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tv-card.highlight-tv {
+      border: 1.5px solid rgba(255, 214, 88, 0.75);
+      background: linear-gradient(175deg, rgba(245, 183, 0, 0.17), rgba(11, 14, 26, 0.84));
+      box-shadow: 0 22px 66px rgba(0, 0, 0, 0.65), 0 0 40px rgba(245, 183, 0, 0.2);
+    }
+    .tv-steps { list-style: none; padding: 0; margin: 14px 0 18px; display: grid; gap: 10px; font-size: 13.6px; color: #E2E8F8; }
+    .tv-steps li {
+      background: rgba(6, 9, 18, 0.62); border: 1px solid rgba(255, 214, 98, 0.16);
+      border-radius: 12px; padding: 10px 13px;
+    }
+    .msx-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: rgba(5, 7, 14, 0.85); border: 1.5px dashed var(--gold-bright); border-radius: 13px;
+      padding: 11px 14px; margin: 10px 0 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14.5px;
+      font-weight: 900; color: var(--gold-bright); cursor: pointer;
+      box-shadow: 0 0 22px rgba(245, 183, 0, 0.22); transition: 0.18s ease;
+    }
+    .msx-pill:hover { background: rgba(245, 183, 0, 0.14); box-shadow: 0 0 32px rgba(245, 183, 0, 0.42); }
+    .tv-actions { display: grid; gap: 9px; margin-top: 8px; }
+
+    /* 3-Tier Customer Pricing */
+    .pricing3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    @media (max-width: 860px) { .pricing3 { grid-template-columns: 1fr; } }
+    .price-card { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
     .price-card.featured {
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(180deg, rgba(245,183,0,0.12), rgba(19,23,37,0.95));
-      box-shadow: 0 20px 60px rgba(245,183,0,0.12);
+      border: 1.5px solid var(--gold-bright);
+      background: linear-gradient(175deg, rgba(245, 183, 0, 0.22), rgba(14, 17, 32, 0.88));
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.65), 0 0 46px rgba(245, 183, 0, 0.28);
     }
     .price-badge {
       display: inline-block; align-self: flex-start;
-      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 800;
-      background: var(--gold); color: #090B12; margin-bottom: 12px; text-transform: uppercase;
+      padding: 5px 13px; border-radius: 999px; font-size: 11px; font-weight: 900;
+      background: linear-gradient(135deg, #FFE47A, #F5B700); color: #090B12;
+      margin-bottom: 12px; text-transform: uppercase;
+      box-shadow: 0 0 16px rgba(245, 183, 0, 0.42);
     }
-    .price-num { font-size: 40px; font-weight: 900; margin: 8px 0 4px; color: #FFF; }
-    .price-num span { font-size: 14px; font-weight: 600; color: var(--muted); }
-    .check-list { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 9px; font-size: 14px; }
-    .check-list li::before { content: "✓ "; color: var(--green); font-weight: 900; margin-right: 6px; }
+    .price-num {
+      font-size: 44px; font-weight: 900; margin: 8px 0 4px;
+      background: linear-gradient(100deg, #FFFFFF, #FFE999, #F5B700);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 16px rgba(245, 183, 0, 0.35));
+    }
+    .price-num span { font-size: 14px; font-weight: 600; color: var(--muted); -webkit-text-fill-color: var(--muted); }
+    .check-list { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 10px; font-size: 14.2px; color: #ECF0FC; }
+    .check-list li::before { content: "✦ "; color: var(--gold-bright); font-weight: 900; margin-right: 6px; text-shadow: 0 0 10px rgba(245, 183, 0, 0.7); }
+
+    /* Features */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 860px) { .features { grid-template-columns: 1fr; } }
+    .feat { padding: 24px; }
+    .feat-ico {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245, 183, 0, 0.28), rgba(255, 136, 28, 0.16));
+      border: 1px solid rgba(255, 214, 98, 0.55);
+      box-shadow: 0 0 22px rgba(245, 183, 0, 0.3);
+      display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 14px;
+    }
+    .feat h3 { margin: 0 0 8px; font-size: 17.5px; color: #FFF9E6; }
+    .feat p { margin: 0; font-size: 14px; color: var(--muted); }
 
     /* Profit Calculator */
     .calc-card {
-      background: linear-gradient(135deg, rgba(24,29,48,0.92), rgba(13,16,28,0.95));
-      border: 1px solid rgba(245,183,0,0.32);
-      border-radius: 24px; padding: 30px;
+      padding: 32px;
       display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center;
+      border: 1.5px solid rgba(255, 214, 98, 0.48);
+      background: linear-gradient(135deg, rgba(22, 24, 42, 0.82), rgba(10, 12, 24, 0.88));
     }
-    @media (max-width: 860px) { .calc-card { grid-template-columns: 1fr; padding: 20px; } }
+    @media (max-width: 860px) { .calc-card { grid-template-columns: 1fr; padding: 22px; } }
     .calc-toggle { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
     .plan-tab {
       flex: 1; min-width: 130px; padding: 11px 12px; border-radius: 12px;
-      background: #0B0E18; border: 1px solid var(--border); color: var(--muted);
-      font-weight: 800; font-size: 13px; cursor: pointer; text-align: center;
+      background: rgba(7, 9, 18, 0.8); border: 1px solid rgba(255, 214, 98, 0.25); color: #CBD5EC;
+      font-weight: 800; font-size: 13px; cursor: pointer; text-align: center; transition: 0.18s ease;
     }
-    .plan-tab.active { background: var(--gold); color: #090B12; border-color: var(--gold); }
+    .plan-tab.active {
+      background: linear-gradient(135deg, #FFE47A, #F5B700); color: #090B12; border-color: #FFF2BE;
+      box-shadow: 0 0 22px rgba(245, 183, 0, 0.5);
+    }
     .slider-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; font-weight: 700; }
-    .slider-val { font-size: 26px; font-weight: 900; color: var(--gold); }
+    .slider-val { font-size: 30px; font-weight: 900; color: var(--gold-bright); text-shadow: 0 0 18px rgba(245, 183, 0, 0.55); }
     input[type="range"] { width: 100%; accent-color: var(--gold); height: 8px; cursor: pointer; }
     .calc-results { display: grid; gap: 12px; }
-    .res-box { background: rgba(7, 9, 16, 0.72); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
-    .res-box.highlight { border-color: rgba(34,197,94,0.45); background: rgba(16, 42, 28, 0.45); }
-    .res-lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
-    .res-num { font-size: 32px; font-weight: 900; margin-top: 4px; }
-
-    /* Features */
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    @media (max-width: 860px) { .features { grid-template-columns: 1fr; } }
-    .feat { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
-    .feat-ico {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: var(--gold-dim); border: 1px solid rgba(245,183,0,0.3);
-      display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 12px;
+    .res-box {
+      background: rgba(6, 8, 16, 0.78); border: 1px solid rgba(255, 214, 98, 0.26);
+      border-radius: 16px; padding: 16px 18px;
     }
-    .feat h3 { margin: 0 0 8px; font-size: 17px; }
-    .feat p { margin: 0; font-size: 14px; color: var(--muted); }
-
-    /* Smart TV Setup Grid */
-    .tv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    @media (max-width: 920px) { .tv-grid { grid-template-columns: 1fr; } }
-    .tv-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 26px;
-      display: flex; flex-direction: column; justify-content: space-between;
+    .res-box.highlight {
+      border-color: rgba(74, 222, 128, 0.58);
+      background: rgba(14, 44, 28, 0.58);
+      box-shadow: 0 0 26px rgba(34, 197, 94, 0.22);
     }
-    .tv-card.highlight-tv {
-      border: 1.5px solid rgba(245, 183, 0, 0.55);
-      background: linear-gradient(180deg, rgba(245,183,0,0.10), rgba(19,23,37,0.96));
-    }
-    .tv-steps { list-style: none; padding: 0; margin: 14px 0 18px; display: grid; gap: 10px; font-size: 13.5px; color: #D4DAEB; }
-    .tv-steps li { background: rgba(7, 9, 16, 0.55); border: 1px solid rgba(255,255,255,0.07); border-radius: 11px; padding: 10px 12px; }
-    .msx-pill {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      background: #080A12; border: 1.5px dashed var(--gold); border-radius: 12px; padding: 10px 13px;
-      margin: 10px 0 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
-      font-weight: 800; color: var(--gold); cursor: pointer; word-break: break-all;
-    }
-    .tv-actions { display: grid; gap: 8px; margin-top: 8px; }
+    .res-lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; }
+    .res-num { font-size: 34px; font-weight: 900; margin-top: 4px; text-shadow: 0 0 20px rgba(245, 183, 0, 0.38); }
 
     /* Demo Box */
     .demo-box {
-      background: linear-gradient(135deg, #15192B, #0D101B);
-      border: 1.5px solid rgba(245,183,0,0.4);
-      border-radius: 24px; padding: 36px 26px; text-align: center;
-      max-width: 880px; margin: 0 auto;
+      padding: 40px 28px; text-align: center; max-width: 900px; margin: 0 auto;
+      border: 1.5px solid rgba(255, 216, 98, 0.62);
+      background: linear-gradient(145deg, rgba(24, 20, 14, 0.84), rgba(10, 13, 24, 0.90));
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.7), 0 0 48px rgba(245, 183, 0, 0.22);
     }
     .code-display {
       display: inline-flex; align-items: center; gap: 14px;
-      background: #080A12; border: 2px solid var(--gold); border-radius: 16px;
-      padding: 14px 26px; margin: 18px 0;
+      background: rgba(6, 8, 15, 0.92); border: 2px solid var(--gold-bright); border-radius: 18px;
+      padding: 15px 28px; margin: 18px 0;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: clamp(28px, 5vw, 42px); font-weight: 900; color: var(--gold); letter-spacing: 5px;
-      cursor: pointer;
+      font-size: clamp(28px, 5vw, 44px); font-weight: 900; color: var(--gold-bright); letter-spacing: 5px;
+      cursor: pointer; box-shadow: 0 0 34px rgba(245, 183, 0, 0.42); transition: 0.2s ease;
     }
-    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 13px; }
+    .code-display:hover { transform: scale(1.02); box-shadow: 0 0 50px rgba(255, 214, 72, 0.65); }
+
+    footer {
+      border-top: 1px solid rgba(255, 214, 98, 0.22);
+      background: rgba(5, 7, 14, 0.82); backdrop-filter: blur(12px);
+      padding: 28px 0; text-align: center; color: #C2CCE2; font-size: 13.5px;
+    }
     .toast {
-      position: fixed; bottom: 88px; right: 22px; background: #143622;
-      border: 1px solid #22C55E; color: #BBF7D0; padding: 12px 18px;
+      position: fixed; bottom: 88px; right: 22px; background: rgba(16, 56, 34, 0.94);
+      border: 1px solid #4ADE80; color: #DCFCE7; padding: 12px 18px;
       border-radius: 12px; font-weight: 800; font-size: 13px; display: none; z-index: 99;
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.45);
     }
 
-    /* 5-Language Video Selector Pills */
-    .vlang-btn {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
-      color: var(--muted); border-radius: 8px; padding: 5px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer;
-    }
-    .vlang-btn.active { background: var(--gold); color: #090B12; border-color: var(--gold); }
-
-    /* 24/7 5-Language AI Sales & Setup Assistant Widget */
+    /* 24/7 5-Language AI Sales & Setup Assistant Widget (Luminous Luxury Edition) */
     .ai-fab {
       position: fixed; bottom: 20px; right: 20px; z-index: 95;
       display: inline-flex; align-items: center; gap: 10px;
-      padding: 13px 18px; border-radius: 999px;
-      background: linear-gradient(135deg, #161C31, #0C101E);
-      border: 1.5px solid var(--gold); color: #FFF; font-weight: 800; font-size: 14px;
-      cursor: pointer; box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 24px rgba(245,183,0,0.22);
+      padding: 13px 20px; border-radius: 999px;
+      background: linear-gradient(135deg, #1E1A12, #0E1222);
+      border: 1.5px solid var(--gold-bright); color: #FFF8DE; font-weight: 900; font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.7), 0 0 30px rgba(245, 183, 0, 0.42);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .ai-fab:hover { transform: translateY(-2px); box-shadow: 0 18px 46px rgba(0,0,0,0.7), 0 0 32px rgba(245,183,0,0.34); }
+    .ai-fab:hover { transform: translateY(-2px); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75), 0 0 44px rgba(255, 214, 72, 0.65); }
     .ai-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: #22C55E;
-      box-shadow: 0 0 0 4px rgba(34,197,94,0.25); flex-shrink: 0;
+      width: 10px; height: 10px; border-radius: 50%; background: var(--green-bright);
+      animation: pulseDot 1.8s infinite; flex-shrink: 0;
     }
     .ai-win {
       position: fixed; bottom: 84px; right: 20px; z-index: 96;
-      width: min(392px, calc(100vw - 24px)); height: min(560px, calc(100vh - 110px));
-      background: #0D1120; border: 1.5px solid rgba(245,183,0,0.55); border-radius: 22px;
-      box-shadow: 0 26px 80px rgba(0,0,0,0.78);
+      width: min(396px, calc(100vw - 24px)); height: min(566px, calc(100vh - 110px));
+      background: rgba(11, 14, 26, 0.94); backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255, 216, 98, 0.72); border-radius: 22px;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85), 0 0 42px rgba(245, 183, 0, 0.26);
       display: none; flex-direction: column; overflow: hidden;
     }
     .ai-win.open { display: flex; }
     .ai-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 13px 16px; background: linear-gradient(135deg, #161D34, #0F1426);
-      border-bottom: 1px solid var(--border);
+      padding: 13px 16px; background: linear-gradient(135deg, rgba(36, 28, 14, 0.92), rgba(15, 20, 38, 0.96));
+      border-bottom: 1px solid rgba(255, 214, 98, 0.26);
     }
     .ai-head-l { display: flex; align-items: center; gap: 10px; }
-    .ai-head img { width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(245,183,0,0.5); }
-    .ai-title { font-weight: 900; font-size: 14px; color: #FFF; line-height: 1.2; }
+    .ai-head img { width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(255, 216, 98, 0.7); box-shadow: 0 0 12px rgba(245, 183, 0, 0.45); }
+    .ai-title { font-weight: 900; font-size: 14px; color: #FFF8E0; line-height: 1.2; }
     .ai-sub { font-size: 11.5px; color: #86EFAC; font-weight: 700; display: flex; align-items: center; gap: 5px; }
     .ai-close {
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.18);
       color: #FFF; width: 30px; height: 30px; border-radius: 9px; font-size: 15px; font-weight: 800; cursor: pointer;
     }
     .ai-msgs {
       flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
-      background: radial-gradient(500px 260px at 80% 0%, rgba(245,183,0,0.07), transparent 60%), #0A0D18;
+      background: radial-gradient(500px 260px at 80% 0%, rgba(245, 183, 0, 0.10), transparent 60%), rgba(8, 10, 20, 0.9);
     }
-    .ai-b {
-      max-width: 88%; padding: 11px 13px; border-radius: 14px; font-size: 13.3px; line-height: 1.48;
-      word-break: break-word;
-    }
-    .ai-b.bot {
-      align-self: flex-start; background: #161C31; border: 1px solid rgba(245,183,0,0.22);
-      color: #ECF0FB; border-bottom-left-radius: 4px;
-    }
-    .ai-b.usr {
-      align-self: flex-end; background: linear-gradient(135deg, #F5B700, #E09A00);
-      color: #090B12; font-weight: 700; border-bottom-right-radius: 4px;
-    }
-    .ai-b a { color: var(--gold-light); text-decoration: underline; }
+    .ai-b { max-width: 88%; padding: 11px 13px; border-radius: 14px; font-size: 13.3px; line-height: 1.48; word-break: break-word; }
+    .ai-b.bot { align-self: flex-start; background: rgba(22, 28, 48, 0.92); border: 1px solid rgba(255, 214, 98, 0.28); color: #F0F4FF; border-bottom-left-radius: 4px; }
+    .ai-b.usr { align-self: flex-end; background: linear-gradient(135deg, #FFE47A, #F5B700); color: #090B12; font-weight: 800; border-bottom-right-radius: 4px; }
+    .ai-b a { color: var(--gold-bright); text-decoration: underline; }
     .ai-cta {
       display: inline-flex; align-items: center; gap: 6px; margin-top: 9px;
       padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800;
-      background: linear-gradient(135deg, #22C55E, #16A34A); color: #05120A !important; text-decoration: none !important;
+      background: linear-gradient(135deg, #4ADE80, #16A34A); color: #04140A !important; text-decoration: none !important;
     }
-    .ai-cta.gold { background: linear-gradient(135deg, #F5B700, #E09A00); }
+    .ai-cta.gold { background: linear-gradient(135deg, #FFE47A, #F5B700); }
     .ai-chips {
       display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px 6px;
-      background: #0D1120; border-top: 1px solid var(--border); scrollbar-width: none;
+      background: rgba(11, 14, 26, 0.95); border-top: 1px solid rgba(255, 214, 98, 0.18); scrollbar-width: none;
     }
     .ai-chips::-webkit-scrollbar { display: none; }
     .ai-chip {
-      white-space: nowrap; flex-shrink: 0; background: rgba(245,183,0,0.11);
-      border: 1px solid rgba(245,183,0,0.34); color: var(--gold-light);
+      white-space: nowrap; flex-shrink: 0; background: rgba(245, 183, 0, 0.14);
+      border: 1px solid rgba(255, 214, 98, 0.42); color: var(--gold-bright);
       padding: 6px 10px; border-radius: 999px; font-size: 11.8px; font-weight: 700; cursor: pointer;
     }
     .ai-chip:hover { background: var(--gold); color: #090B12; }
-    .ai-form {
-      display: flex; gap: 8px; padding: 10px 12px; background: #0E1324; border-top: 1px solid var(--border);
-    }
+    .ai-form { display: flex; gap: 8px; padding: 10px 12px; background: rgba(13, 17, 32, 0.96); border-top: 1px solid rgba(255, 214, 98, 0.18); }
     .ai-form input {
-      flex: 1; background: #070A13; border: 1px solid rgba(255,255,255,0.14); color: #FFF;
+      flex: 1; background: rgba(6, 8, 16, 0.92); border: 1px solid rgba(255, 214, 98, 0.28); color: #FFF;
       border-radius: 11px; padding: 10px 12px; font-size: 13.5px; outline: none;
     }
-    .ai-form input:focus { border-color: var(--gold); }
-    .ai-send {
-      background: var(--gold); color: #090B12; border: none; border-radius: 11px;
-      padding: 0 14px; font-weight: 900; font-size: 15px; cursor: pointer;
-    }
+    .ai-form input:focus { border-color: var(--gold-bright); box-shadow: 0 0 12px rgba(245, 183, 0, 0.3); }
+    .ai-send { background: linear-gradient(135deg, #FFE47A, #F5B700); color: #090B12; border: none; border-radius: 11px; padding: 0 14px; font-weight: 900; font-size: 15px; cursor: pointer; }
     .ai-wa-foot {
-      display: block; text-align: center; padding: 8px 12px; font-size: 12px; font-weight: 800;
-      background: rgba(34,197,94,0.13); color: #86EFAC; border-top: 1px solid rgba(34,197,94,0.25);
+      display: block; text-align: center; padding: 9px 12px; font-size: 12px; font-weight: 800;
+      background: rgba(34, 197, 94, 0.16); color: #86EFAC; border-top: 1px solid rgba(74, 222, 128, 0.3);
     }
-    .ai-wa-foot:hover { background: rgba(34,197,94,0.24); }
+    .ai-wa-foot:hover { background: rgba(34, 197, 94, 0.28); }
   </style>
 </head>
 <body>
+  <!-- Full-Screen Animated Fireplace & Giant OLED TV Living Room Ambience -->
+  <div class="bg-stage" aria-hidden="true">
+    <video autoplay muted loop playsinline poster="assets/hero-fireplace-poster.jpg">
+      <source src="assets/hero-fireplace-bg.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
+
   <div id="toast" class="toast">✓</div>
 
   <nav>
     <div class="container nav-inner">
       <a href="#" class="brand">
         <img src="assets/dm_tv_logo.png" alt="D&M TV" />
-        <span><span class="gold">D&amp;M</span> TV</span>
+        <span><span class="gold-shimmer">D&amp;M</span> TV</span>
       </a>
       <div class="nav-links">
         <a href="#smarttv" data-i="navSmartTv">Samsung &amp; LG TV</a>
@@ -347,54 +555,74 @@
 
   <header class="hero">
     <div class="container">
-      <div class="hero-grid">
-        <div>
-          <span class="eyebrow" data-i="eyebrow">★ Samsung TV • LG TV • Android TV • Fire TV • iPhone &amp; iPad • 5 Dil</span>
-          <h1 data-i="heroTitle">Televizyonun. Akıllı Telefonun. <span class="gold">Tek Bağlantı.</span></h1>
-          <p class="hero-sub" data-i="heroSub">
-            TV keyfini çıkarın, 5 farklı marka gerçekçi akıllı kumanda ve telefon klavyesiyle TV'nizdeki tüm uygulamaları kolayca yönetin. <strong>7 gün ücretsiz deneyin!</strong>
-          </p>
-          <div class="hero-actions">
-            <a href="#smarttv" class="btn btn-gold" data-i="ctaSmartTv">📺 Samsung &amp; LG TV Kurulumu</a>
-            <a href="https://tv.dmtvapp.de/portal" target="_blank" rel="noopener" class="btn btn-outline" style="border-color:rgba(245,183,0,0.55);color:var(--gold-light);" data-i="ctaPortal">🌐 Smart TV M3U Portalı</a>
-            <a href="app/" class="btn btn-outline" data-i="ctaIos">🍎 iPhone / iPad İçin Yükle</a>
-            <a href="https://github.com/emirhuso12345-dot/dm-tv-downloads/releases/latest/download/DM-TV.apk" class="btn btn-outline" data-i="ctaApk">📲 Android APK İndir</a>
-            <a href="https://wa.me/4915737601699" target="_blank" rel="noopener" class="btn btn-green" data-i="ctaWa">💬 WhatsApp İletişim</a>
-          </div>
-        </div>
+      <span class="eyebrow"><span class="spark-dot"></span><span data-i="eyebrow">★ Samsung TV • LG TV • Android TV • Fire TV • iPhone &amp; iPad • 5 Dil</span></span>
+      <h1 data-i="heroTitle">Televizyonun. Akıllı Telefonun. <span class="gold-shimmer">Tek Bağlantı.</span></h1>
+      <p class="hero-sub" data-i="heroSub">
+        TV keyfini çıkarın, 5 farklı marka gerçekçi akıllı kumanda ve telefon klavyesiyle TV'nizdeki tüm uygulamaları kolayca yönetin. <strong>7 gün ücretsiz deneyin!</strong>
+      </p>
 
-        <!-- Official 5-Language Promo Card (Switches automatically with selected language!) -->
+      <!-- CRYSTAL-CLEAR ANIMATED CRACKLING FIREPLACE + GIANT 85" OLED D&M TV STAGE -->
+      <div class="cinema-stage">
+        <div class="cinema-inner">
+          <video autoplay muted loop playsinline poster="assets/hero-fireplace-poster.jpg">
+            <source src="assets/hero-fireplace-bg.mp4" type="video/mp4" />
+          </video>
+          <div class="stage-badge tl"><span class="spark-dot"></span><span data-i="badgeLive">CANLI • 4K ULTRA HD • RAW SES</span></div>
+          <div class="stage-badge tr" data-i="badgeRem">🎮 5 MARKALI KUMANDA • 5 DİL</div>
+          <div class="stage-badge bc" data-i="badgeAddr">🔥 7 GÜN ÜCRETSİZ • tv.dmtvapp.de</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#smarttv" class="btn btn-gold" data-i="ctaSmartTv">📺 Samsung &amp; LG TV Kurulumu</a>
+        <a href="https://tv.dmtvapp.de/portal" target="_blank" rel="noopener" class="btn btn-outline" data-i="ctaPortal">🌐 Smart TV M3U Portalı</a>
+        <a href="app/" class="btn btn-outline" data-i="ctaIos">🍎 iPhone / iPad İçin Yükle</a>
+        <a href="https://github.com/emirhuso12345-dot/dm-tv-downloads/releases/latest/download/DM-TV.apk" class="btn btn-outline" data-i="ctaApk">📲 Android APK İndir</a>
+        <a href="https://wa.me/4915737601699" target="_blank" rel="noopener" class="btn btn-green" data-i="ctaWa">💬 WhatsApp İletişim</a>
+      </div>
+
+      <div class="trust-strip">
+        <span>✦ <b data-i="ts1">tv.dmtvapp.de</b></span>
+        <span>✦ <b data-i="ts2">1 TV + 2 Telefon Dahil</b></span>
+        <span>✦ <b data-i="ts3">€2,99 / €14,99 / €24,99</b></span>
+        <span>✦ <b data-i="ts4">7/24 5 Dilli AI Asistan</b></span>
+      </div>
+
+      <!-- Official 5-Language Promo Card + 5-Language Studio Video -->
+      <div class="media-grid">
         <div class="promo-frame">
           <div class="promo-inner">
             <img id="promoImg" src="assets/promo_tr.png" alt="D&M TV Official Promo" />
             <div class="promo-bar">
-              <span data-i="promoLabel">📣 Resmi D&M TV Tanıtım Görseli</span>
-              <a id="promoDl" href="assets/promo_tr.png" download="DM-TV-Promo.png" style="color:var(--gold);font-weight:800;" data-i="promoDownload">⬇ Görseli İndir</a>
+              <span data-i="promoLabel">📣 Resmi D&amp;M TV Tanıtım Görseli</span>
+              <a id="promoDl" href="assets/promo_tr.png" download="DM-TV-Promo.png" style="color:var(--gold-bright);font-weight:800;" data-i="promoDownload">⬇ Görseli İndir</a>
             </div>
           </div>
         </div>
-      </div>
 
-      <div id="video" class="video-shell">
-        <div class="video-inner">
-          <video id="promoVideo" controls playsinline preload="metadata" poster="assets/video_poster.jpg">
-            <source id="promoVideoSrc" src="videos/dm-tv-promo-tr.mp4" type="video/mp4" />
-          </video>
-          <div class="video-bar">
-            <span data-i="videoTitle">🎬 <strong>D&amp;M TV Resmi Tanıtım Videosu</strong> (HD • 5 Dil Seslendirme)</span>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="vlang-btn" data-l="tr" onclick="setLang('tr')">🇹🇷 TR</button>
-              <button type="button" class="vlang-btn" data-l="de" onclick="setLang('de')">🇩🇪 DE</button>
-              <button type="button" class="vlang-btn" data-l="it" onclick="setLang('it')">🇮🇹 IT</button>
-              <button type="button" class="vlang-btn" data-l="fr" onclick="setLang('fr')">🇫🇷 FR</button>
-              <button type="button" class="vlang-btn" data-l="bg" onclick="setLang('bg')">🇧🇬 BG</button>
-              <a id="promoVideoDl" href="videos/dm-tv-promo-tr.mp4" download="DM-TV-Promo-TR.mp4" style="color:var(--gold);font-weight:800;margin-left:8px;" data-i="videoDl">⬇ Videoyu İndir</a>
+        <div id="video" class="video-shell">
+          <div class="video-inner">
+            <video id="promoVideo" controls playsinline preload="metadata" poster="assets/hero-fireplace-poster.jpg">
+              <source id="promoVideoSrc" src="videos/dm-tv-promo-tr.mp4" type="video/mp4" />
+            </video>
+            <div class="video-bar">
+              <span data-i="videoTitle">🎬 <strong>D&amp;M TV Resmi Tanıtım Videosu</strong> (HD • 5 Dil)</span>
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <button type="button" class="vlang-btn" data-l="tr" onclick="setLang('tr')">🇹🇷 TR</button>
+                <button type="button" class="vlang-btn" data-l="de" onclick="setLang('de')">🇩🇪 DE</button>
+                <button type="button" class="vlang-btn" data-l="it" onclick="setLang('it')">🇮🇹 IT</button>
+                <button type="button" class="vlang-btn" data-l="fr" onclick="setLang('fr')">🇫🇷 FR</button>
+                <button type="button" class="vlang-btn" data-l="bg" onclick="setLang('bg')">🇧🇬 BG</button>
+                <a id="promoVideoDl" href="videos/dm-tv-promo-tr.mp4" download="DM-TV-Promo-TR.mp4" style="color:var(--gold-bright);font-weight:800;margin-left:6px;" data-i="videoDl">⬇ İndir</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
   </header>
+
+  <div class="glow-divider"></div>
 
   <!-- Samsung, LG & All Smart TVs Setup Guide -->
   <section id="smarttv">
@@ -406,35 +634,33 @@
       </div>
 
       <div class="tv-grid">
-        <!-- Samsung / LG / Hisense / Philips / Sony via Media Station X -->
-        <div class="tv-card highlight-tv">
+        <div class="glass-card tv-card highlight-tv">
           <div>
             <span class="price-badge" data-i="st1Badge">Samsung • LG • Hisense • Philips</span>
-            <h3 style="margin:0 0 6px;font-size:21px;" data-i="st1Title">Samsung (Tizen) &amp; LG (webOS) TV</h3>
+            <h3 style="margin:0 0 6px;font-size:21px;color:#FFF8E2;" data-i="st1Title">Samsung (Tizen) &amp; LG (webOS) TV</h3>
             <p style="margin:0;font-size:13.5px;color:var(--muted);" data-i="st1Desc">
               Ek cihaz almadan doğrudan TV uygulama mağazasındaki ücretsiz <strong>Media Station X</strong> üzerinden çalışır.
             </p>
             <ul class="tv-steps">
               <li data-i="st1S1"><strong>1.</strong> Samsung/LG TV mağazasından ücretsiz <strong>Media Station X</strong> uygulamasını indirin.</li>
-              <li data-i="st1S2"><strong>2.</strong> Uygulamada <strong>Settings → Start Parameter → Setup</strong> bölümüne aşağıdaki adresi yazıp onaylayın:</li>
+              <li data-i="st1S2"><strong>2.</strong> Uygulamada <strong>Settings → Start Parameter → Setup</strong> açın, <strong>🔒 Kilit (HTTPS)</strong> simgesini aktif edip aşağıdaki adresi yazın:</li>
               <li data-i="st1S3"><strong>3.</strong> TV'de açılan QR kodu telefonla okutun veya <strong>M3U Portalı</strong> üzerinden listenizi 10 saniyede TV'ye gönderin!</li>
             </ul>
             <div class="msx-pill" onclick="copyMsxUrl()" title="Copy">
               <span>tv.dmtvapp.de</span>
-              <span style="font-size:11px;background:rgba(245,183,0,0.18);padding:4px 8px;border-radius:7px;" data-i="copyBtn">KOPYALA</span>
+              <span style="font-size:11px;background:rgba(245,183,0,0.22);padding:4px 9px;border-radius:7px;" data-i="copyBtn">KOPYALA</span>
             </div>
           </div>
           <div class="tv-actions">
             <a href="https://tv.dmtvapp.de/portal" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;" data-i="st1Btn">📲 Smart TV M3U Portalını Aç</a>
-            <a href="https://tv.dmtvapp.de/remote" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;border-color:rgba(245,183,0,0.5);color:var(--gold-light);" data-i="st1RemBtn">🎮 5 Markalı TV Kumandasını Aç</a>
+            <a href="https://tv.dmtvapp.de/remote" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;" data-i="st1RemBtn">🎮 5 Markalı TV Kumandasını Aç</a>
           </div>
         </div>
 
-        <!-- Fire TV Stick & Android TV -->
-        <div class="tv-card">
+        <div class="glass-card tv-card">
           <div>
-            <span class="price-badge" style="background:#16A34A;color:#FFF;" data-i="st2Badge">Android TV • Fire TV Stick • Mi Box</span>
-            <h3 style="margin:0 0 6px;font-size:21px;" data-i="st2Title">Fire TV Stick &amp; Android TV</h3>
+            <span class="price-badge" style="background:linear-gradient(135deg,#4ADE80,#16A34A);color:#04150A;" data-i="st2Badge">Android TV • Fire TV Stick • Mi Box</span>
+            <h3 style="margin:0 0 6px;font-size:21px;color:#FFF8E2;" data-i="st2Title">Fire TV Stick &amp; Android TV</h3>
             <p style="margin:0;font-size:13.5px;color:var(--muted);" data-i="st2Desc">
               Tam yerel D&amp;M TV uygulaması: RAW FFmpeg ses motoru, otomatik güncelleme ve 5 markalı telefon kumandası!
             </p>
@@ -445,7 +671,7 @@
             </ul>
             <div class="msx-pill" onclick="copyCode()" title="Copy">
               <span>Downloader: 5028443</span>
-              <span style="font-size:11px;background:rgba(245,183,0,0.18);padding:4px 8px;border-radius:7px;" data-i="copyBtn">KOPYALA</span>
+              <span style="font-size:11px;background:rgba(245,183,0,0.22);padding:4px 9px;border-radius:7px;" data-i="copyBtn">KOPYALA</span>
             </div>
           </div>
           <div class="tv-actions">
@@ -453,11 +679,10 @@
           </div>
         </div>
 
-        <!-- iPhone, iPad & Android Phones -->
-        <div class="tv-card">
+        <div class="glass-card tv-card">
           <div>
-            <span class="price-badge" style="background:#2563EB;color:#FFF;" data-i="st3Badge">iPhone • iPad • Android Telefon</span>
-            <h3 style="margin:0 0 6px;font-size:21px;" data-i="st3Title">Akıllı Telefon &amp; Kumanda</h3>
+            <span class="price-badge" style="background:linear-gradient(135deg,#60A5FA,#2563EB);color:#FFF;" data-i="st3Badge">iPhone • iPad • Android Telefon</span>
+            <h3 style="margin:0 0 6px;font-size:21px;color:#FFF8E2;" data-i="st3Title">Akıllı Telefon &amp; Kumanda</h3>
             <p style="margin:0;font-size:13.5px;color:var(--muted);" data-i="st3Desc">
               Tek lisansla 1 TV + 2 telefon dahil! Dışarıda izleyin, evde telefonunuzu gerçek Smart TV kumandasına çevirin.
             </p>
@@ -468,12 +693,14 @@
             </ul>
           </div>
           <div class="tv-actions">
-            <a href="app/" class="btn btn-outline" style="width:100%;border-color:rgba(245,183,0,0.5);color:var(--gold-light);" data-i="ctaIos">🍎 iPhone / iPad İçin Yükle</a>
+            <a href="app/" class="btn btn-outline" style="width:100%;" data-i="ctaIos">🍎 iPhone / iPad İçin Yükle</a>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <div class="glow-divider"></div>
 
   <!-- 3-Tier Customer Pricing (€2.99 / €14.99 / €24.99) -->
   <section id="fiyatlar">
@@ -481,14 +708,13 @@
       <div class="sec-head">
         <div class="sec-tag" data-i="priceTag">Şeffaf Lisans Paketleri</div>
         <h2 data-i="priceHead">7 Gün Ücretsiz Deneyin, <span class="gold">Sonra Paketinizi Seçin</span></h2>
-        <p class="sec-sub" data-i="priceSub">Her TV lisansı aynı Wi-Fi'deki 2 telefona kadar otomatik paylaşılır. Gizli ücret yok.</p>
+        <p class="sec-sub" data-i="priceSub">Her TV lisansı 2 eşli telefona kadar otomatik paylaşılır. Gizli ücret yok.</p>
       </div>
 
       <div class="pricing3">
-        <!-- Monthly €2.99 -->
-        <div class="price-card">
+        <div class="glass-card price-card">
           <div>
-            <span class="price-badge" style="background:#1F253A;color:#FFF;" data-i="p1Badge">Esnek Başlangıç</span>
+            <span class="price-badge" style="background:rgba(255,255,255,0.14);color:#FFF;" data-i="p1Badge">Esnek Başlangıç</span>
             <h3 style="margin:0;font-size:22px;" data-i="p1Title">Aylık Paket</h3>
             <div class="price-num">€2,99 <span data-i="p1Unit">/ ay</span></div>
             <ul class="check-list">
@@ -501,10 +727,9 @@
           <a href="https://wa.me/4915737601699?text=DM%20TV%20Aylik%202.99%20EUR%20Aktivasyon" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;" data-i="pBtn">💬 WhatsApp'tan Aktif Et</a>
         </div>
 
-        <!-- Yearly €14.99 -->
-        <div class="price-card">
+        <div class="glass-card price-card">
           <div>
-            <span class="price-badge" style="background:#16A34A;color:#FFF;" data-i="p2Badge">En Popüler</span>
+            <span class="price-badge" style="background:linear-gradient(135deg,#4ADE80,#16A34A);color:#04150A;" data-i="p2Badge">En Popüler</span>
             <h3 style="margin:0;font-size:22px;" data-i="p2Title">Yıllık Paket</h3>
             <div class="price-num">€14,99 <span data-i="p2Unit">/ yıl</span></div>
             <ul class="check-list">
@@ -517,8 +742,7 @@
           <a href="https://wa.me/4915737601699?text=DM%20TV%20Yillik%2014.99%20EUR%20Aktivasyon" target="_blank" rel="noopener" class="btn btn-green" style="width:100%;" data-i="pBtn">💬 WhatsApp'tan Aktif Et</a>
         </div>
 
-        <!-- Lifetime €24.99 -->
-        <div class="price-card featured">
+        <div class="glass-card price-card featured">
           <div>
             <span class="price-badge" data-i="p3Badge">En Avantajlı ★</span>
             <h3 style="margin:0;font-size:22px;" data-i="p3Title">Ömür Boyu Sınırsız</h3>
@@ -536,40 +760,42 @@
     </div>
   </section>
 
+  <div class="glow-divider"></div>
+
   <!-- Features -->
   <section id="ozellikler">
     <div class="container">
       <div class="sec-head">
         <div class="sec-tag" data-i="featTag">Premium Teknoloji</div>
-        <h2 data-i="featHead">Neden <span class="gold">D&M TV</span>?</h2>
+        <h2 data-i="featHead">Neden <span class="gold">D&amp;M TV</span>?</h2>
       </div>
       <div class="features">
-        <div class="feat">
+        <div class="glass-card feat">
           <div class="feat-ico">📱</div>
           <h3 data-i="f1T">5 Markalı Gerçekçi TV Kumandası</h3>
           <p data-i="f1P">Samsung, LG Magic, Sony Bravia, Fire TV Pro ve Philips Ambilight tasarımlı dokunmatik kumanda &amp; Touchpad.</p>
         </div>
-        <div class="feat">
+        <div class="glass-card feat">
           <div class="feat-ico">⌨️</div>
           <h3 data-i="f2T">Telefon Klavyesi ile TV'de Yazı</h3>
           <p data-i="f2P">Android ve iPhone klavyenizle YouTube, Netflix ve tüm TV arama kutularında anında yazın.</p>
         </div>
-        <div class="feat">
+        <div class="glass-card feat">
           <div class="feat-ico">🌍</div>
           <h3 data-i="f3T">5 Dil Desteği</h3>
           <p data-i="f3P">Türkçe, Deutsch, Italiano, Français ve Български — tek tıkla tüm uygulama seçilen dile döner.</p>
         </div>
-        <div class="feat">
+        <div class="glass-card feat">
           <div class="feat-ico">🔊</div>
           <h3 data-i="f4T">RAW FFmpeg Ses &amp; TV Ses Kontrolü</h3>
           <p data-i="f4P">Diğer uygulamalarda sessiz açılan RAW yayınlarda kristal netliğinde ses ve telefondan ses açma/kısma.</p>
         </div>
-        <div class="feat">
+        <div class="glass-card feat">
           <div class="feat-ico">📲</div>
           <h3 data-i="f5T">TV'deki Tüm Uygulamaları Yönet</h3>
           <p data-i="f5P">YouTube, Netflix, Prime Video, Disney+ ve kurulu tüm TV uygulamalarını tek ekrandan açın ve kontrol edin.</p>
         </div>
-        <div class="feat">
+        <div class="glass-card feat">
           <div class="feat-ico">🖥️</div>
           <h3 data-i="f6T">Bayilere Özel Bulut Lisans Paneli</h3>
           <p data-i="f6P">Aylık (€2,99), Yıllık (€14,99) veya Ömür Boyu (€24,99) aktivasyonları tek tıkla yönetin.</p>
@@ -578,6 +804,8 @@
     </div>
   </section>
 
+  <div class="glow-divider"></div>
+
   <!-- Reseller Profit Calculator -->
   <section id="kazanc">
     <div class="container">
@@ -585,7 +813,7 @@
         <div class="sec-tag" data-i="calcTag">Bayi Kazanç Hesaplayıcı</div>
         <h2 data-i="calcHead">Bayi Olarak <span class="gold">Her Aktivasyonda Kazanın</span></h2>
       </div>
-      <div class="calc-card">
+      <div class="glass-card calc-card">
         <div>
           <div class="calc-toggle">
             <button type="button" class="plan-tab active" id="tabMonthly" onclick="setCalcMode('monthly')">€2,99 / Ay</button>
@@ -601,7 +829,7 @@
         <div class="calc-results">
           <div class="res-box">
             <div class="res-lbl" data-i="calcRevM">Aylık Ciro</div>
-            <div class="res-num" style="color:var(--gold);" id="monthlyProfit">€149,50</div>
+            <div class="res-num" style="color:var(--gold-bright);" id="monthlyProfit">€149,50</div>
           </div>
           <div class="res-box highlight">
             <div class="res-lbl" style="color:#86EFAC;" data-i="calcRevY">Yıllık Toplam Ciro</div>
@@ -612,19 +840,21 @@
     </div>
   </section>
 
+  <div class="glow-divider"></div>
+
   <!-- Download & Demo -->
   <section id="demo">
     <div class="container">
-      <div class="demo-box">
+      <div class="glass-card demo-box">
         <div class="sec-tag" data-i="demoTag">30 Saniyede Kurun</div>
         <h2 data-i="demoHead">Hemen İndirin, <span class="gold">7 Gün Ücretsiz</span> Deneyin</h2>
         <div class="code-display" onclick="copyCode()">
           <span>5028443</span>
-          <span style="font-size:14px;letter-spacing:0;background:rgba(245,183,0,0.16);padding:6px 12px;border-radius:10px;" data-i="copyBtn">KOPYALA</span>
+          <span style="font-size:14px;letter-spacing:0;background:rgba(245,183,0,0.22);padding:6px 12px;border-radius:10px;" data-i="copyBtn">KOPYALA</span>
         </div>
-        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px;">
+        <div style="display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-top:14px;">
           <a href="https://github.com/emirhuso12345-dot/dm-tv-downloads/releases/latest/download/DM-TV.apk" class="btn btn-gold" data-i="ctaApk">📲 Android APK İndir</a>
-          <a href="app/" class="btn btn-outline" style="border-color:var(--gold);color:var(--gold-light);" data-i="ctaIos">🍎 iPhone / iPad İçin Yükle</a>
+          <a href="app/" class="btn btn-outline" data-i="ctaIos">🍎 iPhone / iPad İçin Yükle</a>
           <a href="https://wa.me/4915737601699" target="_blank" rel="noopener" class="btn btn-green">💬 +49 157 3760 1699</a>
           <a href="mailto:info@dmtvapp.de" class="btn btn-outline">✉️ info@dmtvapp.de</a>
         </div>
@@ -634,7 +864,7 @@
 
   <footer>
     <div class="container">
-      © 2026 <strong>D&amp;M TV</strong> — Smart Media Player • WhatsApp: +49 157 3760 1699 • info@dmtvapp.de
+      © 2026 <strong class="gold">D&amp;M TV</strong> — Smart Media Player • <strong>dmtvapp.de</strong> • WhatsApp: +49 157 3760 1699 • info@dmtvapp.de
     </div>
   </footer>
 
@@ -650,7 +880,7 @@
         <img src="assets/dm_tv_logo.png" alt="D&M TV" />
         <div>
           <div class="ai-title" id="aiTitle">D&amp;M TV AI Satış &amp; Kurulum Asistanı</div>
-          <div class="ai-sub"><span class="ai-dot" style="width:7px;height:7px;box-shadow:none;"></span><span id="aiSub">7/24 Online • 5 Dil</span></div>
+          <div class="ai-sub"><span class="ai-dot" style="width:7px;height:7px;"></span><span id="aiSub">7/24 Online • 5 Dil</span></div>
         </div>
       </div>
       <button type="button" class="ai-close" onclick="toggleAiChat()">✕</button>
@@ -667,14 +897,71 @@
   </div>
 
   <script>
+    /* =====================================================================
+       LIVE FLOATING GOLDEN FIREPLACE EMBERS & SPARKLE CANVAS
+       ===================================================================== */
+    (function initEmbers() {
+      const c = document.getElementById('emberCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      let W = 0, H = 0;
+      const resize = () => { W = c.width = window.innerWidth; H = c.height = window.innerHeight; };
+      resize();
+      window.addEventListener('resize', resize);
+
+      const count = window.innerWidth < 700 ? 32 : 58;
+      const sparks = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 1.1 + Math.random() * 2.4,
+        vy: 0.35 + Math.random() * 0.85,
+        vx: (Math.random() - 0.5) * 0.45,
+        ph: Math.random() * Math.PI * 2,
+        warm: i % 3 !== 0
+      }));
+
+      function tick() {
+        ctx.clearRect(0, 0, W, H);
+        const now = performance.now() * 0.002;
+        for (let i = 0; i < sparks.length; i++) {
+          const p = sparks[i];
+          p.y -= p.vy;
+          p.x += p.vx + Math.sin(now + p.ph) * 0.32;
+          if (p.y < -12) { p.y = H + 10; p.x = Math.random() * W; }
+          if (p.x < -12) p.x = W + 10;
+          if (p.x > W + 12) p.x = -10;
+          const tw = 0.45 + 0.55 * Math.sin(now * 2.2 + p.ph);
+          const alpha = tw * (0.28 + 0.52 * (p.y / Math.max(1, H)));
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.8);
+          if (p.warm) {
+            g.addColorStop(0, `rgba(255, 240, 170, ${alpha})`);
+            g.addColorStop(0.45, `rgba(255, 162, 36, ${alpha * 0.65})`);
+            g.addColorStop(1, 'rgba(255, 120, 10, 0)');
+          } else {
+            g.addColorStop(0, `rgba(255, 250, 210, ${alpha})`);
+            g.addColorStop(0.5, `rgba(245, 183, 0, ${alpha * 0.55})`);
+            g.addColorStop(1, 'rgba(245, 183, 0, 0)');
+          }
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
     const T = {
       tr: {
         navSmartTv:'Samsung & LG TV', navPricing:'Fiyatlar', navFeatures:'Özellikler', navPartner:'Bayi Kazancı', navDemo:'İndir & Dene',
         eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Dil',
-        heroTitle:'Televizyonun. Akıllı Telefonun. <span class="gold">Tek Bağlantı.</span>',
-        heroSub:'TV keyfini çıkarın, 5 marka gerçekçi akıllı kumanda ve telefon klavyesiyle TV\'nizdeki tüm uygulamaları kolayca yönetin. <strong>7 gün ücretsiz deneyin!</strong>',
+        heroTitle:'Televizyonun. Akıllı Telefonun. <span class="gold-shimmer">Tek Bağlantı.</span>',
+        heroSub:'Şömine başında gerçek sinema keyfi — 5 marka gerçekçi akıllı kumanda ve telefon klavyesiyle tüm TV uygulamalarınızı tek ekrandan yönetin. <strong>7 gün ücretsiz deneyin!</strong>',
+        badgeLive:'CANLI • 4K ULTRA HD • RAW SES', badgeRem:'🎮 5 MARKALI KUMANDA • 5 DİL', badgeAddr:'🔥 7 GÜN ÜCRETSİZ • tv.dmtvapp.de',
+        ts1:'tv.dmtvapp.de (12 Karakter)', ts2:'1 TV + 2 Telefon Dahil', ts3:'€2,99 / €14,99 / €24,99', ts4:'7/24 5 Dilli AI Asistan',
         ctaSmartTv:'📺 Samsung & LG TV Kurulumu', ctaPortal:'🌐 Smart TV M3U Portalı',
-        ctaTry:'📺 7 Gün Ücretsiz Dene (5028443)', ctaIos:'🍎 iPhone / iPad İçin Yükle', ctaApk:'📲 Android APK İndir', ctaWa:'💬 WhatsApp İletişim',
+        ctaIos:'🍎 iPhone / iPad İçin Yükle', ctaApk:'📲 Android APK İndir', ctaWa:'💬 WhatsApp İletişim',
         stTag:'Tüm Televizyonlarda Çalışır', stHead:'Samsung, LG & Diğer Akıllı TV\'lerde <span class="gold">Nasıl Çalışır?</span>',
         stSub:'Cihazınız hangi marka olursa olsun 30 saniyede kurun, 7 gün ücretsiz deneyin.',
         st1Badge:'Samsung • LG • Hisense • Philips', st1Title:'Samsung (Tizen) & LG (webOS) TV',
@@ -694,9 +981,9 @@
         st3S2:'<strong>2.</strong> <strong>Android Telefon:</strong> APK\'yı indirin veya TV\'deki QR kodu okutarak tek tıkla eşleyin.',
         st3S3:'<strong>3.</strong> Telefon lisansınızı tek tıkla TV\'nize de aktarabilirsiniz (1 TV + 2 Telefon).',
         promoLabel:'📣 Resmi D&M TV Tanıtım Görseli (TR)', promoDownload:'⬇ Görseli İndir',
-        videoTitle:'🎬 <strong>D&M TV Resmi Tanıtım Videosu</strong> (1080p HD)', videoDl:'⬇ Videoyu İndir',
+        videoTitle:'🎬 <strong>D&M TV Resmi Tanıtım Videosu</strong> (HD • 5 Dil)', videoDl:'⬇ İndir',
         priceTag:'Şeffaf Lisans Paketleri', priceHead:'7 Gün Ücretsiz Deneyin, <span class="gold">Sonra Paketinizi Seçin</span>',
-        priceSub:'Her TV lisansı aynı Wi-Fi\'deki 2 telefona kadar otomatik paylaşılır.',
+        priceSub:'Her TV lisansı 2 eşli telefona kadar otomatik paylaşılır.',
         p1Badge:'Esnek', p1Title:'Aylık Paket', p1Unit:'/ ay',
         p2Badge:'Popüler', p2Title:'Yıllık Paket', p2Unit:'/ yıl',
         p3Badge:'En Avantajlı ★', p3Title:'Ömür Boyu Sınırsız', p3Unit:'/ tek seferlik',
@@ -716,10 +1003,12 @@
       de: {
         navSmartTv:'Samsung & LG TV', navPricing:'Preise', navFeatures:'Funktionen', navPartner:'Partner', navDemo:'Download',
         eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Sprachen',
-        heroTitle:'Dein Fernseher. Dein Smartphone. <span class="gold">Eine Verbindung.</span>',
-        heroSub:'Fernsehen genießen und deinen Smart-TV mit 5 Marken-Fernbedienungen und Smartphone-Tastatur bequem steuern. <strong>7 Tage kostenlos testen!</strong>',
+        heroTitle:'Dein Fernseher. Dein Smartphone. <span class="gold-shimmer">Eine Verbindung.</span>',
+        heroSub:'Kino-Atmosphäre im Wohnzimmer — steuere deinen Smart-TV mit 5 Marken-Fernbedienungen und Smartphone-Tastatur. <strong>7 Tage kostenlos testen!</strong>',
+        badgeLive:'LIVE • 4K ULTRA HD • RAW AUDIO', badgeRem:'🎮 5 MARKEN-FERNBEDIENUNGEN • 5 SPRACHEN', badgeAddr:'🔥 7 TAGE GRATIS • tv.dmtvapp.de',
+        ts1:'tv.dmtvapp.de (12 Zeichen)', ts2:'1 TV + 2 Handys inkl.', ts3:'€2,99 / €14,99 / €24,99', ts4:'24/7 AI-Assistent (5 Sprachen)',
         ctaSmartTv:'📺 Samsung & LG TV Einrichtung', ctaPortal:'🌐 Smart TV M3U Portal',
-        ctaTry:'📺 7 Tage gratis testen (5028443)', ctaIos:'🍎 Für iPhone / iPad installieren', ctaApk:'📲 Android APK laden', ctaWa:'💬 WhatsApp Kontakt',
+        ctaIos:'🍎 Für iPhone / iPad installieren', ctaApk:'📲 Android APK laden', ctaWa:'💬 WhatsApp Kontakt',
         stTag:'Läuft auf allen Smart-TVs', stHead:'So funktioniert es auf <span class="gold">Samsung, LG & Smart-TVs</span>',
         stSub:'Egal welche TV-Marke Sie nutzen — in 30 Sekunden eingerichtet und 7 Tage kostenlos testen.',
         st1Badge:'Samsung • LG • Hisense • Philips', st1Title:'Samsung (Tizen) & LG (webOS) TV',
@@ -739,9 +1028,9 @@
         st3S2:'<strong>2.</strong> <strong>Android Handy:</strong> APK laden oder TV-QR-Code scannen.',
         st3S3:'<strong>3.</strong> Übertragen Sie Ihre Handy-Lizenz mit 1 Klick auch auf Ihren TV (1 TV + 2 Handys).',
         promoLabel:'📣 Offizielles D&M TV Werbebild (DE)', promoDownload:'⬇ Bild herunterladen',
-        videoTitle:'🎬 <strong>Offizielles D&M TV Video</strong> (1080p HD)', videoDl:'⬇ Video laden',
+        videoTitle:'🎬 <strong>Offizielles D&M TV Video</strong> (HD • 5 Sprachen)', videoDl:'⬇ Laden',
         priceTag:'Klare Lizenzpakete', priceHead:'7 Tage kostenlos testen, <span class="gold">dann Paket wählen</span>',
-        priceSub:'Jede TV-Lizenz gilt automatisch für bis zu 2 gekoppelte Smartphones im selben WLAN.',
+        priceSub:'Jede TV-Lizenz gilt automatisch für bis zu 2 gekoppelte Smartphones.',
         p1Badge:'Flexibel', p1Title:'Monatspaket', p1Unit:'/ Monat',
         p2Badge:'Beliebt', p2Title:'Jahrespaket', p2Unit:'/ Jahr',
         p3Badge:'Bester Wert ★', p3Title:'Lebenslang Unbegrenzt', p3Unit:'/ einmalig',
@@ -761,10 +1050,12 @@
       it: {
         navSmartTv:'Samsung & LG TV', navPricing:'Prezzi', navFeatures:'Funzioni', navPartner:'Partner', navDemo:'Download',
         eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Lingue',
-        heroTitle:'La tua TV. Il tuo Smartphone. <span class="gold">Un\'unica Connessione.</span>',
-        heroSub:'Goditi la TV e controlla la tua Smart TV con 5 telecomandi realistici e la tastiera dello smartphone. <strong>Prova gratis 7 giorni!</strong>',
+        heroTitle:'La tua TV. Il tuo Smartphone. <span class="gold-shimmer">Un\'unica Connessione.</span>',
+        heroSub:'Atmosfera cinema di lusso in salotto — controlla la tua Smart TV con 5 telecomandi realistici e la tastiera del telefono. <strong>Prova gratis 7 giorni!</strong>',
+        badgeLive:'LIVE • 4K ULTRA HD • AUDIO RAW', badgeRem:'🎮 5 TELECOMANDI • 5 LINGUE', badgeAddr:'🔥 7 GIORNI GRATIS • tv.dmtvapp.de',
+        ts1:'tv.dmtvapp.de', ts2:'1 TV + 2 Smartphone inclusi', ts3:'€2,99 / €14,99 / €24,99', ts4:'Assistente AI 24/7 (5 Lingue)',
         ctaSmartTv:'📺 Guida Samsung & LG TV', ctaPortal:'🌐 Portale M3U Smart TV',
-        ctaTry:'📺 Prova gratis 7 giorni (5028443)', ctaIos:'🍎 Installa su iPhone / iPad', ctaApk:'📲 Scarica APK Android', ctaWa:'💬 Contatto WhatsApp',
+        ctaIos:'🍎 Installa su iPhone / iPad', ctaApk:'📲 Scarica APK Android', ctaWa:'💬 Contatto WhatsApp',
         stTag:'Funziona su Tutte le Smart TV', stHead:'Come funziona su <span class="gold">Samsung, LG & Smart TV</span>',
         stSub:'Qualunque marca tu abbia, installa in 30 secondi e prova gratis per 7 giorni.',
         st1Badge:'Samsung • LG • Hisense • Philips', st1Title:'Samsung (Tizen) & LG (webOS) TV',
@@ -784,9 +1075,9 @@
         st3S2:'<strong>2.</strong> <strong>Android:</strong> Scarica l\'APK o scansiona il codice QR sulla TV.',
         st3S3:'<strong>3.</strong> Trasferisci la licenza dal telefono alla TV in un clic (1 TV + 2 Telefoni).',
         promoLabel:'📣 Immagine Promozionale D&M TV (IT)', promoDownload:'⬇ Scarica Immagine',
-        videoTitle:'🎬 <strong>Video Ufficiale D&M TV</strong> (1080p HD)', videoDl:'⬇ Scarica Video',
+        videoTitle:'🎬 <strong>Video Ufficiale D&M TV</strong> (HD • 5 Lingue)', videoDl:'⬇ Scarica',
         priceTag:'Piani Chiari', priceHead:'Prova gratis 7 giorni, <span class="gold">poi scegli il piano</span>',
-        priceSub:'Ogni licenza TV include automaticamente fino a 2 smartphone sullo stesso Wi-Fi.',
+        priceSub:'Ogni licenza TV include automaticamente fino a 2 smartphone.',
         p1Badge:'Flessibile', p1Title:'Piano Mensile', p1Unit:'/ mese',
         p2Badge:'Popolare', p2Title:'Piano Annuale', p2Unit:'/ anno',
         p3Badge:'Migliore ★', p3Title:'A Vita Illimitato', p3Unit:'/ una tantum',
@@ -806,10 +1097,12 @@
       fr: {
         navSmartTv:'Samsung & LG TV', navPricing:'Tarifs', navFeatures:'Fonctions', navPartner:'Partenaire', navDemo:'Télécharger',
         eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Langues',
-        heroTitle:'Votre Téléviseur. Votre Smartphone. <span class="gold">Une Connexion.</span>',
-        heroSub:'Profitez de la TV et contrôlez votre Smart TV avec 5 télécommandes réalistes et le clavier de votre téléphone. <strong>7 jours d\'essai gratuit !</strong>',
+        heroTitle:'Votre Téléviseur. Votre Smartphone. <span class="gold-shimmer">Une Connexion.</span>',
+        heroSub:'L\'expérience cinéma de luxe dans votre salon — pilotez votre Smart TV avec 5 télécommandes réalistes et votre clavier mobile. <strong>7 jours gratuits !</strong>',
+        badgeLive:'LIVE • 4K ULTRA HD • AUDIO RAW', badgeRem:'🎮 5 TÉLÉCOMMANDES • 5 LANGUES', badgeAddr:'🔥 7 JOURS GRATUITS • tv.dmtvapp.de',
+        ts1:'tv.dmtvapp.de', ts2:'1 TV + 2 Mobiles inclus', ts3:'€2,99 / €14,99 / €24,99', ts4:'Assistant AI 24/7 (5 Langues)',
         ctaSmartTv:'📺 Guide Samsung & LG TV', ctaPortal:'🌐 Portail M3U Smart TV',
-        ctaTry:'📺 7 jours gratuits (5028443)', ctaIos:'🍎 Installer sur iPhone / iPad', ctaApk:'📲 Télécharger APK Android', ctaWa:'💬 Contact WhatsApp',
+        ctaIos:'🍎 Installer sur iPhone / iPad', ctaApk:'📲 Télécharger APK Android', ctaWa:'💬 Contact WhatsApp',
         stTag:'Compatible Toutes Smart TV', stHead:'Comment ça marche sur <span class="gold">Samsung, LG & Smart TV</span> ?',
         stSub:'Quelle que soit votre TV, installez en 30 secondes avec 7 jours d\'essai gratuit.',
         st1Badge:'Samsung • LG • Hisense • Philips', st1Title:'Samsung (Tizen) & LG (webOS) TV',
@@ -829,9 +1122,9 @@
         st3S2:'<strong>2.</strong> <strong>Android :</strong> Téléchargez l\'APK ou scannez le QR code sur la TV.',
         st3S3:'<strong>3.</strong> Transférez votre licence téléphone vers votre TV en 1 clic (1 TV + 2 Téléphones).',
         promoLabel:'📣 Visuel Officiel D&M TV (FR)', promoDownload:'⬇ Télécharger l\'image',
-        videoTitle:'🎬 <strong>Vidéo Officielle D&M TV</strong> (1080p HD)', videoDl:'⬇ Télécharger Vidéo',
+        videoTitle:'🎬 <strong>Vidéo Officielle D&M TV</strong> (HD • 5 Langues)', videoDl:'⬇ Télécharger',
         priceTag:'Tarifs Transparents', priceHead:'Essayez 7 jours gratuits, <span class="gold">puis choisissez</span>',
-        priceSub:'Chaque licence TV inclut automatiquement jusqu\'à 2 smartphones sur le même Wi-Fi.',
+        priceSub:'Chaque licence TV inclut automatiquement jusqu\'à 2 smartphones.',
         p1Badge:'Flexible', p1Title:'Forfait Mensuel', p1Unit:'/ mois',
         p2Badge:'Populaire', p2Title:'Forfait Annuel', p2Unit:'/ an',
         p3Badge:'Meilleur Choix ★', p3Title:'À Vie Illimité', p3Unit:'/ paiement unique',
@@ -851,10 +1144,12 @@
       bg: {
         navSmartTv:'Samsung & LG TV', navPricing:'Цени', navFeatures:'Функции', navPartner:'Партньори', navDemo:'Изтегли',
         eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Езика',
-        heroTitle:'Твоят телевизор. Твоят смартфон. <span class="gold">Една връзка.</span>',
-        heroSub:'Наслади се на телевизията и управлявай своя Smart TV с 5 маркови дистанционни и клавиатурата на телефона. <strong>7 дни безплатен тест!</strong>',
+        heroTitle:'Твоят телевизор. Твоят смартфон. <span class="gold-shimmer">Една връзка.</span>',
+        heroSub:'Истинско кино изживяване у дома — управлявайте своя Smart TV с 5 маркови дистанционни и клавиатурата на телефона. <strong>7 дни безплатен тест!</strong>',
+        badgeLive:'НА ЖИВО • 4K ULTRA HD • RAW ЗВУК', badgeRem:'🎮 5 ДИСТАНЦИОННИ • 5 ЕЗИКА', badgeAddr:'🔥 7 ДНИ БЕЗПЛАТНО • tv.dmtvapp.de',
+        ts1:'tv.dmtvapp.de', ts2:'1 ТВ + 2 Телефона включени', ts3:'€2,99 / €14,99 / €24,99', ts4:'24/7 AI Асистент (5 Езика)',
         ctaSmartTv:'📺 Инсталация Samsung & LG TV', ctaPortal:'🌐 Smart TV M3U Портал',
-        ctaTry:'📺 7 дни безплатен тест (5028443)', ctaIos:'🍎 Инсталирай за iPhone / iPad', ctaApk:'📲 Изтегли Android APK', ctaWa:'💬 WhatsApp Контакт',
+        ctaIos:'🍎 Инсталирай за iPhone / iPad', ctaApk:'📲 Изтегли Android APK', ctaWa:'💬 WhatsApp Контакт',
         stTag:'Работи на всички телевизори', stHead:'Как работи на <span class="gold">Samsung, LG и други Smart TV</span>?',
         stSub:'Без значение каква марка е телевизорът ви — инсталирайте за 30 секунди с 7 дни безплатен тест.',
         st1Badge:'Samsung • LG • Hisense • Philips', st1Title:'Samsung (Tizen) & LG (webOS) TV',
@@ -874,9 +1169,9 @@
         st3S2:'<strong>2.</strong> <strong>Android:</strong> Изтеглете APK или сканирайте QR кода от телевизора.',
         st3S3:'<strong>3.</strong> Прехвърлете лиценза от телефона към телевизора с 1 клик (1 ТВ + 2 Телефона).',
         promoLabel:'📣 Официална рекламна визия D&M TV (BG)', promoDownload:'⬇ Изтегли снимката',
-        videoTitle:'🎬 <strong>Официално видео D&M TV</strong> (1080p HD)', videoDl:'⬇ Изтегли видео',
+        videoTitle:'🎬 <strong>Официално видео D&M TV</strong> (HD • 5 Езика)', videoDl:'⬇ Изтегли',
         priceTag:'Ясни лицензни пакети', priceHead:'Тествайте 7 дни безплатно, <span class="gold">после изберете пакет</span>',
-        priceSub:'Всеки ТВ лиценз важи автоматично за до 2 свързани телефона в същата Wi-Fi мрежа.',
+        priceSub:'Всеки ТВ лиценз важи автоматично за до 2 свързани телефона.',
         p1Badge:'Гъвкав', p1Title:'Месечен пакет', p1Unit:'/ месец',
         p2Badge:'Популярен', p2Title:'Годишен пакет', p2Unit:'/ година',
         p3Badge:'Най-изгоден ★', p3Title:'Завинаги Неограничен', p3Unit:'/ еднократно',
@@ -906,7 +1201,7 @@
         sub: '7/24 Online • TR / DE / IT / FR / BG',
         ph: 'Sorunuzu yazın (Samsung, Fire TV, Fiyat, Bayi...)',
         waFoot: '💬 WhatsApp ile Hemen Aktivasyon (+49 157 3760 1699)',
-        welcome: 'Merhaba! 👋 Ben **D&M TV 7/24 AI Asistanı**.\nSamsung/LG TV, Fire TV (5028443), iPhone kurulumu, fiyatlar (€2,99 / €14,99 / €24,99) veya bayilik hakkında anında sorabilirsiniz!',
+        welcome: 'Merhaba! 👋 Ben **D&M TV 7/24 AI Asistanı**.\nSamsung/LG TV (`tv.dmtvapp.de`), Fire TV (5028443), iPhone kurulumu, fiyatlar (€2,99 / €14,99 / €24,99) veya bayilik hakkında anında sorabilirsiniz!',
         chips: [
           ['📺 Samsung / LG TV', 'Samsung ve LG TV kurulumu nasıl yapılır?'],
           ['🔥 Fire TV (5028443)', 'Fire TV Stick ve Android TV nasıl kurulur?'],
@@ -923,7 +1218,7 @@
         sub: '24/7 Online • TR / DE / IT / FR / BG',
         ph: 'Frage stellen (Samsung, Fire TV, Preise, Partner...)',
         waFoot: '💬 Sofort-Aktivierung per WhatsApp (+49 157 3760 1699)',
-        welcome: 'Hallo! 👋 Ich bin der **D&M TV 24/7 AI-Assistent**.\nFragen Sie mich alles zu Samsung/LG TV, Fire TV (5028443), iPhone, Preisen (€2,99 / €14,99 / €24,99) oder Partnerkonditionen!',
+        welcome: 'Hallo! 👋 Ich bin der **D&M TV 24/7 AI-Assistent**.\nFragen Sie mich alles zu Samsung/LG TV (tv.dmtvapp.de), Fire TV (5028443), iPhone, Preisen (€2,99 / €14,99 / €24,99) oder Partnerkonditionen!',
         chips: [
           ['📺 Samsung / LG TV', 'Wie installiere ich auf Samsung oder LG TV?'],
           ['🔥 Fire TV (5028443)', 'Wie installiere ich auf Fire TV Stick oder Android TV?'],
@@ -940,7 +1235,7 @@
         sub: '24/7 Online • TR / DE / IT / FR / BG',
         ph: 'Scrivi qui (Samsung, Fire TV, Prezzi, Partner...)',
         waFoot: '💬 Attivazione Rapida su WhatsApp (+49 157 3760 1699)',
-        welcome: 'Ciao! 👋 Sono l\'**Assistente AI 24/7 di D&M TV**.\nChiedimi pure su Samsung/LG TV, Fire TV (5028443), iPhone, prezzi (€2,99 / €14,99 / €24,99) o programma rivenditori!',
+        welcome: 'Ciao! 👋 Sono l\'**Assistente AI 24/7 di D&M TV**.\nChiedimi pure su Samsung/LG TV (tv.dmtvapp.de), Fire TV (5028443), iPhone, prezzi (€2,99 / €14,99 / €24,99) o programma rivenditori!',
         chips: [
           ['📺 Samsung / LG TV', 'Come si installa su Samsung o LG Smart TV?'],
           ['🔥 Fire TV (5028443)', 'Come si installa su Fire TV Stick o Android TV?'],
@@ -957,7 +1252,7 @@
         sub: '24/7 En ligne • TR / DE / IT / FR / BG',
         ph: 'Posez votre question (Samsung, Fire TV, Tarifs...)',
         waFoot: '💬 Activation Rapide sur WhatsApp (+49 157 3760 1699)',
-        welcome: 'Bonjour ! 👋 Je suis l\'**Assistant AI 24/7 D&M TV**.\nPosez vos questions sur Samsung/LG TV, Fire TV (5028443), iPhone, tarifs (€2,99 / €14,99 / €24,99) ou programme revendeur !',
+        welcome: 'Bonjour ! 👋 Je suis l\'**Assistant AI 24/7 D&M TV**.\nPosez vos questions sur Samsung/LG TV (tv.dmtvapp.de), Fire TV (5028443), iPhone, tarifs (€2,99 / €14,99 / €24,99) ou programme revendeur !',
         chips: [
           ['📺 Samsung / LG TV', 'Comment installer sur Samsung ou LG Smart TV ?'],
           ['🔥 Fire TV (5028443)', 'Comment installer sur Fire TV Stick ou Android TV ?'],
@@ -974,7 +1269,7 @@
         sub: '24/7 Онлайн • TR / DE / IT / FR / BG',
         ph: 'Задайте въпрос (Samsung, Fire TV, Цени, Партньор...)',
         waFoot: '💬 Бърза Активация в WhatsApp (+49 157 3760 1699)',
-        welcome: 'Здравейте! 👋 Аз съм **24/7 AI Асистентът на D&M TV**.\nПопитайте за Samsung/LG TV, Fire TV (5028443), iPhone, цени (€2,99 / €14,99 / €24,99) или партньорство!',
+        welcome: 'Здравейте! 👋 Аз съм **24/7 AI Асистентът на D&M TV**.\nПопитайте за Samsung/LG TV (tv.dmtvapp.de), Fire TV (5028443), iPhone, цени (€2,99 / €14,99 / €24,99) или партньорство!',
         chips: [
           ['📺 Samsung / LG TV', 'Как се инсталира на Samsung или LG Smart TV?'],
           ['🔥 Fire TV (5028443)', 'Как се инсталира на Fire TV Stick или Android TV?'],
