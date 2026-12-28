@@ -210,7 +210,7 @@
       <div class="lock-code" id="lockCode">DM-0000-0000</div>
       <div class="card" style="background:var(--card);margin-bottom:14px;">
         <div id="lockPricing" style="font-weight:800;font-size:13.5px;margin-bottom:4px;">Aylık: €2,99  •  Yıllık: €14,99  •  Ömür Boyu: €24,99</div>
-        <div id="lockSupport" class="muted" style="font-size:12.5px;">WhatsApp: +49 157 3760 1699  •  emirhuso12345@gmail.com</div>
+        <div id="lockSupport" class="muted" style="font-size:12.5px;">WhatsApp: +49 157 3760 1699  •  info@dmtvapp.de</div>
       </div>
       <button class="btn-primary" onclick="checkLicense(true)" id="recheckBtn">Lisansı Yeniden Kontrol Et</button>
       <div style="display:flex;gap:8px;margin-top:10px;">
@@ -284,7 +284,7 @@
   <script>
     const LICENSE_API = 'https://api.github.com/repos/emirhuso12345-dot/dm-tv-downloads/contents/licenses.json';
     const LICENSE_FALLBACK = 'https://raw.githubusercontent.com/emirhuso12345-dot/dm-tv-downloads/main/licenses.json';
-    const CLOUD_PANEL = 'https://dm-tv-852214477816.europe-west3.run.app';
+    const CLOUD_PANEL = 'https://dm-tv-852214477816.europe-west1.run.app';
     const M3U_PROXY = CLOUD_PANEL + '/api/m3u-fetch';
     const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -367,7 +367,7 @@
       status: 'trial',
       daysRemaining: 7,
       pricingText: 'Aylık: €2,99  •  Yıllık: €14,99  •  Ömür Boyu: €24,99',
-      supportContact: 'WhatsApp: +49 157 3760 1699  •  emirhuso12345@gmail.com'
+      supportContact: 'WhatsApp: +49 157 3760 1699  •  info@dmtvapp.de'
     };
 
     // --- Stable Device ID (DM-XXXX-XXXX) ---

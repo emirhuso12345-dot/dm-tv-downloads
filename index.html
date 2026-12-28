@@ -356,7 +356,7 @@
           </p>
           <div class="hero-actions">
             <a href="#smarttv" class="btn btn-gold" data-i="ctaSmartTv">📺 Samsung &amp; LG TV Kurulumu</a>
-            <a href="https://dm-tv-852214477816.europe-west3.run.app/portal" target="_blank" rel="noopener" class="btn btn-outline" style="border-color:rgba(245,183,0,0.55);color:var(--gold-light);" data-i="ctaPortal">🌐 Smart TV M3U Portalı</a>
+            <a href="https://tv.dmtvapp.de/portal" target="_blank" rel="noopener" class="btn btn-outline" style="border-color:rgba(245,183,0,0.55);color:var(--gold-light);" data-i="ctaPortal">🌐 Smart TV M3U Portalı</a>
             <a href="app/" class="btn btn-outline" data-i="ctaIos">🍎 iPhone / iPad İçin Yükle</a>
             <a href="https://github.com/emirhuso12345-dot/dm-tv-downloads/releases/latest/download/DM-TV.apk" class="btn btn-outline" data-i="ctaApk">📲 Android APK İndir</a>
             <a href="https://wa.me/4915737601699" target="_blank" rel="noopener" class="btn btn-green" data-i="ctaWa">💬 WhatsApp İletişim</a>
@@ -420,13 +420,13 @@
               <li data-i="st1S3"><strong>3.</strong> TV'de açılan QR kodu telefonla okutun veya <strong>M3U Portalı</strong> üzerinden listenizi 10 saniyede TV'ye gönderin!</li>
             </ul>
             <div class="msx-pill" onclick="copyMsxUrl()" title="Copy">
-              <span>dm-tv-852214477816.europe-west3.run.app</span>
+              <span>tv.dmtvapp.de</span>
               <span style="font-size:11px;background:rgba(245,183,0,0.18);padding:4px 8px;border-radius:7px;" data-i="copyBtn">KOPYALA</span>
             </div>
           </div>
           <div class="tv-actions">
-            <a href="https://dm-tv-852214477816.europe-west3.run.app/portal" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;" data-i="st1Btn">📲 Smart TV M3U Portalını Aç</a>
-            <a href="https://dm-tv-852214477816.europe-west3.run.app/remote" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;border-color:rgba(245,183,0,0.5);color:var(--gold-light);" data-i="st1RemBtn">🎮 5 Markalı TV Kumandasını Aç</a>
+            <a href="https://tv.dmtvapp.de/portal" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;" data-i="st1Btn">📲 Smart TV M3U Portalını Aç</a>
+            <a href="https://tv.dmtvapp.de/remote" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;border-color:rgba(245,183,0,0.5);color:var(--gold-light);" data-i="st1RemBtn">🎮 5 Markalı TV Kumandasını Aç</a>
           </div>
         </div>
 
@@ -626,7 +626,7 @@
           <a href="https://github.com/emirhuso12345-dot/dm-tv-downloads/releases/latest/download/DM-TV.apk" class="btn btn-gold" data-i="ctaApk">📲 Android APK İndir</a>
           <a href="app/" class="btn btn-outline" style="border-color:var(--gold);color:var(--gold-light);" data-i="ctaIos">🍎 iPhone / iPad İçin Yükle</a>
           <a href="https://wa.me/4915737601699" target="_blank" rel="noopener" class="btn btn-green">💬 +49 157 3760 1699</a>
-          <a href="mailto:emirhuso12345@gmail.com" class="btn btn-outline">✉️ emirhuso12345@gmail.com</a>
+          <a href="mailto:info@dmtvapp.de" class="btn btn-outline">✉️ info@dmtvapp.de</a>
         </div>
       </div>
     </div>
@@ -634,7 +634,7 @@
 
   <footer>
     <div class="container">
-      © 2026 <strong>D&amp;M TV</strong> — Smart Media Player • WhatsApp: +49 157 3760 1699 • emirhuso12345@gmail.com
+      © 2026 <strong>D&amp;M TV</strong> — Smart Media Player • WhatsApp: +49 157 3760 1699 • info@dmtvapp.de
     </div>
   </footer>
 
@@ -897,7 +897,8 @@
 
     let calcMode = 'monthly';
     let currentLang = 'tr';
-    const AI_API = 'https://dm-tv-852214477816.europe-west3.run.app/api/ai/chat';
+    const AI_API = 'https://tv.dmtvapp.de/api/ai/chat';
+    const AI_API_FALLBACK = 'https://dm-tv-852214477816.europe-west1.run.app/api/ai/chat';
     const AI_UI = {
       tr: {
         fab: '🤖 D&M TV Asistan',
@@ -987,8 +988,8 @@
     };
     const CTA_HREFS = {
       wa: 'https://wa.me/4915737601699',
-      portal: 'https://dm-tv-852214477816.europe-west3.run.app/portal',
-      remote: 'https://dm-tv-852214477816.europe-west3.run.app/remote',
+      portal: 'https://tv.dmtvapp.de/portal',
+      remote: 'https://tv.dmtvapp.de/remote',
       ios: 'app/',
       apk: 'https://github.com/emirhuso12345-dot/dm-tv-downloads/releases/latest/download/DM-TV.apk'
     };
@@ -1087,11 +1088,13 @@
       const ui = AI_UI[currentLang] || AI_UI.tr;
       const typingDiv = appendAiBubble('bot', ui.typing);
       try {
-        const res = await fetch(AI_API, {
+        const reqOpts = {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ message: text, lang: currentLang, history: aiHistory.slice(-6) })
-        });
+        };
+        let res;
+        try { res = await fetch(AI_API, reqOpts); } catch { res = await fetch(AI_API_FALLBACK, reqOpts); }
         const data = await res.json();
         if (typingDiv) typingDiv.remove();
         if (data && data.ok && data.reply) {
@@ -1167,9 +1170,9 @@
       setTimeout(() => t.style.display = 'none', 2200);
     }
     function copyMsxUrl() {
-      navigator.clipboard?.writeText('dm-tv-852214477816.europe-west3.run.app').catch(() => {});
+      navigator.clipboard?.writeText('tv.dmtvapp.de').catch(() => {});
       const t = document.getElementById('toast');
-      t.textContent = 'dm-tv-852214477816.europe-west3.run.app ✓';
+      t.textContent = 'tv.dmtvapp.de ✓';
       t.style.display = 'block';
       setTimeout(() => t.style.display = 'none', 2200);
     }
