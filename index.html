@@ -476,6 +476,35 @@
     }
     .code-display:hover { transform: scale(1.02); box-shadow: 0 0 50px rgba(255, 214, 72, 0.65); }
 
+    /* Amazon PartnerNet Recommended Hardware & Prime Section (#amazon-gear) */
+    .amz-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 8px;
+    }
+    .amz-card {
+      padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between;
+      text-align: left; position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .amz-card:hover {
+      transform: translateY(-4px); border-color: rgba(255, 196, 62, 0.72);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(245, 183, 0, 0.22);
+    }
+    .amz-card.featured {
+      border-color: rgba(255, 200, 66, 0.68);
+      background: linear-gradient(155deg, rgba(245, 183, 0, 0.12), rgba(14, 19, 34, 0.88));
+    }
+    .amz-badge {
+      display: inline-block; align-self: flex-start; padding: 5px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px; margin-bottom: 12px;
+      background: rgba(245, 183, 0, 0.16); border: 1px solid rgba(255, 214, 98, 0.48); color: #FFE588;
+    }
+    .amz-card h3 { margin: 0 0 8px; font-size: 19px; color: #FFF8E6; }
+    .amz-card p { margin: 0 0 18px; font-size: 13.8px; color: #CBD5E1; line-height: 1.55; flex: 1; }
+    .amz-note {
+      margin-top: 14px; font-size: 12px; color: #94A3B8; text-align: center;
+    }
+    @media (max-width: 860px) { .amz-grid { grid-template-columns: 1fr; } }
+
     /* Creator Partner Form (#creator-partner) */
     .cp-card {
       max-width: 820px; margin: 0 auto; padding: 34px 30px;
@@ -964,6 +993,50 @@
 
   <div class="glow-divider"></div>
 
+  <!-- Amazon PartnerNet Recommended Devices & Prime Video (tag=dmtvapp-21) -->
+  <section id="amazon-gear">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag" data-i="amzTag">★ D&amp;M TV İçin Önerilen Cihazlar</div>
+        <h2 data-i="amzHead">Eski TV'nizi Anında <span class="gold">4K Akıllı Sinemaya</span> Çevirin</h2>
+        <p style="color:#CBD5E1;max-width:700px;margin:10px auto 0;font-size:15px;" data-i="amzSub">
+          D&amp;M TV'nin en yüksek hızda çalıştığı resmi Amazon cihazları ve 30 günlük ücretsiz Prime Video denemesi:
+        </p>
+      </div>
+      <div class="amz-grid">
+        <div class="glass-card amz-card featured">
+          <div>
+            <span class="amz-badge" data-i="amz1B">🔥 #1 En Çok Tercih Edilen</span>
+            <h3 data-i="amz1T">Amazon Fire TV Stick 4K / 4K Max</h3>
+            <p data-i="amz1P">Downloader kodu <strong>5028443</strong> ile D&amp;M TV'nin en hızlı kurulduğu cihaz! 4K Ultra HD, Wi-Fi 6 ve Dolby Vision desteğiyle her televizyonu 2 dakikada akıllı TV yapar.</p>
+          </div>
+          <a href="https://www.amazon.de/s?k=Amazon+Fire+TV+Stick+4K&tag=dmtvapp-21" target="_blank" rel="nofollow sponsored noopener noreferrer" class="btn btn-gold" style="justify-content:center;" data-i="amz1Btn">🛒 Amazon'da İncele →</a>
+        </div>
+
+        <div class="glass-card amz-card">
+          <div>
+            <span class="amz-badge" data-i="amz2B">📦 4K Google &amp; Android TV</span>
+            <h3 data-i="amz2T">Xiaomi TV Box S &amp; Android TV Box 4K</h3>
+            <p data-i="amz2P">Yerel D&amp;M TV APK desteği, RAW FFmpeg ses performansı, Bluetooth &amp; USB girişi isteyenler için yüksek hızlı 4K TV Box modelleri.</p>
+          </div>
+          <a href="https://www.amazon.de/s?k=Xiaomi+TV+Box+S+4K+Google+TV&tag=dmtvapp-21" target="_blank" rel="nofollow sponsored noopener noreferrer" class="btn btn-outline" style="justify-content:center;" data-i="amz2Btn">📦 Amazon'da Karşılaştır →</a>
+        </div>
+
+        <div class="glass-card amz-card">
+          <div>
+            <span class="amz-badge" data-i="amz3B">🎬 30 Gün Ücretsiz Deneme</span>
+            <h3 data-i="amz3T">Amazon Prime &amp; Prime Video</h3>
+            <p data-i="amz3P">30 gün tamamen ücretsiz deneyin: binlerce film, dizi ve hızlı teslimat. D&amp;M TV'nin 5 markalı akıllı telefon kumandasıyla TV'nizden tek tuşla açın!</p>
+          </div>
+          <a href="https://www.amazon.de/amazonprime?tag=dmtvapp-21" target="_blank" rel="nofollow sponsored noopener noreferrer" class="btn btn-green" style="justify-content:center;" data-i="amz3Btn">✨ 30 Gün Ücretsiz Dene →</a>
+        </div>
+      </div>
+      <div class="amz-note" data-i="amzNote">* Reklam / Affiliate Bağlantısı: Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. (Fiyatlar Amazon.de üzerinde anlık güncellenir.)</div>
+    </div>
+  </section>
+
+  <div class="glow-divider"></div>
+
   <!-- YouTube & TikTok Creator Partner Section -->
   <section id="creator-partner">
     <div class="container">
@@ -1033,7 +1106,8 @@
 
   <footer>
     <div class="container">
-      © 2026 <strong class="gold">D&amp;M TV</strong> — Smart Media Player • <strong>dmtvapp.de</strong> • <a href="#creator-partner" style="color:var(--gold-bright);">🎬 YouTube &amp; TikTok Partner</a> • WhatsApp: +49 157 3760 1699 • info@dmtvapp.de
+      © 2026 <strong class="gold">D&amp;M TV</strong> — Smart Media Player • <strong>dmtvapp.de</strong> • <a href="#amazon-gear" style="color:var(--gold-bright);">🔥 Fire TV &amp; Prime</a> • <a href="#creator-partner" style="color:var(--gold-bright);">🎬 YouTube &amp; TikTok Partner</a> • WhatsApp: +49 157 3760 1699 • info@dmtvapp.de
+      <div style="margin-top:6px;font-size:11.5px;color:#8E9BB6;">Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</div>
     </div>
   </footer>
 
@@ -1176,7 +1250,13 @@
         cpLblChannel:'Kanal Adı veya Linki (İsteğe Bağlı)', cpLblEmail:'Onay E-postası Adresi (PayPal e-postanızdan farklıysa)',
         cpContractSum:'📄 Kısa Tanıtım Partnerliği Sözleşmesini Oku (€10 • 3 Gün Sonra Ödeme)',
         cpAgreeTxt:'Tanıtım sözleşmesini okudum; D&M TV onay e-postası geldikten sonra yayın yapacağımı ve €10 ödemenin video yayına girdikten 3 gün sonra teslim edileceğini kabul ediyorum.',
-        cpSubmit:'🚀 Başvuruyu Gönder & Onay İste'
+        cpSubmit:'🚀 Başvuruyu Gönder & Onay İste',
+        amzTag:'★ D&M TV İçin Önerilen Cihazlar', amzHead:'Eski TV\'nizi Anında <span class="gold">4K Akıllı Sinemaya</span> Çevirin',
+        amzSub:'D&M TV\'nin en yüksek hızda çalıştığı resmi Amazon cihazları ve 30 günlük ücretsiz Prime Video denemesi:',
+        amz1B:'🔥 #1 En Çok Tercih Edilen', amz1T:'Amazon Fire TV Stick 4K / 4K Max', amz1P:'Downloader kodu <strong>5028443</strong> ile D&M TV\'nin en hızlı kurulduğu cihaz! 4K Ultra HD, Wi-Fi 6 ve Dolby Vision ile her TV\'yi 2 dakikada akıllı TV yapar.', amz1Btn:'🛒 Amazon\'da İncele →',
+        amz2B:'📦 4K Google & Android TV', amz2T:'Xiaomi TV Box S & Android TV Box 4K', amz2P:'Yerel D&M TV APK desteği, RAW FFmpeg ses performansı, Bluetooth & USB girişi isteyenler için yüksek hızlı 4K TV Box modelleri.', amz2Btn:'📦 Amazon\'da Karşılaştır →',
+        amz3B:'🎬 30 Gün Ücretsiz Deneme', amz3T:'Amazon Prime & Prime Video', amz3P:'30 gün tamamen ücretsiz deneyin: binlerce film, dizi ve hızlı teslimat. D&M TV\'nin 5 markalı kumandasıyla TV\'nizden tek tuşla açın!', amz3Btn:'✨ 30 Gün Ücretsiz Dene →',
+        amzNote:'* Reklam / Affiliate Bağlantısı: Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.'
       },
       de: {
         navSmartTv:'Samsung & LG TV', navPricing:'Preise', navFeatures:'Funktionen', navPartner:'Partner', navDemo:'Download',
@@ -1232,7 +1312,13 @@
         cpLblChannel:'Kanalname oder Link (Optional)', cpLblEmail:'E-Mail für Freigabe (falls abweichend)',
         cpContractSum:'📄 Kurze Partner-Vereinbarung lesen (€10 • Zahlung nach 3 Tagen)',
         cpAgreeTxt:'Ich akzeptiere die Vereinbarung (Veröffentlichung nach D&M TV Freigabe; €10 Auszahlung 3 Tage nach Veröffentlichung).',
-        cpSubmit:'🚀 Bewerbung senden & Freigabe anfragen'
+        cpSubmit:'🚀 Bewerbung senden & Freigabe anfragen',
+        amzTag:'★ Empfohlene Geräte für D&M TV', amzHead:'Mach jeden TV sofort zum <span class="gold">4K Smart-Kino</span>',
+        amzSub:'Die beliebtesten Geräte für blitzschnelles D&M TV Streaming plus 30 Tage Amazon Prime Video gratis:',
+        amz1B:'🔥 #1 Empfehlung', amz1T:'Amazon Fire TV Stick 4K / 4K Max', amz1P:'Mit Downloader-Code <strong>5028443</strong> in 30 Sekunden eingerichtet! 4K Ultra HD, Wi-Fi 6 & Dolby Vision verwandeln jeden Fernseher in einen modernen Smart-TV.', amz1Btn:'🛒 Auf Amazon ansehen →',
+        amz2B:'📦 4K Google & Android TV', amz2T:'Xiaomi TV Box S & Android TV Box 4K', amz2P:'Für alle, die native D&M TV APK-Performance, RAW FFmpeg Audio, USB & Bluetooth-Anschlüsse suchen.', amz2Btn:'📦 Auf Amazon vergleichen →',
+        amz3B:'🎬 30 Tage kostenlos testen', amz3T:'Amazon Prime & Prime Video', amz3P:'30 Tage gratis testen: Filme, Serien & schneller Versand. Direkt über die 5-Marken D&M TV Fernbedienung am TV starten!', amz3Btn:'✨ 30 Tage gratis testen →',
+        amzNote:'* Anzeige / Affiliate-Link: Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.'
       },
       it: {
         navSmartTv:'Samsung & LG TV', navPricing:'Prezzi', navFeatures:'Funzioni', navPartner:'Partner', navDemo:'Download',
@@ -1280,7 +1366,13 @@
         calcTag:'Calcolatore Partner', calcHead:'Guadagna <span class="gold">su ogni attivazione</span>',
         calcCust:'Clienti al mese', calcRevM:'Ricavo Mensile', calcRevY:'Ricavo Annuale',
         tabM:'€2,99 / Mese', tabY:'€14,99 / Anno', tabL:'€24,99 A Vita',
-        demoTag:'Pronto in 30 secondi', demoHead:'Scarica ora e <span class="gold">prova gratis 7 giorni</span>', copyBtn:'COPIA'
+        demoTag:'Pronto in 30 secondi', demoHead:'Scarica ora e <span class="gold">prova gratis 7 giorni</span>', copyBtn:'COPIA',
+        amzTag:'★ Dispositivi Consigliati per D&M TV', amzHead:'Trasforma qualsiasi TV in un <span class="gold">Cinema 4K Smart</span>',
+        amzSub:'I dispositivi Amazon più veloci per D&M TV più 30 giorni gratis di Amazon Prime Video:',
+        amz1B:'🔥 #1 Più Scelto', amz1T:'Amazon Fire TV Stick 4K / 4K Max', amz1P:'Installazione D&M TV in 30 sec con codice <strong>5028443</strong>! 4K Ultra HD, Wi-Fi 6 e Dolby Vision per ogni TV.', amz1Btn:'🛒 Vedi su Amazon →',
+        amz2B:'📦 4K Google & Android TV', amz2T:'Xiaomi TV Box S & Android TV Box 4K', amz2P:'Supporto APK nativo D&M TV, audio RAW FFmpeg, porte USB e Bluetooth per la massima velocità.', amz2Btn:'📦 Confronta su Amazon →',
+        amz3B:'🎬 30 Giorni Gratis', amz3T:'Amazon Prime & Prime Video', amz3P:'Prova gratis per 30 giorni: film, serie e spedizioni rapide — controllabile dal telecomando D&M TV!', amz3Btn:'✨ Prova 30 Giorni Gratis →',
+        amzNote:'* Link Affiliato: Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.'
       },
       fr: {
         navSmartTv:'Samsung & LG TV', navPricing:'Tarifs', navFeatures:'Fonctions', navPartner:'Partenaire', navDemo:'Télécharger',
@@ -1328,7 +1420,13 @@
         calcTag:'Calculateur Partenaire', calcHead:'Gagnez <span class="gold">sur chaque activation</span>',
         calcCust:'Clients par mois', calcRevM:'Revenu Mensuel', calcRevY:'Revenu Annuel',
         tabM:'€2,99 / Mois', tabY:'€14,99 / An', tabL:'€24,99 À Vie',
-        demoTag:'Installé en 30 secondes', demoHead:'Téléchargez et <span class="gold">essayez 7 jours gratuits</span>', copyBtn:'COPIER'
+        demoTag:'Installé en 30 secondes', demoHead:'Téléchargez et <span class="gold">essayez 7 jours gratuits</span>', copyBtn:'COPIER',
+        amzTag:'★ Appareils Recommandés pour D&M TV', amzHead:'Transformez votre TV en <span class="gold">Cinéma Smart 4K</span>',
+        amzSub:'Les appareils les plus fluides pour D&M TV plus 30 jours gratuits d\'Amazon Prime Video :',
+        amz1B:'🔥 #1 Recommandé', amz1T:'Amazon Fire TV Stick 4K / 4K Max', amz1P:'Installation D&M TV en 30 sec avec le code <strong>5028443</strong> ! 4K Ultra HD, Wi-Fi 6 et Dolby Vision.', amz1Btn:'🛒 Voir sur Amazon →',
+        amz2B:'📦 4K Google & Android TV', amz2T:'Xiaomi TV Box S & Android TV Box 4K', amz2P:'Performances natives D&M TV APK, audio RAW FFmpeg, ports USB et Bluetooth.', amz2Btn:'📦 Comparer sur Amazon →',
+        amz3B:'🎬 30 Jours Gratuits', amz3T:'Amazon Prime & Prime Video', amz3P:'Essayez gratuitement pendant 30 jours : films, séries et livraison rapide — lancez depuis la télécommande D&M TV !', amz3Btn:'✨ Essai Gratuit 30 Jours →',
+        amzNote:'* Lien affilié : Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.'
       },
       bg: {
         navSmartTv:'Samsung & LG TV', navPricing:'Цени', navFeatures:'Функции', navPartner:'Партньори', navDemo:'Изтегли',
@@ -1376,7 +1474,13 @@
         calcTag:'Партньорски калкулатор', calcHead:'Печелете <span class="gold">от всяка активация</span>',
         calcCust:'Клиенти на месец', calcRevM:'Месечен оборот', calcRevY:'Годишен оборот',
         tabM:'€2,99 / Мес.', tabY:'€14,99 / Год.', tabL:'€24,99 Завинаги',
-        demoTag:'Инсталация за 30 сек.', demoHead:'Изтеглете и <span class="gold">тествайте 7 дни безплатно</span>', copyBtn:'КОПИРАЙ'
+        demoTag:'Инсталация за 30 сек.', demoHead:'Изтеглете и <span class="gold">тествайте 7 дни безплатно</span>', copyBtn:'КОПИРАЙ',
+        amzTag:'★ Препоръчани Устройства за D&M TV', amzHead:'Превърнете всеки ТВ в <span class="gold">4K Смарт Кино</span>',
+        amzSub:'Най-бързите устройства за D&M TV плюс 30 дни безплатен Amazon Prime Video:',
+        amz1B:'🔥 #1 Избор', amz1T:'Amazon Fire TV Stick 4K / 4K Max', amz1P:'Инсталация за 30 сек с код <strong>5028443</strong>! 4K Ultra HD, Wi-Fi 6 и Dolby Vision за всеки телевизор.', amz1Btn:'🛒 Виж в Amazon →',
+        amz2B:'📦 4K Google & Android TV', amz2T:'Xiaomi TV Box S & Android TV Box 4K', amz2P:'Пълна нативна D&M TV APK скорост, RAW FFmpeg звук, USB и Bluetooth.', amz2Btn:'📦 Сравни в Amazon →',
+        amz3B:'🎬 30 Дни Безплатно', amz3T:'Amazon Prime & Prime Video', amz3P:'Тествайте 30 дни безплатно: хиляди филми и сериали — стартирайте с 1 бутон от дистанционното D&M TV!', amz3Btn:'✨ 30 Дни Безплатно →',
+        amzNote:'* Партньорски линк: Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.'
       },
       en: {
         navSmartTv:'Samsung & LG TV', navPricing:'Pricing', navFeatures:'Features', navPartner:'Resellers', navDemo:'Download',
@@ -1432,7 +1536,13 @@
         cpLblChannel:'Channel Name or URL (Optional)', cpLblEmail:'Approval Email (if different from PayPal)',
         cpContractSum:'📄 Read Short Creator Agreement (€10 • Paid 3 Days After Going Live)',
         cpAgreeTxt:'I have read and accept the partner agreement (publish after D&M TV approval email; €10 paid 3 days after going live).',
-        cpSubmit:'🚀 Submit Application & Request Approval'
+        cpSubmit:'🚀 Submit Application & Request Approval',
+        amzTag:'★ Recommended Hardware for D&M TV', amzHead:'Turn Any TV Into a <span class="gold">4K Smart Cinema</span>',
+        amzSub:'Top-rated streaming devices built for effortless D&M TV performance plus a 30-day free Amazon Prime Video trial:',
+        amz1B:'🔥 #1 Top Pick', amz1T:'Amazon Fire TV Stick 4K / 4K Max', amz1P:'Fastest 30-second D&M TV setup via Downloader code <strong>5028443</strong>! 4K Ultra HD, Wi-Fi 6 & Dolby Vision for any TV.', amz1Btn:'🛒 View on Amazon →',
+        amz2B:'📦 4K Google & Android TV', amz2T:'Xiaomi TV Box S & Android TV Box 4K', amz2P:'Native D&M TV APK performance with RAW FFmpeg audio, USB & Bluetooth expansion.', amz2Btn:'📦 Compare on Amazon →',
+        amz3B:'🎬 30-Day Free Trial', amz3T:'Amazon Prime & Prime Video', amz3P:'Try free for 30 days: hit movies, originals & fast delivery — launch in 1 tap from D&M TV\'s 5-brand remote!', amz3Btn:'✨ Start 30-Day Free Trial →',
+        amzNote:'* Affiliate Disclosure: As an Amazon Associate I earn from qualifying purchases (Als Amazon-Partner verdiene ich an qualifizierten Verkäufen).'
       }
     };
 
