@@ -218,10 +218,105 @@
     }
     footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 13px; }
     .toast {
-      position: fixed; bottom: 22px; right: 22px; background: #143622;
+      position: fixed; bottom: 88px; right: 22px; background: #143622;
       border: 1px solid #22C55E; color: #BBF7D0; padding: 12px 18px;
       border-radius: 12px; font-weight: 800; font-size: 13px; display: none; z-index: 99;
     }
+
+    /* 5-Language Video Selector Pills */
+    .vlang-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+      color: var(--muted); border-radius: 8px; padding: 5px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .vlang-btn.active { background: var(--gold); color: #090B12; border-color: var(--gold); }
+
+    /* 24/7 5-Language AI Sales & Setup Assistant Widget */
+    .ai-fab {
+      position: fixed; bottom: 20px; right: 20px; z-index: 95;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 18px; border-radius: 999px;
+      background: linear-gradient(135deg, #161C31, #0C101E);
+      border: 1.5px solid var(--gold); color: #FFF; font-weight: 800; font-size: 14px;
+      cursor: pointer; box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 24px rgba(245,183,0,0.22);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .ai-fab:hover { transform: translateY(-2px); box-shadow: 0 18px 46px rgba(0,0,0,0.7), 0 0 32px rgba(245,183,0,0.34); }
+    .ai-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #22C55E;
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.25); flex-shrink: 0;
+    }
+    .ai-win {
+      position: fixed; bottom: 84px; right: 20px; z-index: 96;
+      width: min(392px, calc(100vw - 24px)); height: min(560px, calc(100vh - 110px));
+      background: #0D1120; border: 1.5px solid rgba(245,183,0,0.55); border-radius: 22px;
+      box-shadow: 0 26px 80px rgba(0,0,0,0.78);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    .ai-win.open { display: flex; }
+    .ai-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 16px; background: linear-gradient(135deg, #161D34, #0F1426);
+      border-bottom: 1px solid var(--border);
+    }
+    .ai-head-l { display: flex; align-items: center; gap: 10px; }
+    .ai-head img { width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(245,183,0,0.5); }
+    .ai-title { font-weight: 900; font-size: 14px; color: #FFF; line-height: 1.2; }
+    .ai-sub { font-size: 11.5px; color: #86EFAC; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+    .ai-close {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      color: #FFF; width: 30px; height: 30px; border-radius: 9px; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .ai-msgs {
+      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      background: radial-gradient(500px 260px at 80% 0%, rgba(245,183,0,0.07), transparent 60%), #0A0D18;
+    }
+    .ai-b {
+      max-width: 88%; padding: 11px 13px; border-radius: 14px; font-size: 13.3px; line-height: 1.48;
+      word-break: break-word;
+    }
+    .ai-b.bot {
+      align-self: flex-start; background: #161C31; border: 1px solid rgba(245,183,0,0.22);
+      color: #ECF0FB; border-bottom-left-radius: 4px;
+    }
+    .ai-b.usr {
+      align-self: flex-end; background: linear-gradient(135deg, #F5B700, #E09A00);
+      color: #090B12; font-weight: 700; border-bottom-right-radius: 4px;
+    }
+    .ai-b a { color: var(--gold-light); text-decoration: underline; }
+    .ai-cta {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 9px;
+      padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800;
+      background: linear-gradient(135deg, #22C55E, #16A34A); color: #05120A !important; text-decoration: none !important;
+    }
+    .ai-cta.gold { background: linear-gradient(135deg, #F5B700, #E09A00); }
+    .ai-chips {
+      display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px 6px;
+      background: #0D1120; border-top: 1px solid var(--border); scrollbar-width: none;
+    }
+    .ai-chips::-webkit-scrollbar { display: none; }
+    .ai-chip {
+      white-space: nowrap; flex-shrink: 0; background: rgba(245,183,0,0.11);
+      border: 1px solid rgba(245,183,0,0.34); color: var(--gold-light);
+      padding: 6px 10px; border-radius: 999px; font-size: 11.8px; font-weight: 700; cursor: pointer;
+    }
+    .ai-chip:hover { background: var(--gold); color: #090B12; }
+    .ai-form {
+      display: flex; gap: 8px; padding: 10px 12px; background: #0E1324; border-top: 1px solid var(--border);
+    }
+    .ai-form input {
+      flex: 1; background: #070A13; border: 1px solid rgba(255,255,255,0.14); color: #FFF;
+      border-radius: 11px; padding: 10px 12px; font-size: 13.5px; outline: none;
+    }
+    .ai-form input:focus { border-color: var(--gold); }
+    .ai-send {
+      background: var(--gold); color: #090B12; border: none; border-radius: 11px;
+      padding: 0 14px; font-weight: 900; font-size: 15px; cursor: pointer;
+    }
+    .ai-wa-foot {
+      display: block; text-align: center; padding: 8px 12px; font-size: 12px; font-weight: 800;
+      background: rgba(34,197,94,0.13); color: #86EFAC; border-top: 1px solid rgba(34,197,94,0.25);
+    }
+    .ai-wa-foot:hover { background: rgba(34,197,94,0.24); }
   </style>
 </head>
 <body>
@@ -282,12 +377,19 @@
 
       <div id="video" class="video-shell">
         <div class="video-inner">
-          <video controls playsinline preload="metadata" poster="assets/video_poster.jpg">
-            <source src="dm-tv-promo.mp4" type="video/mp4" />
+          <video id="promoVideo" controls playsinline preload="metadata" poster="assets/video_poster.jpg">
+            <source id="promoVideoSrc" src="videos/dm-tv-promo-tr.mp4" type="video/mp4" />
           </video>
           <div class="video-bar">
-            <span data-i="videoTitle">🎬 <strong>D&M TV Resmi Tanıtım Videosu</strong> (1080p HD)</span>
-            <a href="dm-tv-promo.mp4" download="DM-TV-Tanitim.mp4" style="color:var(--gold);font-weight:800;" data-i="videoDl">⬇ Videoyu İndir</a>
+            <span data-i="videoTitle">🎬 <strong>D&amp;M TV Resmi Tanıtım Videosu</strong> (HD • 5 Dil Seslendirme)</span>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="vlang-btn" data-l="tr" onclick="setLang('tr')">🇹🇷 TR</button>
+              <button type="button" class="vlang-btn" data-l="de" onclick="setLang('de')">🇩🇪 DE</button>
+              <button type="button" class="vlang-btn" data-l="it" onclick="setLang('it')">🇮🇹 IT</button>
+              <button type="button" class="vlang-btn" data-l="fr" onclick="setLang('fr')">🇫🇷 FR</button>
+              <button type="button" class="vlang-btn" data-l="bg" onclick="setLang('bg')">🇧🇬 BG</button>
+              <a id="promoVideoDl" href="videos/dm-tv-promo-tr.mp4" download="DM-TV-Promo-TR.mp4" style="color:var(--gold);font-weight:800;margin-left:8px;" data-i="videoDl">⬇ Videoyu İndir</a>
+            </div>
           </div>
         </div>
       </div>
@@ -532,9 +634,37 @@
 
   <footer>
     <div class="container">
-      © 2026 <strong>D&M TV</strong> — Smart Media Player • WhatsApp: +49 157 3760 1699 • emirhuso12345@gmail.com
+      © 2026 <strong>D&amp;M TV</strong> — Smart Media Player • WhatsApp: +49 157 3760 1699 • emirhuso12345@gmail.com
     </div>
   </footer>
+
+  <!-- 24/7 5-Language AI Sales & Setup Assistant -->
+  <button type="button" id="aiChatFab" class="ai-fab" onclick="toggleAiChat()" aria-label="D&M TV AI Assistant">
+    <span class="ai-dot"></span>
+    <span id="aiFabLabel">🤖 D&amp;M TV Asistan</span>
+  </button>
+
+  <div id="aiChatWin" class="ai-win" role="dialog" aria-label="D&M TV AI Assistant">
+    <div class="ai-head">
+      <div class="ai-head-l">
+        <img src="assets/dm_tv_logo.png" alt="D&M TV" />
+        <div>
+          <div class="ai-title" id="aiTitle">D&amp;M TV AI Satış &amp; Kurulum Asistanı</div>
+          <div class="ai-sub"><span class="ai-dot" style="width:7px;height:7px;box-shadow:none;"></span><span id="aiSub">7/24 Online • 5 Dil</span></div>
+        </div>
+      </div>
+      <button type="button" class="ai-close" onclick="toggleAiChat()">✕</button>
+    </div>
+    <div id="aiMsgs" class="ai-msgs"></div>
+    <div id="aiChips" class="ai-chips"></div>
+    <form class="ai-form" onsubmit="submitAiChat(event)">
+      <input id="aiInput" type="text" autocomplete="off" placeholder="Sorunuzu yazın (Samsung, Fiyat, Bayi...)" />
+      <button type="submit" class="ai-send" id="aiSendBtn">➤</button>
+    </form>
+    <a id="aiWaFoot" class="ai-wa-foot" href="https://wa.me/4915737601699" target="_blank" rel="noopener">
+      💬 WhatsApp ile Canlı Aktivasyon: +49 157 3760 1699
+    </a>
+  </div>
 
   <script>
     const T = {
@@ -766,8 +896,223 @@
     };
 
     let calcMode = 'monthly';
+    let currentLang = 'tr';
+    const AI_API = 'https://dm-tv-852214477816.europe-west3.run.app/api/ai/chat';
+    const AI_UI = {
+      tr: {
+        fab: '🤖 D&M TV Asistan',
+        title: 'D&M TV AI Satış & Kurulum Asistanı',
+        sub: '7/24 Online • TR / DE / IT / FR / BG',
+        ph: 'Sorunuzu yazın (Samsung, Fire TV, Fiyat, Bayi...)',
+        waFoot: '💬 WhatsApp ile Hemen Aktivasyon (+49 157 3760 1699)',
+        welcome: 'Merhaba! 👋 Ben **D&M TV 7/24 AI Asistanı**.\nSamsung/LG TV, Fire TV (5028443), iPhone kurulumu, fiyatlar (€2,99 / €14,99 / €24,99) veya bayilik hakkında anında sorabilirsiniz!',
+        chips: [
+          ['📺 Samsung / LG TV', 'Samsung ve LG TV kurulumu nasıl yapılır?'],
+          ['🔥 Fire TV (5028443)', 'Fire TV Stick ve Android TV nasıl kurulur?'],
+          ['💰 Fiyatlar', 'Fiyatlar ve paketler nedir?'],
+          ['🎮 5 Markalı Kumanda', 'Telefon kumandası ve iPhone kurulumu nasıl?'],
+          ['🏢 Bayi Ol', 'Bayilik ve toptan lisans şartları nedir?']
+        ],
+        ctaLabels: { wa: '💬 WhatsApp\'tan Yaz (+49 157 3760 1699)', portal: '📲 Smart TV M3U Portalını Aç', remote: '🎮 5 Markalı Kumandayı Aç', ios: '🍎 iPhone / iPad Uygulaması', apk: '📲 Android APK İndir' },
+        typing: 'Yanıt hazırlanıyor...'
+      },
+      de: {
+        fab: '🤖 D&M TV Assistent',
+        title: 'D&M TV AI Verkaufs- & Setup-Assistent',
+        sub: '24/7 Online • TR / DE / IT / FR / BG',
+        ph: 'Frage stellen (Samsung, Fire TV, Preise, Partner...)',
+        waFoot: '💬 Sofort-Aktivierung per WhatsApp (+49 157 3760 1699)',
+        welcome: 'Hallo! 👋 Ich bin der **D&M TV 24/7 AI-Assistent**.\nFragen Sie mich alles zu Samsung/LG TV, Fire TV (5028443), iPhone, Preisen (€2,99 / €14,99 / €24,99) oder Partnerkonditionen!',
+        chips: [
+          ['📺 Samsung / LG TV', 'Wie installiere ich auf Samsung oder LG TV?'],
+          ['🔥 Fire TV (5028443)', 'Wie installiere ich auf Fire TV Stick oder Android TV?'],
+          ['💰 Preise', 'Was kosten die Lizenzpakete?'],
+          ['🎮 Fernbedienung', 'Wie funktioniert die 5-Marken Fernbedienung?'],
+          ['🏢 Partner werden', 'Wie funktioniert das Händler- und Partnerprogramm?']
+        ],
+        ctaLabels: { wa: '💬 WhatsApp schreiben (+49 157 3760 1699)', portal: '📲 Smart TV M3U Portal öffnen', remote: '🎮 5-Marken Fernbedienung öffnen', ios: '🍎 iPhone / iPad App öffnen', apk: '📲 Android APK laden' },
+        typing: 'Antwort wird erstellt...'
+      },
+      it: {
+        fab: '🤖 Assistente D&M TV',
+        title: 'Assistente AI Vendite & Setup D&M TV',
+        sub: '24/7 Online • TR / DE / IT / FR / BG',
+        ph: 'Scrivi qui (Samsung, Fire TV, Prezzi, Partner...)',
+        waFoot: '💬 Attivazione Rapida su WhatsApp (+49 157 3760 1699)',
+        welcome: 'Ciao! 👋 Sono l\'**Assistente AI 24/7 di D&M TV**.\nChiedimi pure su Samsung/LG TV, Fire TV (5028443), iPhone, prezzi (€2,99 / €14,99 / €24,99) o programma rivenditori!',
+        chips: [
+          ['📺 Samsung / LG TV', 'Come si installa su Samsung o LG Smart TV?'],
+          ['🔥 Fire TV (5028443)', 'Come si installa su Fire TV Stick o Android TV?'],
+          ['💰 Prezzi', 'Quali sono i prezzi dei piani?'],
+          ['🎮 Telecomando', 'Come funziona il telecomando 5 marche?'],
+          ['🏢 Rivenditori', 'Come funziona il programma rivenditori?']
+        ],
+        ctaLabels: { wa: '💬 Scrivici su WhatsApp (+49 157 3760 1699)', portal: '📲 Apri Portale M3U Smart TV', remote: '🎮 Apri Telecomando 5 Marche', ios: '🍎 Apri App iPhone / iPad', apk: '📲 Scarica APK Android' },
+        typing: 'Sto rispondendo...'
+      },
+      fr: {
+        fab: '🤖 Assistant D&M TV',
+        title: 'Assistant AI Ventes & Installation D&M TV',
+        sub: '24/7 En ligne • TR / DE / IT / FR / BG',
+        ph: 'Posez votre question (Samsung, Fire TV, Tarifs...)',
+        waFoot: '💬 Activation Rapide sur WhatsApp (+49 157 3760 1699)',
+        welcome: 'Bonjour ! 👋 Je suis l\'**Assistant AI 24/7 D&M TV**.\nPosez vos questions sur Samsung/LG TV, Fire TV (5028443), iPhone, tarifs (€2,99 / €14,99 / €24,99) ou programme revendeur !',
+        chips: [
+          ['📺 Samsung / LG TV', 'Comment installer sur Samsung ou LG Smart TV ?'],
+          ['🔥 Fire TV (5028443)', 'Comment installer sur Fire TV Stick ou Android TV ?'],
+          ['💰 Tarifs', 'Quels sont les tarifs des licences ?'],
+          ['🎮 Télécommande', 'Comment marche la télécommande 5 marques ?'],
+          ['🏢 Revendeur', 'Comment fonctionne le programme partenaire revendeur ?']
+        ],
+        ctaLabels: { wa: '💬 Écrire sur WhatsApp (+49 157 3760 1699)', portal: '📲 Ouvrir le Portail M3U Smart TV', remote: '🎮 Ouvrir Télécommande 5 Marques', ios: '🍎 Ouvrir App iPhone / iPad', apk: '📲 Télécharger APK Android' },
+        typing: 'Rédaction en cours...'
+      },
+      bg: {
+        fab: '🤖 D&M TV Асистент',
+        title: 'D&M TV AI Асистент Продажби & Настройка',
+        sub: '24/7 Онлайн • TR / DE / IT / FR / BG',
+        ph: 'Задайте въпрос (Samsung, Fire TV, Цени, Партньор...)',
+        waFoot: '💬 Бърза Активация в WhatsApp (+49 157 3760 1699)',
+        welcome: 'Здравейте! 👋 Аз съм **24/7 AI Асистентът на D&M TV**.\nПопитайте за Samsung/LG TV, Fire TV (5028443), iPhone, цени (€2,99 / €14,99 / €24,99) или партньорство!',
+        chips: [
+          ['📺 Samsung / LG TV', 'Как се инсталира на Samsung или LG Smart TV?'],
+          ['🔥 Fire TV (5028443)', 'Как се инсталира на Fire TV Stick или Android TV?'],
+          ['💰 Цени', 'Какви са цените и пакетите?'],
+          ['🎮 Дистанционно', 'Как работи дистанционното за 5 марки?'],
+          ['🏢 Партньорство', 'Какви са условията за партньори и дистрибутори?']
+        ],
+        ctaLabels: { wa: '💬 Пишете в WhatsApp (+49 157 3760 1699)', portal: '📲 Отвори Smart TV M3U Портал', remote: '🎮 Отвори Дистанционно 5 Марки', ios: '🍎 Отвори за iPhone / iPad', apk: '📲 Изтегли Android APK' },
+        typing: 'Подготвям отговор...'
+      }
+    };
+    const CTA_HREFS = {
+      wa: 'https://wa.me/4915737601699',
+      portal: 'https://dm-tv-852214477816.europe-west3.run.app/portal',
+      remote: 'https://dm-tv-852214477816.europe-west3.run.app/remote',
+      ios: 'app/',
+      apk: 'https://github.com/emirhuso12345-dot/dm-tv-downloads/releases/latest/download/DM-TV.apk'
+    };
+    let aiHistory = [];
+    let aiInitialized = false;
+    let aiBusy = false;
+
+    function escHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function formatAiText(s) {
+      let h = escHtml(s);
+      h = h.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      h = h.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+      return h.replace(/\n/g, '<br>');
+    }
+    function appendAiBubble(role, text, cta) {
+      const box = document.getElementById('aiMsgs');
+      if (!box) return null;
+      const div = document.createElement('div');
+      div.className = 'ai-b ' + (role === 'user' ? 'usr' : 'bot');
+      div.innerHTML = role === 'user' ? escHtml(text) : formatAiText(text);
+      if (role !== 'user' && cta && CTA_HREFS[cta]) {
+        const ui = AI_UI[currentLang] || AI_UI.tr;
+        const a = document.createElement('a');
+        a.className = 'ai-cta' + (cta === 'wa' ? '' : ' gold');
+        a.href = CTA_HREFS[cta];
+        if (cta !== 'ios') { a.target = '_blank'; a.rel = 'noopener'; }
+        a.textContent = (ui.ctaLabels && ui.ctaLabels[cta]) || ui.ctaLabels.wa;
+        div.appendChild(document.createElement('br'));
+        div.appendChild(a);
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+    function syncAiUi(l) {
+      const ui = AI_UI[l] || AI_UI.tr;
+      const fab = document.getElementById('aiFabLabel');
+      const title = document.getElementById('aiTitle');
+      const sub = document.getElementById('aiSub');
+      const inp = document.getElementById('aiInput');
+      const wa = document.getElementById('aiWaFoot');
+      const chips = document.getElementById('aiChips');
+      if (fab) fab.textContent = ui.fab;
+      if (title) title.textContent = ui.title;
+      if (sub) sub.textContent = ui.sub;
+      if (inp) inp.placeholder = ui.ph;
+      if (wa) wa.textContent = ui.waFoot;
+      if (chips) {
+        chips.innerHTML = '';
+        ui.chips.forEach(([label, q]) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ai-chip';
+          b.textContent = label;
+          b.onclick = () => sendAiMessage(q);
+          chips.appendChild(b);
+        });
+      }
+      if (!aiInitialized) {
+        const box = document.getElementById('aiMsgs');
+        if (box) {
+          box.innerHTML = '';
+          appendAiBubble('bot', ui.welcome, 'wa');
+        }
+      }
+    }
+    function toggleAiChat() {
+      const win = document.getElementById('aiChatWin');
+      if (!win) return;
+      const opening = !win.classList.contains('open');
+      win.classList.toggle('open', opening);
+      if (opening) {
+        if (!aiInitialized) {
+          syncAiUi(currentLang);
+          aiInitialized = true;
+        }
+        setTimeout(() => { const i = document.getElementById('aiInput'); if (i) i.focus(); }, 100);
+      }
+    }
+    function submitAiChat(e) {
+      e.preventDefault();
+      const inp = document.getElementById('aiInput');
+      if (!inp) return;
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      sendAiMessage(text);
+    }
+    async function sendAiMessage(text) {
+      if (aiBusy || !text) return;
+      aiBusy = true;
+      aiInitialized = true;
+      appendAiBubble('user', text);
+      const ui = AI_UI[currentLang] || AI_UI.tr;
+      const typingDiv = appendAiBubble('bot', ui.typing);
+      try {
+        const res = await fetch(AI_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, lang: currentLang, history: aiHistory.slice(-6) })
+        });
+        const data = await res.json();
+        if (typingDiv) typingDiv.remove();
+        if (data && data.ok && data.reply) {
+          appendAiBubble('bot', data.reply, data.cta || 'wa');
+          aiHistory.push({ role: 'user', text });
+          aiHistory.push({ role: 'assistant', text: data.reply });
+          if (aiHistory.length > 12) aiHistory = aiHistory.slice(-12);
+        } else {
+          appendAiBubble('bot', ui.welcome, 'wa');
+        }
+      } catch {
+        if (typingDiv) typingDiv.remove();
+        appendAiBubble('bot', ui.welcome, 'wa');
+      } finally {
+        aiBusy = false;
+      }
+    }
+
     function setLang(l) {
       if (!T[l]) l = 'tr';
+      currentLang = l;
       localStorage.setItem('dmtv_site_lang', l);
       document.documentElement.lang = l;
       const d = T[l];
@@ -775,12 +1120,27 @@
         const k = el.getAttribute('data-i');
         if (d[k]) el.innerHTML = d[k];
       });
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.l === l));
+      document.querySelectorAll('.lang-btn, .vlang-btn').forEach(b => b.classList.toggle('active', b.dataset.l === l));
       const img = document.getElementById('promoImg');
       const dl = document.getElementById('promoDl');
-      img.src = 'assets/promo_' + l + '.png';
-      dl.href = 'assets/promo_' + l + '.png';
-      dl.download = 'DM-TV-Promo-' + l.toUpperCase() + '.png';
+      if (img) img.src = 'assets/promo_' + l + '.png';
+      if (dl) {
+        dl.href = 'assets/promo_' + l + '.png';
+        dl.download = 'DM-TV-Promo-' + l.toUpperCase() + '.png';
+      }
+      const v = document.getElementById('promoVideo');
+      const vs = document.getElementById('promoVideoSrc');
+      const vdl = document.getElementById('promoVideoDl');
+      const targetVid = 'videos/dm-tv-promo-' + l + '.mp4';
+      if (vs && vs.getAttribute('src') !== targetVid) {
+        vs.setAttribute('src', targetVid);
+        if (v) v.load();
+      }
+      if (vdl) {
+        vdl.href = targetVid;
+        vdl.download = 'DM-TV-Promo-' + l.toUpperCase() + '.mp4';
+      }
+      syncAiUi(l);
     }
     function setCalcMode(m) {
       calcMode = m;
