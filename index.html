@@ -476,6 +476,53 @@
     }
     .code-display:hover { transform: scale(1.02); box-shadow: 0 0 50px rgba(255, 214, 72, 0.65); }
 
+    /* Creator Partner Form (#creator-partner) */
+    .cp-card {
+      max-width: 820px; margin: 0 auto; padding: 34px 30px;
+      border-color: rgba(245, 183, 0, 0.42);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52), 0 0 36px rgba(245, 183, 0, 0.14);
+    }
+    .cp-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 16px 0 24px;
+    }
+    .cp-pill {
+      padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      background: rgba(245, 183, 0, 0.12); border: 1px solid rgba(255, 214, 98, 0.36); color: #FFE896;
+    }
+    .cp-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; }
+    .cp-field { display: flex; flex-direction: column; gap: 6px; }
+    .cp-field.full { grid-column: 1 / -1; }
+    .cp-field label { font-size: 13px; font-weight: 700; color: #E2E8F8; }
+    .cp-field input, .cp-field select {
+      width: 100%; padding: 13px 15px; border-radius: 12px;
+      background: rgba(8, 12, 24, 0.85); border: 1px solid rgba(255, 214, 98, 0.28);
+      color: #F8FAFC; font-size: 14.5px; outline: none; transition: border-color 0.2s;
+    }
+    .cp-field input:focus, .cp-field select:focus {
+      border-color: var(--gold-bright); box-shadow: 0 0 0 3px rgba(245, 183, 0, 0.16);
+    }
+    .cp-contract {
+      grid-column: 1 / -1; background: rgba(7, 11, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 12px 16px;
+      font-size: 13px; color: #CBD5E1; line-height: 1.6;
+    }
+    .cp-contract summary { cursor: pointer; font-weight: 800; color: var(--gold-bright); }
+    .cp-check {
+      grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13.5px; color: #E2E8F8; cursor: pointer;
+    }
+    .cp-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: #F5B700; flex-shrink: 0; }
+    .cp-status {
+      grid-column: 1 / -1; display: none; padding: 13px 16px; border-radius: 12px;
+      font-size: 14px; font-weight: 700; text-align: center;
+    }
+    .cp-status.ok { display: block; background: rgba(22, 163, 74, 0.2); border: 1px solid #4ADE80; color: #BBF7D0; }
+    .cp-status.err { display: block; background: rgba(220, 38, 38, 0.2); border: 1px solid #F87171; color: #FECACA; }
+    @media (max-width: 640px) {
+      .cp-form { grid-template-columns: 1fr; }
+      .cp-card { padding: 24px 18px; }
+    }
+
     footer {
       border-top: 1px solid rgba(255, 214, 98, 0.22);
       background: rgba(5, 7, 14, 0.82); backdrop-filter: blur(12px);
@@ -915,9 +962,78 @@
     </div>
   </section>
 
+  <div class="glow-divider"></div>
+
+  <!-- YouTube & TikTok Creator Partner Section -->
+  <section id="creator-partner">
+    <div class="container">
+      <div class="glass-card cp-card" style="text-align:center;">
+        <div class="sec-tag" data-i="cpTag">🎬 YouTube &amp; TikTok Tanıtım Partneri</div>
+        <h2 data-i="cpHead">Kanalında D&amp;M TV'yi Tanıt, <span class="gold">€10 Kazan!</span></h2>
+        <p style="color:#CBD5E1;max-width:650px;margin:10px auto 0;font-size:15px;" data-i="cpSub">
+          Teknoloji, yapay zeka veya akıllı TV içeriği üreten YouTube &amp; TikTok kanalları için hızlı tanıtım iş birliği. Kısa formu doldurun; onay e-postamızı aldıktan sonra videonuzu yayınlayın!
+        </p>
+        <div class="cp-pills">
+          <span class="cp-pill" data-i="cpP1">💰 Kanal Başına €10</span>
+          <span class="cp-pill" data-i="cpP2">💳 PayPal Ödeme</span>
+          <span class="cp-pill" data-i="cpP3">⏱️ Yayından 3 Gün Sonra Ödeme</span>
+          <span class="cp-pill" data-i="cpP4">✅ Ön Onay Sonrası Yayın</span>
+        </div>
+
+        <form id="creatorPartnerForm" class="cp-form" onsubmit="submitCreatorPartner(event)">
+          <input type="text" id="cpHp" name="website_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" />
+          <div class="cp-field">
+            <label for="cpFullName" data-i="cpLblName">Ad Soyad *</label>
+            <input type="text" id="cpFullName" required placeholder="Örn: Ahmet Yılmaz" />
+          </div>
+          <div class="cp-field">
+            <label for="cpPaypal" data-i="cpLblPaypal">PayPal Ödeme Bilgisi (E-posta / PayPal.me) *</label>
+            <input type="text" id="cpPaypal" required placeholder="ornek@paypal-mail.com (veya IBAN)" />
+          </div>
+          <div class="cp-field">
+            <label for="cpPlatform" data-i="cpLblPlatform">Platform</label>
+            <select id="cpPlatform">
+              <option value="YouTube">YouTube</option>
+              <option value="TikTok">TikTok</option>
+              <option value="YouTube + TikTok">YouTube + TikTok</option>
+            </select>
+          </div>
+          <div class="cp-field">
+            <label for="cpChannel" data-i="cpLblChannel">Kanal Adı veya Linki (İsteğe Bağlı)</label>
+            <input type="text" id="cpChannel" placeholder="https://youtube.com/@kanaliniz" />
+          </div>
+          <div class="cp-field full">
+            <label for="cpEmail" data-i="cpLblEmail">Onay E-postası Adresi (PayPal e-postanızdan farklıysa)</label>
+            <input type="email" id="cpEmail" placeholder="iletisim@kanaliniz.com" />
+          </div>
+
+          <details class="cp-contract">
+            <summary data-i="cpContractSum">📄 Kısa Tanıtım Partnerliği Sözleşmesini Oku (€10 • 3 Gün Sonra Ödeme)</summary>
+            <div style="margin-top:10px;">
+              <strong>1. Ön Onay:</strong> Formu doldurduğunuzda başvurunuz D&amp;M TV yetkilisine otomatik iletilir. Resmi onay e-postamız gelmeden tanıtım videosu yayınlanmaz.<br>
+              <strong>2. Yayın &amp; Linkler:</strong> Onay sonrası örnek Türkçe videomuz (<a href="videos/dm-tv-promo-tr.mp4?v=2" style="color:var(--gold-bright);">dm-tv-promo-tr.mp4</a>) veya kendi anlatımınızla yayın yapılır; açıklama ve sabit yorumda <code>https://dmtvapp.de</code> yer alır. D&amp;M TV yalnızca Smart TV Medya Oynatıcı &amp; Akıllı Kumanda uygulamasıdır.<br>
+              <strong>3. Ücret &amp; 3 Gün Sonra Ödeme:</strong> Onaylı her kanal için sabit <strong>€10</strong> ücret, videonun herkese açık yayına girmesinden tam <strong>3 gün sonra</strong> formdaki PayPal (veya karşılıklı mutabakatla IBAN/Wise) hesabına ödenir.<br>
+              <strong>4. Yayında Kalma:</strong> 3 gün dolmadan silinen veya gizlenen videolar için ödeme yapılmaz; yayınlanan video en az 12 ay yayında kalır.
+            </div>
+          </details>
+
+          <label class="cp-check">
+            <input type="checkbox" id="cpAgree" required />
+            <span data-i="cpAgreeTxt">Tanıtım sözleşmesini okudum; D&amp;M TV onay e-postası geldikten sonra yayın yapacağımı ve €10 ödemenin video yayına girdikten 3 gün sonra teslim edileceğini kabul ediyorum.</span>
+          </label>
+
+          <div class="cp-field full" style="align-items:center;margin-top:4px;">
+            <button type="submit" id="cpSubmitBtn" class="btn btn-gold" style="min-width:280px;justify-content:center;" data-i="cpSubmit">🚀 Başvuruyu Gönder &amp; Onay İste</button>
+          </div>
+          <div id="cpStatus" class="cp-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="container">
-      © 2026 <strong class="gold">D&amp;M TV</strong> — Smart Media Player • <strong>dmtvapp.de</strong> • WhatsApp: +49 157 3760 1699 • info@dmtvapp.de
+      © 2026 <strong class="gold">D&amp;M TV</strong> — Smart Media Player • <strong>dmtvapp.de</strong> • <a href="#creator-partner" style="color:var(--gold-bright);">🎬 YouTube &amp; TikTok Partner</a> • WhatsApp: +49 157 3760 1699 • info@dmtvapp.de
     </div>
   </footer>
 
@@ -1292,7 +1408,15 @@
         calcTag:'Partner Revenue Calculator', calcHead:'Scale as a Partner <span class="gold">on Every Activation</span>',
         calcCust:'Monthly Clients', calcRevM:'Monthly Revenue', calcRevY:'Annual Revenue',
         tabM:'€2.99 / Mo', tabY:'€14.99 / Yr', tabL:'€24.99 Lifetime',
-        demoTag:'30-Second Setup', demoHead:'Download Now & <span class="gold">Try 7 Days Free</span>', copyBtn:'COPY'
+        demoTag:'30-Second Setup', demoHead:'Download Now & <span class="gold">Try 7 Days Free</span>', copyBtn:'COPY',
+        cpTag:'🎬 YouTube & TikTok Creator Partner', cpHead:'Feature D&M TV on Your Channel, <span class="gold">Earn €10!</span>',
+        cpSub:'Fast collaboration for YouTube & TikTok tech, AI, and Smart TV creators. Submit the short form and publish once you receive our approval email!',
+        cpP1:'💰 €10 Per Channel', cpP2:'💳 PayPal Payout', cpP3:'⏱️ Paid 3 Days After Publishing', cpP4:'✅ Publish After Approval',
+        cpLblName:'Full Name *', cpLblPaypal:'PayPal Payment Email / PayPal.me *', cpLblPlatform:'Platform',
+        cpLblChannel:'Channel Name or URL (Optional)', cpLblEmail:'Approval Email (if different from PayPal)',
+        cpContractSum:'📄 Read Short Creator Agreement (€10 • Paid 3 Days After Going Live)',
+        cpAgreeTxt:'I have read and accept the partner agreement (publish after D&M TV approval email; €10 paid 3 days after going live).',
+        cpSubmit:'🚀 Submit Application & Request Approval'
       }
     };
 
@@ -1629,6 +1753,43 @@
       t.textContent = 'tv.dmtvapp.de ✓';
       t.style.display = 'block';
       setTimeout(() => t.style.display = 'none', 2200);
+    }
+    async function submitCreatorPartner(e) {
+      e.preventDefault();
+      const btn = document.getElementById('cpSubmitBtn');
+      const st = document.getElementById('cpStatus');
+      const payload = {
+        fullName: document.getElementById('cpFullName').value.trim(),
+        paypalInfo: document.getElementById('cpPaypal').value.trim(),
+        platform: document.getElementById('cpPlatform').value,
+        channelUrl: document.getElementById('cpChannel').value.trim(),
+        contactEmail: document.getElementById('cpEmail').value.trim(),
+        acceptedContract: document.getElementById('cpAgree').checked,
+        website_hp: document.getElementById('cpHp').value
+      };
+      if (st) { st.className = 'cp-status'; st.textContent = ''; }
+      if (btn) { btn.disabled = true; btn.style.opacity = '0.7'; }
+      try {
+        const res = await fetch('https://tv.dmtvapp.de/bayi-bot/api/creator/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          st.className = 'cp-status ok';
+          st.textContent = '✅ ' + (data.message || 'Başvurunuz alındı! Onay e-postanız ulaştığında videonuzu paylaşabilirsiniz.');
+          document.getElementById('creatorPartnerForm').reset();
+        } else {
+          st.className = 'cp-status err';
+          st.textContent = '⚠️ ' + ((data && data.error) || 'Lütfen tüm zorunlu alanları kontrol edin.');
+        }
+      } catch (err) {
+        st.className = 'cp-status err';
+        st.textContent = '⚠️ Bağlantı hatası. Doğrudan info@dmtvapp.de veya WhatsApp (+49 157 3760 1699) üzerinden yazabilirsiniz.';
+      } finally {
+        if (btn) { btn.disabled = false; btn.style.opacity = '1'; }
+      }
     }
     const browserLang = (navigator.language || 'tr').slice(0, 2).toLowerCase();
     const initLang = localStorage.getItem('dmtv_site_lang') || (T[browserLang] ? browserLang : 'tr');
