@@ -27,7 +27,7 @@
       --safe-bot: env(safe-area-inset-bottom, 0px);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif; min-height: 100%; }
+    html, body { margin: 0; padding: 0; background: radial-gradient(700px 420px at 50% -10%, rgba(245,183,0,0.16), transparent 65%), radial-gradient(600px 380px at 85% 90%, rgba(255,132,24,0.12), transparent 65%), var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif; min-height: 100%; }
     button, input { font-family: inherit; }
 
     /* Top Header */
@@ -75,18 +75,55 @@
     }
     .chip.active { background: var(--gold); color: #080A12; border-color: var(--gold); }
 
+    /* Website-Style Luminous Color-Coded Smart Category Square Tiles */
+    .cat-sec-lbl {
+      font-size: 11.5px; font-weight: 900; color: var(--gold); letter-spacing: 0.9px;
+      text-transform: uppercase; margin: 2px 0 9px;
+    }
+    .cat-tiles {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 9px; margin-bottom: 14px;
+    }
+    .cat-tile {
+      border-radius: 14px; padding: 11px 12px; cursor: pointer;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 86px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.42); transition: 0.16s ease;
+    }
+    .cat-tile:active { transform: scale(0.97); }
+    .cat-tile.active {
+      border-color: #FFF !important;
+      box-shadow: 0 0 0 2.5px var(--gold), 0 0 26px rgba(245,183,0,0.5);
+    }
+    .cat-tile-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .cat-badge {
+      padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 900;
+      color: #FFF; letter-spacing: 0.4px;
+    }
+    .cat-cnt { font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.84); }
+    .cat-title { font-size: 13.5px; font-weight: 900; color: #FFF; margin-top: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cat-bar { height: 4px; border-radius: 999px; background: rgba(255,255,255,0.2); margin-top: 8px; overflow: hidden; }
+    .cat-bar-fill { width: 68%; height: 100%; background: var(--gold); border-radius: 999px; }
+
     /* Channel Grid */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 10px; }
     .ch-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px; display: flex; flex-direction: column; gap: 8px; cursor: pointer;
-      position: relative; transition: 0.14s;
+      background: linear-gradient(160deg, rgba(24,29,48,0.94), rgba(13,16,28,0.96));
+      border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 11px; display: flex; flex-direction: column; gap: 7px; cursor: pointer;
+      position: relative; transition: 0.14s; box-shadow: 0 8px 22px rgba(0,0,0,0.35);
     }
     .ch-card:active { transform: scale(0.97); border-color: var(--gold); }
     .ch-logo-wrap {
-      height: 58px; background: #0C0E18; border-radius: 10px;
+      height: 58px; background: #0A0D18; border-radius: 10px; position: relative;
       display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 6px;
     }
+    .ch-badge-mini {
+      position: absolute; top: 5px; left: 5px; padding: 2px 6px; border-radius: 5px;
+      font-size: 9px; font-weight: 900; color: #FFF;
+    }
+    .ch-accent-bar { height: 3px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; margin-top: 2px; }
+    .ch-accent-fill { width: 64%; height: 100%; border-radius: 999px; }
     .ch-logo-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .ch-fallback { font-weight: 900; font-size: 18px; color: var(--gold); letter-spacing: 1px; }
     .ch-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -502,7 +539,75 @@
       }
     }
 
-    // --- Fast M3U Parser ---
+    // --- Smart M3U Auto-Organizer (Exact Website-Style Color-Coded Categories, 5 Languages!) ---
+    const SMART_CATS = {
+      ulusal: { order:1, icon:'📺', bg:'#1E293B', accent:'#F5B700', badge:'ULUSAL', titles:{ tr:'Ulusal Kanallar', de:'Nationale Sender', it:'Canali Nazionali', fr:'Chaînes Nationales', bg:'Национални' } },
+      spor: { order:2, icon:'⚽', bg:'#7F1D1D', accent:'#EF4444', badge:'SPOR 4K', titles:{ tr:'Spor Kanalları', de:'Sport 4K & Live', it:'Sport 4K & Live', fr:'Sports 4K', bg:'Спорт 4K' } },
+      haber: { order:3, icon:'📰', bg:'#1E3A8A', accent:'#3B82F6', badge:'HABER HD', titles:{ tr:'Haber Kanalları', de:'Nachrichten Live', it:'Notizie Live', fr:'Actualités', bg:'Новини HD' } },
+      sinema: { order:4, icon:'🎬', bg:'#78350F', accent:'#F59E0B', badge:'SİNEMA', titles:{ tr:'Sinema & Film', de:'Kino & Filme', it:'Cinema & Film', fr:'Cinéma & Films', bg:'Кино & Филми' } },
+      netflix: { order:5, icon:'🔴', bg:'#5C0B0E', accent:'#E50914', badge:'NETFLIX', titles:{ tr:'Netflix', de:'Netflix', it:'Netflix', fr:'Netflix', bg:'Netflix' } },
+      prime: { order:6, icon:'🔵', bg:'#0C4A6E', accent:'#00A8E1', badge:'PRIME', titles:{ tr:'Prime Video', de:'Prime Video', it:'Prime Video', fr:'Prime Video', bg:'Prime Video' } },
+      disney: { order:7, icon:'✨', bg:'#1E1B4B', accent:'#6366F1', badge:'DISNEY+', titles:{ tr:'Disney+', de:'Disney+', it:'Disney+', fr:'Disney+', bg:'Disney+' } },
+      belgesel: { order:8, icon:'🌿', bg:'#064E3B', accent:'#10B981', badge:'BELGESEL', titles:{ tr:'Belgesel & Doğa', de:'Dokumentation', it:'Documentari', fr:'Documentaires', bg:'Документални' } },
+      cocuk: { order:9, icon:'🧸', bg:'#134E4A', accent:'#14B8A6', badge:'ÇOCUK', titles:{ tr:'Çocuk & Aile', de:'Kinder & Familie', it:'Bambini', fr:'Enfants', bg:'Детски' } },
+      muzik: { order:10, icon:'🎵', bg:'#581C87', accent:'#A855F7', badge:'MÜZİK HD', titles:{ tr:'Müzik & Eğlence', de:'Musik & Show', it:'Musica & Show', fr:'Musique & Show', bg:'Музика HD' } },
+      diger: { order:11, icon:'🌍', bg:'#1E293B', accent:'#94A3B8', badge:'CANLI HD', titles:{ tr:'Uluslararası & Diğer', de:'International', it:'Internazionali', fr:'International', bg:'Международни' } },
+      aksiyon: { order:12, icon:'💥', bg:'#7C2D12', accent:'#F97316', badge:'AKSİYON', titles:{ tr:'Aksiyon & Macera', de:'Action & Abenteuer', it:'Azione', fr:'Action', bg:'Екшън' } },
+      yerli: { order:13, icon:'🇹🇷', bg:'#7F1D1D', accent:'#F5B700', badge:'YERLİ', titles:{ tr:'Yerli Yapımlar', de:'Türkische Hits', it:'Produzioni Turche', fr:'Sélection Turque', bg:'Турски' } },
+      komedi: { order:14, icon:'😂', bg:'#14532D', accent:'#4ADE80', badge:'KOMEDİ', titles:{ tr:'Komedi & Aile', de:'Komödie & Familie', it:'Commedia', fr:'Comédie', bg:'Комедия' } },
+      dram: { order:15, icon:'🎭', bg:'#312E81', accent:'#818CF8', badge:'DRAM', titles:{ tr:'Dram & Romantik', de:'Drama & Romantik', it:'Dramma', fr:'Drame', bg:'Драма' } },
+      bilimkurgu: { order:16, icon:'🚀', bg:'#4C1D95', accent:'#C084FC', badge:'SCI-FI', titles:{ tr:'Bilim Kurgu & Korku', de:'Sci-Fi & Horror', it:'Sci-Fi & Horror', fr:'Sci-Fi & Horreur', bg:'Фантастика' } },
+      premium_vod: { order:17, icon:'⭐', bg:'#1E293B', accent:'#F5B700', badge:'PREMİUM', titles:{ tr:'Premium Seçki', de:'Premium Auswahl', it:'Selezione Premium', fr:'Sélection Premium', bg:'Премиум' } }
+    };
+    function normSmart(s) {
+      return String(s || '').toLowerCase().replace(/ı/g,'i').replace(/İ/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c');
+    }
+    function cleanChName(raw) {
+      let n = String(raw || '').trim();
+      n = n.replace(/^[\[\(\|#*=•-]*\s*(?:TR|DE|EN|IT|FR|BG|VIP|RAW|HEVC|UHD|FHD|HD|4K|SD|EU|UK|US)\s*[\]\)\|:#*=•-]+\s*/i, '');
+      n = n.replace(/^[\|#*=•-]+\s*/, '').trim();
+      return n || String(raw || 'Kanal').trim();
+    }
+    function classifySmartCat(name, rawGroup, type) {
+      const h = normSmart((rawGroup || '') + ' ' + (name || ''));
+      if (type === 'movies' || type === 'series') {
+        if (/\bnetflix\b|\bnf\s*[-:|]/i.test(h)) return 'netflix';
+        if (/\bprime\s*video\b|\bamazon\s*prime\b|\bamazon\b|\bprime\s*(tr|de|film|dizi|movies|series)/i.test(h)) return 'prime';
+        if (/\bdisney\+?|\bpixar\b|\bmarvel\b|\bstar\s*wars\b/i.test(h)) return 'disney';
+        if (/\baksiyon|\baction|\bmacera|\badventure|\bgerilim|\bthriller|\bsavas|\bwar\b|\bsuc\b|\bcrime/i.test(h)) return 'aksiyon';
+        if (/\byerli|\bturk|\btr\s*film|\btr\s*dizi|\bblutv|\bexxen|\bgain\b|\btabii|\bpuhu/i.test(h)) return 'yerli';
+        if (/\bkomedi|\bcomedy|\baile|\bfamily|\banimasyon|\banimation|\bcocuk|\bkids|\bcartoon/i.test(h)) return 'komedi';
+        if (/\bbilim\s*kurgu|\bsci-?fi|\bfantastik|\bfantasy|\bkorku|\bhorror|\bgizem/i.test(h)) return 'bilimkurgu';
+        if (/\bdram|\bdrama|\bromantik|\bromance|\btarih|\bhistory/i.test(h)) return 'dram';
+        if (/\bbelgesel|\bdocu|\bdoku/i.test(h)) return 'belgesel';
+        return 'premium_vod';
+      }
+      if (/\bspor|\bsport|\bbein\s*sp|\bs\s*sport|\btivibu\s*sp|\bexxen\s*sp|\ba\s*spor|\btrt\s*spor|\bsky\s*sport|\bdazn\b|\beurosport|\bespn\b|\bnba\b|\bufc\b|\bf1\b|\bfutbol|\bfootball/i.test(h)) return 'spor';
+      if (/\bhaber|\bnews\b|\bcnn\b|\bntv\b|\bhaberturk|\ba\s*haber|\btrt\s*haber|\bhalk\s*tv|\bsozcu|\btele1|\btgrt\s*haber|\btv100|\btagesschau|\bn-?tv\b|\bwelt\b|\beuronews|\bbbc\s*news|\bfrance\s*24|\brai\s*news/i.test(h)) return 'haber';
+      if (/\bcocuk|\bkids\b|\bkinder|\bcartoon|\bminika|\bnickelodeon|\bboomerang|\bkika\b|\bsuper\s*rtl|\btrt\s*cocuk|\bdisney\s*jr|\bdisney\s*channel/i.test(h)) return 'cocuk';
+      if (/\bbelgesel|\bdocu|\bdoku|\bnat\s*geo|\bnational\s*geo|\bdiscovery|\bhistory\b|\bbbc\s*earth|\banimal\s*planet|\barte\b|\btrt\s*belgesel|\btlc\b|\bdmax\b/i.test(h)) return 'belgesel';
+      if (/\bmuzik|\bmusic|\bmusik|\bkral\b|\bpower\s*t|\bdream\s*t|\bnumber\s*1|\bmtv\b|\bvh1\b|\bdeluxe\s*music|\bradyo|\bradio/i.test(h)) return 'muzik';
+      if (/\bnetflix\b|\bnf\s*[-:|]/i.test(h)) return 'netflix';
+      if (/\bprime\s*video\b|\bamazon\s*prime\b|\bamazon\b/i.test(h)) return 'prime';
+      if (/\bdisney\+?|\bpixar\b|\bmarvel\b/i.test(h)) return 'disney';
+      if (/\bsinema|\bcinema|\bmovie|\bfilm|\baksiyon|\baction|\bhbo\b|\bfx\b|\bmoviemax|\bbein\s*movies|\bsky\s*cinema|\bwarner|\bparamount/i.test(h)) return 'sinema';
+      if (/\bulusal|\bnational|\bgenel|\btrt\s*1|\btrt1|\batv\b|\bshow\s*tv|\bstar\s*tv|\bkanal\s*d|\bnow\s*tv|\bfox\b|\btv8|\bkanal\s*7|\bbeyaz\s*tv|\b360\b|\bteve2|\ba2\b|\bard\b|\bzdf\b|\brtl\b|\bprosieben|\bsat\.?1|\brai\s*[123]|\btf1\b|\bfrance\s*[23]|\bbnt\b|\bbtv\b|\bnova\s*tv/i.test(h)) return 'ulusal';
+      return 'diger';
+    }
+    function getSmartCatMeta(catId) {
+      const d = SMART_CATS[catId] || SMART_CATS.diger;
+      return Object.assign({ id: catId, title: (d.titles && d.titles[webLang]) || d.titles.tr }, d);
+    }
+    function ensureOrganized(list) {
+      return (list || []).map(c => {
+        if (c.catId && SMART_CATS[c.catId]) return c;
+        const clean = cleanChName(c.name);
+        const catId = classifySmartCat(clean, c.rawGroup || c.group, c.type || 'live');
+        return Object.assign({}, c, { name: clean, rawGroup: c.rawGroup || c.group, catId });
+      });
+    }
+
+    // --- Fast M3U Parser (With Automatic Smart Categorization!) ---
     function parseM3u(text) {
       const lines = text.split(/\r?\n/);
       const out = [];
@@ -518,22 +623,26 @@
           cur = { name: name || 'Kanal', logo: logoM ? logoM[1] : '', group: (grpM && grpM[1]) ? grpM[1].trim() : 'Genel' };
         } else if (!line.startsWith('#') && /^https?:\/\//i.test(line)) {
           if (!cur) cur = { name: 'Yayın', logo: '', group: 'Genel' };
+          if (cur.name.startsWith('***') || cur.name.startsWith('###') || cur.name.startsWith('===')) { cur = null; continue; }
           const lowerUrl = line.toLowerCase();
           const lowerGrp = cur.group.toLowerCase();
           let type = 'live';
-          if (lowerUrl.includes('/movie/') || lowerGrp.includes('film') || lowerGrp.includes('vod') || lowerGrp.includes('sinema')) type = 'movies';
-          else if (lowerUrl.includes('/series/') || lowerGrp.includes('dizi') || lowerGrp.includes('series') || /s\d+\s*e\d+/i.test(cur.name)) type = 'series';
+          if (lowerUrl.includes('/series/') || lowerGrp.includes('dizi') || lowerGrp.includes('series') || /s\d+\s*e\d+/i.test(cur.name)) type = 'series';
+          else if (lowerUrl.includes('/movie/') || /\.(mp4|mkv|avi|mov)(\?|$)/i.test(lowerUrl) || lowerGrp.includes('film') || lowerGrp.includes('vod') || lowerGrp.includes('sinema') || lowerGrp.includes('movie')) type = 'movies';
 
-          // Optimize Xtream .ts live URLs to .m3u8 for iPhone Safari HLS
           let playUrl = line;
           if (type === 'live' && /\.ts(\?.*)?$/i.test(playUrl)) {
             playUrl = playUrl.replace(/\.ts(\?.*)?$/i, '.m3u8$1');
           }
+          const clean = cleanChName(cur.name);
+          const catId = classifySmartCat(clean, cur.group, type);
           out.push({
-            id: `${out.length}_${cur.name.slice(0, 12)}`,
-            name: cur.name,
+            id: `${out.length}_${clean.slice(0, 12)}`,
+            name: clean,
             logo: cur.logo,
-            group: cur.group,
+            group: getSmartCatMeta(catId).title,
+            rawGroup: cur.group,
+            catId,
             url: playUrl,
             rawUrl: line,
             type
@@ -603,11 +712,11 @@
       if (!item) return;
       const cached = await idbGet('pl_' + id);
       if (Array.isArray(cached) && cached.length > 0) {
-        channels = cached;
-        await idbSet('channels', cached);
+        channels = ensureOrganized(cached);
+        await idbSet('channels', channels);
         localStorage.setItem('dmtv_active_pl', id);
         localStorage.setItem('dmtv_list_name', item.name);
-        statusBanner = { type: 'ok', text: `✓ "${item.name}" listesine geçildi (${cached.length} kanal).` };
+        statusBanner = { type: 'ok', text: `✓ "${item.name}" listesine geçildi (${channels.length} kanal — otomatik düzenlendi).` };
         switchTab('live');
       } else if (item.url) {
         await fetchPlaylist({ url: item.url, preferHls: true }, item.name);
@@ -801,41 +910,71 @@
         return;
       }
 
-      // Filter channels for active tab
-      let pool = currentTab === 'favorites'
+      // Filter channels for active tab (Auto-Organized into Website-Style Luminous Square Categories!)
+      let basePool = currentTab === 'favorites'
         ? channels.filter(c => favorites.has(c.id))
         : channels.filter(c => c.type === currentTab);
 
-      const groups = ['Tümü', ...Array.from(new Set(pool.map(c => c.group))).slice(0, 60)];
-      if (!groups.includes(selectedGroup)) selectedGroup = 'Tümü';
-      if (selectedGroup !== 'Tümü') pool = pool.filter(c => c.group === selectedGroup);
+      const countsByCat = {};
+      basePool.forEach(c => {
+        const cid = c.catId || 'diger';
+        countsByCat[cid] = (countsByCat[cid] || 0) + 1;
+      });
+      const smartCats = Object.keys(countsByCat)
+        .map(cid => Object.assign({}, getSmartCatMeta(cid), { count: countsByCat[cid] }))
+        .sort((a, b) => a.order - b.order);
+
+      if (selectedGroup !== 'Tümü' && !countsByCat[selectedGroup]) selectedGroup = 'Tümü';
+      let pool = selectedGroup === 'Tümü' ? basePool : basePool.filter(c => (c.catId || 'diger') === selectedGroup);
       if (searchQuery.trim()) {
         const q = searchQuery.trim().toLowerCase();
-        pool = pool.filter(c => c.name.toLowerCase().includes(q) || c.group.toLowerCase().includes(q));
+        pool = pool.filter(c => c.name.toLowerCase().includes(q) || getSmartCatMeta(c.catId).title.toLowerCase().includes(q) || (c.rawGroup || '').toLowerCase().includes(q));
       }
       currentFiltered = pool;
       const visible = pool.slice(0, pageLimit);
 
+      const allTileActive = selectedGroup === 'Tümü';
+      const tilesHtml = currentTab !== 'favorites' && smartCats.length > 0 ? `
+        <div class="cat-sec-lbl">✦ OTOMATİK DÜZENLİ KATEGORİLER (${smartCats.length})</div>
+        <div class="cat-tiles">
+          <div class="cat-tile ${allTileActive ? 'active' : ''}" style="background:linear-gradient(135deg,#252014,#131628);border-color:var(--gold);" onclick="selectedGroup='Tümü';pageLimit=120;render();">
+            <div class="cat-tile-top"><span class="cat-badge" style="background:var(--gold);color:#090B12;">TÜMÜ</span><span class="cat-cnt">${basePool.length}</span></div>
+            <div class="cat-title">⭐ Tümü</div>
+            <div class="cat-bar"><div class="cat-bar-fill"></div></div>
+          </div>
+          ${smartCats.map(ct => `
+            <div class="cat-tile ${selectedGroup === ct.id ? 'active' : ''}" style="background:${ct.bg};border-color:${ct.accent};" onclick="selectedGroup='${ct.id}';pageLimit=120;render();">
+              <div class="cat-tile-top"><span class="cat-badge" style="background:${ct.accent};">${esc(ct.badge)}</span><span class="cat-cnt">${ct.count}</span></div>
+              <div class="cat-title">${ct.icon} ${esc(ct.title)}</div>
+              <div class="cat-bar"><div class="cat-bar-fill"></div></div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
       main.innerHTML = `
         ${bannerHtml}
         <input class="search-box" placeholder="Kanal, film veya dizi ara..." value="${esc(searchQuery)}" oninput="searchQuery=this.value;pageLimit=120;render();" />
-        <div class="chips">
-          ${groups.map(g => `<button class="chip ${g === selectedGroup ? 'active' : ''}" onclick="selectedGroup=${JSON.stringify(g).replace(/"/g,'&quot;')};pageLimit=120;render();">${esc(g)}</button>`).join('')}
-        </div>
+        ${tilesHtml}
         ${visible.length === 0
           ? `<div class="card" style="text-align:center;padding:30px;"><div class="muted">Bu bölümde içerik bulunamadı.</div></div>`
           : `<div class="grid">
-              ${visible.map((c, idx) => `
-                <div class="ch-card" onclick="playChannel(${idx})">
+              ${visible.map((c, idx) => {
+                const cm = getSmartCatMeta(c.catId || 'diger');
+                return `
+                <div class="ch-card" style="border-color:${cm.accent};" onclick="playChannel(${idx})">
                   <button class="fav-btn ${favorites.has(c.id) ? 'on' : ''}" onclick="toggleFav('${esc(c.id)}', event)">${favorites.has(c.id) ? '★' : '☆'}</button>
                   <div class="ch-logo-wrap">
+                    <span class="ch-badge-mini" style="background:${cm.accent};">${esc(cm.badge)}</span>
                     ${c.logo ? `<img src="${esc(c.logo)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><span class="ch-fallback" style="display:none;">${esc(c.name.slice(0,3).toUpperCase())}</span>`
                              : `<span class="ch-fallback">${esc(c.name.slice(0,3).toUpperCase())}</span>`}
                   </div>
                   <div class="ch-name">${esc(c.name)}</div>
-                  <div class="ch-grp">${esc(c.group)}</div>
+                  <div class="ch-grp">${cm.icon} ${esc(cm.title)}</div>
+                  <div class="ch-accent-bar"><div class="ch-accent-fill" style="background:${cm.accent};"></div></div>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>`
         }
         ${pool.length > visible.length ? `<button class="more-btn" onclick="pageLimit+=120;render();">Daha Fazla Göster (${pool.length - visible.length} kaldı)</button>` : ''}
@@ -991,7 +1130,7 @@
       }
       const saved = await idbGet('channels');
       if (Array.isArray(saved) && saved.length > 0) {
-        channels = saved;
+        channels = ensureOrganized(saved);
       } else {
         currentTab = 'settings';
       }
