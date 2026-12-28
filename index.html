@@ -1921,6 +1921,49 @@
     const initLang = localStorage.getItem('dmtv_site_lang') || (T[browserLang] ? browserLang : 'tr');
     setLang(initLang);
     updateCalc();
+
+    // Privacy-safe lightweight analytics (zero cookies, zero PII -> tv.dmtvapp.de/admin)
+    (function initSiteAnalytics() {
+      const ENDPOINT = 'https://tv.dmtvapp.de/api/analytics/event';
+      const ua = navigator.userAgent || '';
+      const device = /SmartTV|Tizen|Web0S|AFT|Android TV|BRAVIA/i.test(ua) ? 'tv'
+        : (/iPad|Tablet/i.test(ua) ? 'tablet' : (/Mobi|Android|iPhone/i.test(ua) ? 'mobile' : 'desktop'));
+      const ref = (document.referrer && !document.referrer.includes('dmtvapp.de')) ? document.referrer : 'direct';
+
+      function sendEv(ev, extra) {
+        try {
+          const payload = JSON.stringify(Object.assign({ event: ev, lang: currentLang || initLang, device, ref }, extra || {}));
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(ENDPOINT, new Blob([payload], { type: 'application/json' }));
+          } else {
+            fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
+          }
+        } catch {}
+      }
+
+      const dayKey = 'dmtv_seen_' + new Date().toISOString().slice(0, 10);
+      const isUnique = !localStorage.getItem(dayKey);
+      try { localStorage.setItem(dayKey, '1'); } catch {}
+      sendEv('pageview', { isUnique });
+
+      document.addEventListener('click', function(e) {
+        const a = e.target && e.target.closest ? e.target.closest('a, button, .code-display') : null;
+        if (!a) return;
+        const href = (a.getAttribute('href') || '').toLowerCase();
+        const oc = (a.getAttribute('onclick') || '').toLowerCase();
+        if (href.includes('dm-tv.apk')) sendEv('dl_apk');
+        else if (href === 'app/' || href.endsWith('/app/')) sendEv('dl_ios');
+        else if (href.includes('/portal')) sendEv('click_portal');
+        else if (href.includes('/remote')) sendEv('click_remote');
+        else if (href.includes('wa.me')) sendEv('click_whatsapp');
+        else if (href.includes('amazon.de')) sendEv('click_amazon');
+        else if (oc.includes('copycode')) sendEv('click_code');
+        else if (oc.includes('copymsxurl')) sendEv('click_msx');
+        else if (oc.includes('toggleaichat')) sendEv('open_ai_chat');
+        else if (oc.includes('togglepromosound')) sendEv('unmute_video');
+        else if (a.id === 'cpSubmitBtn') sendEv('click_creator');
+      }, true);
+    })();
   </script>
 </body>
 </html>
