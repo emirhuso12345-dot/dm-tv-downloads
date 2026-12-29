@@ -235,11 +235,12 @@
   <div id="lockScreen" class="lock-screen">
     <div class="lock-card">
       <div style="display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin-bottom:10px;">
-        <button class="btn-sec" style="padding:5px 8px;font-size:11px;" onclick="setWebLang('tr')">🇹🇷 TR</button>
-        <button class="btn-sec" style="padding:5px 8px;font-size:11px;" onclick="setWebLang('de')">🇩🇪 DE</button>
-        <button class="btn-sec" style="padding:5px 8px;font-size:11px;" onclick="setWebLang('it')">🇮🇹 IT</button>
-        <button class="btn-sec" style="padding:5px 8px;font-size:11px;" onclick="setWebLang('fr')">🇫🇷 FR</button>
-        <button class="btn-sec" style="padding:5px 8px;font-size:11px;" onclick="setWebLang('bg')">🇧🇬 BG</button>
+        <button class="btn-sec" style="padding:5px 9px;font-size:11px;font-weight:800;" onclick="setWebLang('tr')">TR</button>
+        <button class="btn-sec" style="padding:5px 9px;font-size:11px;font-weight:800;" onclick="setWebLang('en')">EN</button>
+        <button class="btn-sec" style="padding:5px 9px;font-size:11px;font-weight:800;" onclick="setWebLang('de')">DE</button>
+        <button class="btn-sec" style="padding:5px 9px;font-size:11px;font-weight:800;" onclick="setWebLang('it')">IT</button>
+        <button class="btn-sec" style="padding:5px 9px;font-size:11px;font-weight:800;" onclick="setWebLang('fr')">FR</button>
+        <button class="btn-sec" style="padding:5px 9px;font-size:11px;font-weight:800;" onclick="setWebLang('bg')">BG</button>
       </div>
       <img id="lockPromoImg" src="../assets/promo_tr.png" alt="D&M TV" style="width:100%;border-radius:12px;margin-bottom:10px;border:1px solid var(--border);" />
       <h2 id="lockTitle" style="margin:0 0 8px;">🔒 7 Günlük Deneme Süreniz Doldu</h2>
@@ -267,12 +268,13 @@
       <span><span class="gold">D&amp;M</span> TV</span>
     </div>
     <div class="top-actions">
-      <select id="webLangSel" onchange="setWebLang(this.value)" style="background:var(--card);color:var(--gold);border:1px solid var(--border);border-radius:9px;padding:6px 7px;font-size:12px;font-weight:800;">
-        <option value="tr">🇹🇷 TR</option>
-        <option value="de">🇩🇪 DE</option>
-        <option value="it">🇮🇹 IT</option>
-        <option value="fr">🇫🇷 FR</option>
-        <option value="bg">🇧🇬 BG</option>
+      <select id="webLangSel" onchange="setWebLang(this.value)" style="background:var(--card);color:var(--gold);border:1px solid var(--border);border-radius:9px;padding:6px 8px;font-size:12px;font-weight:800;">
+        <option value="tr">TR</option>
+        <option value="en">EN</option>
+        <option value="de">DE</option>
+        <option value="it">IT</option>
+        <option value="fr">FR</option>
+        <option value="bg">BG</option>
       </select>
       <button id="installBtn" class="icon-btn gold-btn" style="display:none;" onclick="installPwa()">📲</button>
       <button class="icon-btn" onclick="switchTab('settings')">⚙️</button>
@@ -319,8 +321,6 @@
   </div>
 
   <script>
-    const LICENSE_API = 'https://api.github.com/repos/emirhuso12345-dot/dm-tv-downloads/contents/licenses.json';
-    const LICENSE_FALLBACK = 'https://raw.githubusercontent.com/emirhuso12345-dot/dm-tv-downloads/main/licenses.json';
     const CLOUD_PANEL = 'https://tv.dmtvapp.de';
     const M3U_PROXY = CLOUD_PANEL + '/api/m3u-fetch';
     const DAY_MS = 24 * 60 * 60 * 1000;
@@ -341,8 +341,13 @@
       de: { live:'Live', movies:'Filme', series:'Serien', fav:'Favoriten', rem:'Fernbed.', set:'Konto', price:'Monatlich: 2,99 € • Jährlich: 14,99 € • Lebenslang: 24,99 €', life:'Lebenslang Aktiv', yr:'Jahresabo Aktiv', mo:'Monatsabo Aktiv', tr:'Kostenloser Test', days:'Tage übrig', exp:'Test abgelaufen', blk:'Gerät gesperrt', lockExp:'🔒 7-Tage-Test abgelaufen', lockBlk:'🔒 Gerät gesperrt', lockSub:'Senden Sie Ihren Gerätecode zur Aktivierung:', recheck:'Lizenz erneut prüfen', copy:'📋 Code kopieren', copied:'Gerätecode kopiert!', waBtn:'💬 Per WhatsApp senden', waMsg:'Hallo, ich möchte meine D&M TV Lizenz aktivieren. Mein Gerätecode:', linkTvTitle:'📺 Lizenz an TV übertragen (1 Lizenz = 1 TV + 2 Handys)', linkTvPh:'TV-Gerätecode (z.B. DM-4829-AF12)', linkTvBtn:'TV aktivieren', linkOk:'TV erfolgreich aktiviert! (1/1 TV verknüpft)', linkLim:'TV-Limit erreicht (1/1).', linkNeed:'Aktive Lizenz erforderlich.', linkErr:'TV-Aktivierung fehlgeschlagen.' },
       it: { live:'Live', movies:'Film', series:'Serie', fav:'Preferiti', rem:'Telecom.', set:'Account', price:'Mensile: 2,99 € • Annuale: 14,99 € • A vita: 24,99 €', life:'A Vita Attivo', yr:'Annuale Attivo', mo:'Mensile Attivo', tr:'Prova Gratuita', days:'giorni rimasti', exp:'Prova Scaduta', blk:'Bloccato', lockExp:'🔒 Prova di 7 giorni terminata', lockBlk:'🔒 Dispositivo Bloccato', lockSub:'Invia il tuo Codice Dispositivo per attivare:', recheck:'Controlla Licenza', copy:'📋 Copia Codice', copied:'Codice copiato!', waBtn:'💬 Invia via WhatsApp', waMsg:'Ciao, vorrei attivare la mia licenza D&M TV. Il mio Codice Dispositivo:', linkTvTitle:'📺 Attiva TV con questa licenza (1 Licenza = 1 TV + 2 Telefoni)', linkTvPh:'Codice TV (es. DM-4829-AF12)', linkTvBtn:'Attiva TV', linkOk:'TV attivata con successo! (1/1)', linkLim:'Limite TV raggiunto (1/1).', linkNeed:'Serve una licenza attiva.', linkErr:'Attivazione TV fallita.' },
       fr: { live:'Direct', movies:'Films', series:'Séries', fav:'Favoris', rem:'Télécom.', set:'Compte', price:'Mensuel: 2,99 € • Annuel: 14,99 € • À vie: 24,99 €', life:'À Vie Actif', yr:'Annuel Actif', mo:'Mensuel Actif', tr:'Essai Gratuit', days:'jours restants', exp:'Essai Expiré', blk:'Bloqué', lockExp:'🔒 Essai de 7 jours expiré', lockBlk:'🔒 Appareil Bloqué', lockSub:'Envoyez votre Code Appareil pour activer :', recheck:'Revérifier la Licence', copy:'📋 Copier Code', copied:'Code copié !', waBtn:'💬 Envoyer via WhatsApp', waMsg:'Bonjour, je souhaite activer ma licence D&M TV. Mon Code Appareil :', linkTvTitle:'📺 Activer la TV (1 Licence = 1 TV + 2 Mobiles)', linkTvPh:'Code TV (ex. DM-4829-AF12)', linkTvBtn:'Activer TV', linkOk:'TV activée avec succès ! (1/1)', linkLim:'Limite TV atteinte (1/1).', linkNeed:'Licence active requise.', linkErr:'Échec activation TV.' },
-      bg: { live:'На живо', movies:'Филми', series:'Сериали', fav:'Любими', rem:'Дистанц.', set:'Акаунт', price:'Месечен: 2,99 € • Годишен: 14,99 € • Завинаги: 24,99 €', life:'Завинаги Активен', yr:'Годишен Активен', mo:'Месечен Активен', tr:'Безплатен Тест', days:'дни остават', exp:'Тестът изтече', blk:'Заключено', lockExp:'🔒 7-дневният тест изтече', lockBlk:'🔒 Устройството е заключено', lockSub:'Изпратете кода на устройството за активация:', recheck:'Провери Лиценза', copy:'📋 Копирай', copied:'Кодът е копиран!', waBtn:'💬 Изпрати по WhatsApp', waMsg:'Здравейте, искам да активирам лиценза си за D&M TV. Моят код е:', linkTvTitle:'📺 Активирай ТВ (1 Лиценз = 1 ТВ + 2 Телефона)', linkTvPh:'ТВ Код (напр. DM-4829-AF12)', linkTvBtn:'Активирай ТВ', linkOk:'ТВ е активиран успешно! (1/1)', linkLim:'Лимитът за ТВ е запълнен (1/1).', linkNeed:'Нужен е активен лиценз.', linkErr:'Грешка при активиране на ТВ.' }
+      bg: { live:'На живо', movies:'Филми', series:'Сериали', fav:'Любими', rem:'Дистанц.', set:'Акаунт', price:'Месечен: 2,99 € • Годишен: 14,99 € • Завинаги: 24,99 €', life:'Завинаги Активен', yr:'Годишен Активен', mo:'Месечен Активен', tr:'Безплатен Тест', days:'дни остават', exp:'Тестът изтече', blk:'Заключено', lockExp:'🔒 7-дневният тест изтече', lockBlk:'🔒 Устройството е заключено', lockSub:'Изпратете кода на устройството за активация:', recheck:'Провери Лиценза', copy:'📋 Копирай', copied:'Кодът е копиран!', waBtn:'💬 Изпрати по WhatsApp', waMsg:'Здравейте, искам да активирам лиценза си за D&M TV. Моят код е:', linkTvTitle:'📺 Активирай ТВ (1 Лиценз = 1 ТВ + 2 Телефона)', linkTvPh:'ТВ Код (напр. DM-4829-AF12)', linkTvBtn:'Активирай ТВ', linkOk:'ТВ е активиран успешно! (1/1)', linkLim:'Лимитът за ТВ е запълнен (1/1).', linkNeed:'Нужен е активен лиценз.', linkErr:'Грешка при активиране на ТВ.', devCodeLbl:'ВАШИЯТ КОД', addTitle:'Добави M3U / Xtream Списък', addSub:'Влезте със своя собствен M3U линк или Xtream данни.', tabX:'🔑 Xtream Вход', tabM:'🔗 M3U Линк', srvPh:'Сървър (напр. http://server:port)', usrPh:'Потребител', pwdPh:'Парола', btnX:'Влез и зареди каналите', btnM:'Зареди M3U списък', legalNote:'⚖️ Правна бележка: D&M TV е само технически медия плейър и не предоставя или хоства ТВ канали или защитено съдържание.' },
+      en: { live:'Live', movies:'Movies', series:'Series', fav:'Favorites', rem:'Remote', set:'Account', price:'Monthly: €2.99 • Yearly: €14.99 • Lifetime: €24.99', life:'Lifetime Active', yr:'Yearly Active', mo:'Monthly Active', tr:'Free Trial', days:'days left', exp:'Trial Expired', blk:'Device Blocked', lockExp:'🔒 7-Day Free Trial Ended', lockBlk:'🔒 Device License Blocked', lockSub:'Send your Device Code to activate:', recheck:'Recheck License', copy:'📋 Copy Code', copied:'Device code copied!', waBtn:'💬 Send via WhatsApp', waMsg:'Hello, I would like to activate my D&M TV license. My Device Code:', linkTvTitle:'📺 Transfer License to TV (1 License = 1 TV + 2 Phones)', linkTvPh:'TV Device Code (e.g. DM-4829-AF12)', linkTvBtn:'Activate TV', linkOk:'TV activated successfully! (1/1 TV linked)', linkLim:'TV limit reached (1/1).', linkNeed:'Active paid license required first.', linkErr:'TV transfer failed, check connection.', devCodeLbl:'YOUR DEVICE CODE', addTitle:'Add M3U / Xtream Playlist', addSub:'Sign in on iPhone, iPad, or any browser using your own legal M3U link or Xtream credentials.', tabX:'🔑 Xtream Login', tabM:'🔗 M3U Link', srvPh:'Server URL (e.g. http://server:port)', usrPh:'Username', pwdPh:'Password', btnX:'Sign In & Load Channels', btnM:'Load M3U Playlist', legalNote:'⚖️ Legal Notice: D&M TV is strictly a technical media player and does not provide, host, or sell any TV channels or copyrighted streams.' }
     };
+    WEB_I18N.tr = Object.assign(WEB_I18N.tr, { devCodeLbl:'CİHAZ KODUNUZ', addTitle:'Hesap & Yayın Listesi Ekle', addSub:'iPhone, iPad ve tüm tarayıcılarda kendi yasal Xtream bilgilerinizle veya M3U bağlantınızla giriş yapın.', tabX:'🔑 Xtream Girişi', tabM:'🔗 M3U Bağlantısı', srvPh:'Sunucu Adresi (örn: http://sunucu:port)', usrPh:'Kullanıcı Adı', pwdPh:'Şifre', btnX:'Giriş Yap ve Kanalları Yükle', btnM:'M3U Listesini Yükle', legalNote:'⚖️ Yasal Uyarı: D&M TV yalnızca teknik bir medya oynatıcısıdır; hiçbir TV kanalı veya telifli yayın sağlamaz/barındırmaz.' });
+    WEB_I18N.de = Object.assign(WEB_I18N.de, { devCodeLbl:'IHR GERÄTECODE', addTitle:'Konto & Wiedergabeliste hinzufügen', addSub:'Melden Sie sich mit Ihren eigenen legalen Xtream-Daten oder einem M3U-Link an.', tabX:'🔑 Xtream Login', tabM:'🔗 M3U Link', srvPh:'Server-Adresse (z.B. http://server:port)', usrPh:'Benutzername', pwdPh:'Passwort', btnX:'Anmelden & Kanäle laden', btnM:'M3U-Liste laden', legalNote:'⚖️ Rechtlicher Hinweis: D&M TV ist ausschließlich ein technischer Media Player und stellt keine TV-Sender oder geschützten Inhalte bereit.' });
+    WEB_I18N.it = Object.assign(WEB_I18N.it, { devCodeLbl:'IL TUO CODICE', addTitle:'Aggiungi Account & Lista M3U', addSub:'Accedi con le tue credenziali Xtream legali o il tuo link M3U.', tabX:'🔑 Accesso Xtream', tabM:'🔗 Link M3U', srvPh:'Indirizzo Server (es. http://server:port)', usrPh:'Nome utente', pwdPh:'Password', btnX:'Accedi e Carica Canali', btnM:'Carica Lista M3U', legalNote:'⚖️ Avviso Legale: D&M TV è esclusivamente un lettore multimediale tecnico e non fornisce né ospita canali TV o contenuti protetti.' });
+    WEB_I18N.fr = Object.assign(WEB_I18N.fr, { devCodeLbl:'VOTRE CODE APPAREIL', addTitle:'Ajouter Compte & Liste M3U', addSub:'Connectez-vous avec vos propres identifiants Xtream ou votre lien M3U.', tabX:'🔑 Connexion Xtream', tabM:'🔗 Lien M3U', srvPh:'Adresse Serveur (ex. http://server:port)', usrPh:'Identifiant', pwdPh:'Mot de passe', btnX:'Se connecter & Charger', btnM:'Charger la liste M3U', legalNote:'⚖️ Mention Légale : D&M TV est uniquement un lecteur multimédia technique et ne fournit ni n\'héberge aucune chaîne TV ou flux protégé.' });
     let webLang = localStorage.getItem('dmtv_pwa_lang') || ((navigator.language || 'tr').slice(0,2).toLowerCase());
     if (!WEB_I18N[webLang]) webLang = 'tr';
     function getWaActivationUrl() {
@@ -451,37 +456,25 @@
       });
     }
 
-    // --- Cloud License Check ---
+    // --- Cloud License Check (exclusively via private tv.dmtvapp.de API) ---
     async function checkLicense(showMsg) {
       const btn = document.getElementById('recheckBtn');
       if (btn) btn.disabled = true;
       try {
-        // 1. Check live Render Cloud Panel status first (instant after QR claim or admin activation!)
         let liveRec = null;
         try {
-          const rLive = await fetch(`${CLOUD_PANEL}/api/license/status/${encodeURIComponent(licenseState.deviceId)}?t=${Date.now()}`);
+          const rLive = await fetch(`${CLOUD_PANEL}/api/license/status/${encodeURIComponent(licenseState.deviceId)}?t=${Date.now()}`, { mode: 'cors', credentials: 'omit' });
           if (rLive.ok) {
             const jLive = await rLive.json();
             if (jLive && jLive.ok && jLive.found) liveRec = jLive;
           }
         } catch {}
 
-        let data = null;
-        if (!liveRec) {
-          try {
-            const r = await fetch(`${LICENSE_API}?t=${Date.now()}`, { headers: { 'Accept': 'application/vnd.github.raw' } });
-            if (r.ok) data = await r.json();
-          } catch {}
-          if (!data) {
-            const r2 = await fetch(`${LICENSE_FALLBACK}?t=${Date.now()}`);
-            if (r2.ok) data = await r2.json();
-          }
-        }
         const now = Date.now();
-        const trialDays = (data && Number(data.trialDays)) || 7;
-        const pricing = (liveRec && liveRec.pricingText) || (data && data.pricingText) || licenseState.pricingText;
-        const support = (liveRec && liveRec.supportContact) || (data && data.supportContact) || licenseState.supportContact;
-        const rec = liveRec || (data && data.devices && data.devices[licenseState.deviceId]);
+        const trialDays = (liveRec && Number(liveRec.trialDays)) || 7;
+        const pricing = (liveRec && liveRec.pricingText) || licenseState.pricingText;
+        const support = (liveRec && liveRec.supportContact) || licenseState.supportContact;
+        const rec = liveRec;
 
         let st = 'trial', days = trialDays;
         if (rec) {
@@ -846,7 +839,7 @@
           <div class="card" style="border-color:${isPaid ? 'rgba(34,197,94,0.55)' : 'rgba(245,183,0,0.55)'};">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
               <div>
-                <div class="muted" style="font-size:12px;">CİHAZ KODUNUZ</div>
+                <div class="muted" style="font-size:12px;">${esc((WEB_I18N[webLang]||WEB_I18N.tr).devCodeLbl)}</div>
                 <div class="code-box">${esc(licenseState.deviceId)}</div>
                 <div style="font-size:13px;font-weight:800;color:${isPaid ? '#4ADE80' : '#F5B700'};margin-top:2px;">${esc(licenseBadgeText())}</div>
               </div>
@@ -890,21 +883,31 @@
           </div>` : ''}
 
           <div class="card">
-            <h2>Hesap &amp; Yayın Listesi Ekle</h2>
-            <p class="muted" style="margin:0 0 8px;">iPhone, iPad ve tüm tarayıcılarda Xtream bilgilerinizle veya M3U bağlantınızla giriş yapın.</p>
+            <h2>${esc((WEB_I18N[webLang]||WEB_I18N.tr).addTitle)}</h2>
+            <p class="muted" style="margin:0 0 8px;">${esc((WEB_I18N[webLang]||WEB_I18N.tr).addSub)}</p>
             <div class="tabs">
-              <button class="tab-btn ${loginMode === 'xtream' ? 'active' : ''}" onclick="loginMode='xtream';render();">🔑 Xtream Girişi</button>
-              <button class="tab-btn ${loginMode === 'm3u' ? 'active' : ''}" onclick="loginMode='m3u';render();">🔗 M3U Bağlantısı</button>
+              <button class="tab-btn ${loginMode === 'xtream' ? 'active' : ''}" onclick="loginMode='xtream';render();">${esc((WEB_I18N[webLang]||WEB_I18N.tr).tabX)}</button>
+              <button class="tab-btn ${loginMode === 'm3u' ? 'active' : ''}" onclick="loginMode='m3u';render();">${esc((WEB_I18N[webLang]||WEB_I18N.tr).tabM)}</button>
             </div>
             ${loginMode === 'xtream' ? `
-              <input id="xServer" class="field" placeholder="Sunucu Adresi (örn: http://sunucu:port)" />
-              <input id="xUser" class="field" placeholder="Kullanıcı Adı" />
-              <input id="xPass" class="field" type="password" placeholder="Şifre" />
-              <button class="btn-primary" onclick="loadFromXtream()">Giriş Yap ve Kanalları Yükle</button>
+              <input id="xServer" class="field" placeholder="${esc((WEB_I18N[webLang]||WEB_I18N.tr).srvPh)}" />
+              <input id="xUser" class="field" placeholder="${esc((WEB_I18N[webLang]||WEB_I18N.tr).usrPh)}" />
+              <input id="xPass" class="field" type="password" placeholder="${esc((WEB_I18N[webLang]||WEB_I18N.tr).pwdPh)}" />
+              <button class="btn-primary" onclick="loadFromXtream()">${esc((WEB_I18N[webLang]||WEB_I18N.tr).btnX)}</button>
             ` : `
               <input id="mUrl" class="field" placeholder="http://.../playlist.m3u" />
-              <button class="btn-primary" onclick="loadFromM3uUrl()">M3U Listesini Yükle</button>
+              <button class="btn-primary" onclick="loadFromM3uUrl()">${esc((WEB_I18N[webLang]||WEB_I18N.tr).btnM)}</button>
             `}
+          </div>
+
+          <div class="card" style="background:rgba(255,255,255,0.03);font-size:12px;color:var(--muted);line-height:1.55;">
+            <div>${esc((WEB_I18N[webLang]||WEB_I18N.tr).legalNote)}</div>
+            <div style="margin-top:10px;text-align:center;">
+              <a href="../" style="color:var(--gold);text-decoration:none;">dmtvapp.de</a> •
+              <a href="../impressum.html" style="color:#CBD5E1;text-decoration:none;">Impressum</a> •
+              <a href="../datenschutz.html" style="color:#CBD5E1;text-decoration:none;">Datenschutz</a> •
+              <a href="../agb.html" style="color:#CBD5E1;text-decoration:none;">AGB &amp; Widerruf</a>
+            </div>
           </div>
         `;
         return;

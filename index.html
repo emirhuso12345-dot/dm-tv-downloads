@@ -149,6 +149,50 @@
       box-shadow: 0 0 18px rgba(245, 183, 0, 0.62);
     }
 
+    
+    .flg { width: 16px; height: 11px; border-radius: 2px; vertical-align: -1px; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(255,255,255,0.18); }
+    .lang-btn, .vlang-btn { display: inline-flex; align-items: center; gap: 5px; }
+    .mob-menu-btn {
+      display: none; background: rgba(245, 183, 0, 0.14); border: 1.5px solid rgba(255, 214, 98, 0.5);
+      color: var(--gold-bright); border-radius: 10px; padding: 7px 11px; font-size: 16px; font-weight: 900; cursor: pointer;
+    }
+    .mob-drawer {
+      display: none; flex-direction: column; gap: 6px; padding: 12px 20px 16px;
+      background: rgba(8, 11, 22, 0.97); border-top: 1px solid rgba(255, 214, 98, 0.22);
+    }
+    .mob-drawer.open { display: flex; }
+    .mob-drawer a {
+      padding: 10px 12px; border-radius: 10px; font-size: 14.5px; font-weight: 700; color: #E2E8F8;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+    }
+    .mob-drawer a:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
+    @media (max-width: 920px) { .mob-menu-btn { display: inline-flex; align-items: center; justify-content: center; } }
+
+    .legal-player-banner {
+      max-width: 960px; margin: 22px auto 0; padding: 14px 18px; border-radius: 14px;
+      background: rgba(245, 183, 0, 0.08); border: 1px solid rgba(245, 183, 0, 0.36);
+      font-size: 13px; color: #DCE4F7; line-height: 1.55; text-align: center;
+    }
+    .tax-note { text-align: center; font-size: 12.5px; color: #9AA6C4; margin-top: 16px; line-height: 1.6; }
+    .pay-strip {
+      max-width: 820px; margin: 18px auto 0; padding: 14px 18px; border-radius: 14px;
+      background: rgba(16, 22, 38, 0.85); border: 1px solid rgba(74, 222, 128, 0.32);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px;
+      font-size: 13px; color: #DCE6FA;
+    }
+    .faq-list { max-width: 860px; margin: 0 auto; display: grid; gap: 12px; }
+    .faq-item {
+      background: rgba(14, 19, 34, 0.82); border: 1px solid rgba(255, 214, 98, 0.22);
+      border-radius: 14px; padding: 16px 20px; text-align: left;
+    }
+    .faq-item summary {
+      cursor: pointer; font-weight: 800; font-size: 15.5px; color: #FFF7DA; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .faq-item summary::after { content: '+'; font-size: 20px; color: var(--gold-bright); font-weight: 900; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p { margin: 10px 0 0; font-size: 14px; color: #CBD5E1; line-height: 1.6; }
+
     /* Radiant Luminous Buttons */
     .btn {
       position: relative; overflow: hidden;
@@ -552,11 +596,7 @@
       .cp-card { padding: 24px 18px; }
     }
 
-    footer {
-      border-top: 1px solid rgba(255, 214, 98, 0.22);
-      background: rgba(5, 7, 14, 0.82); backdrop-filter: blur(12px);
-      padding: 28px 0; text-align: center; color: #C2CCE2; font-size: 13.5px;
-    }
+    footer { padding: 36px 0 112px; text-align: center; color: #94A3B8; font-size: 13px; border-top: 1px solid rgba(255,214,98,0.16); background: rgba(6,8,15,0.92); line-height: 1.85; }
     .toast {
       position: fixed; bottom: 88px; right: 22px; background: rgba(16, 56, 34, 0.94);
       border: 1px solid #4ADE80; color: #DCFCE7; padding: 12px 18px;
@@ -664,16 +704,27 @@
         <a href="#fiyatlar" data-i="navPricing">Fiyatlar</a>
         <a href="#ozellikler" data-i="navFeatures">Özellikler</a>
         <a href="#kazanc" data-i="navPartner">Bayi Kazancı</a>
+        <a href="#faq" data-i="navFaq">SSS</a>
         <a href="#demo" data-i="navDemo">İndir &amp; Dene</a>
       </div>
       <div class="lang-bar">
-        <button class="lang-btn" data-l="tr" onclick="setLang('tr')">🇹🇷 TR</button>
-        <button class="lang-btn" data-l="en" onclick="setLang('en')">🇬🇧 EN</button>
-        <button class="lang-btn" data-l="de" onclick="setLang('de')">🇩🇪 DE</button>
-        <button class="lang-btn" data-l="it" onclick="setLang('it')">🇮🇹 IT</button>
-        <button class="lang-btn" data-l="fr" onclick="setLang('fr')">🇫🇷 FR</button>
-        <button class="lang-btn" data-l="bg" onclick="setLang('bg')">🇧🇬 BG</button>
+        <button class="lang-btn" data-l="tr" onclick="setLang('tr')"><svg class="flg" viewBox="0 0 20 14"><rect width="20" height="14" rx="2" fill="#E30A17"/><circle cx="8.2" cy="7" r="3.4" fill="#FFF"/><circle cx="9.1" cy="7" r="2.7" fill="#E30A17"/><polygon points="12.5,5.3 13.1,6.9 14.8,6.9 13.4,7.9 13.9,9.5 12.5,8.5 11.1,9.5 11.6,7.9 10.2,6.9 11.9,6.9" fill="#FFF"/></svg><span>TR</span></button>
+        <button class="lang-btn" data-l="en" onclick="setLang('en')"><svg class="flg" viewBox="0 0 20 14"><rect width="20" height="14" rx="2" fill="#012169"/><path d="M0 0L20 14M20 0L0 14" stroke="#FFF" stroke-width="2.4"/><path d="M0 0L20 14M20 0L0 14" stroke="#C8102E" stroke-width="1.2"/><path d="M10 0V14M0 7H20" stroke="#FFF" stroke-width="3.6"/><path d="M10 0V14M0 7H20" stroke="#C8102E" stroke-width="2.1"/></svg><span>EN</span></button>
+        <button class="lang-btn" data-l="de" onclick="setLang('de')"><svg class="flg" viewBox="0 0 20 14"><rect width="20" height="4.7" fill="#111"/><rect y="4.7" width="20" height="4.7" fill="#DD0000"/><rect y="9.3" width="20" height="4.7" fill="#FFCE00"/></svg><span>DE</span></button>
+        <button class="lang-btn" data-l="it" onclick="setLang('it')"><svg class="flg" viewBox="0 0 20 14"><rect width="6.7" height="14" fill="#009246"/><rect x="6.7" width="6.7" height="14" fill="#FFF"/><rect x="13.3" width="6.7" height="14" fill="#CE2B37"/></svg><span>IT</span></button>
+        <button class="lang-btn" data-l="fr" onclick="setLang('fr')"><svg class="flg" viewBox="0 0 20 14"><rect width="6.7" height="14" fill="#002395"/><rect x="6.7" width="6.7" height="14" fill="#FFF"/><rect x="13.3" width="6.7" height="14" fill="#ED2939"/></svg><span>FR</span></button>
+        <button class="lang-btn" data-l="bg" onclick="setLang('bg')"><svg class="flg" viewBox="0 0 20 14"><rect width="20" height="4.7" fill="#FFF"/><rect y="4.7" width="20" height="4.7" fill="#00966E"/><rect y="9.3" width="20" height="4.7" fill="#D62612"/></svg><span>BG</span></button>
+        <button type="button" class="mob-menu-btn" onclick="toggleMobMenu()" aria-label="Menu">☰</button>
       </div>
+    </div>
+    <div id="mobDrawer" class="mob-drawer">
+      <a href="#smarttv" onclick="toggleMobMenu()" data-i="navSmartTv">Samsung &amp; LG TV</a>
+      <a href="#fiyatlar" onclick="toggleMobMenu()" data-i="navPricing">Fiyatlar</a>
+      <a href="#ozellikler" onclick="toggleMobMenu()" data-i="navFeatures">Özellikler</a>
+      <a href="#kazanc" onclick="toggleMobMenu()" data-i="navPartner">Bayi Kazancı</a>
+      <a href="#faq" onclick="toggleMobMenu()" data-i="navFaq">SSS</a>
+      <a href="#demo" onclick="toggleMobMenu()" data-i="navDemo">İndir &amp; Dene</a>
+      <a href="#creator-partner" onclick="toggleMobMenu()" data-i="cpTag">🎬 YouTube &amp; TikTok Partner</a>
     </div>
   </nav>
 
@@ -689,12 +740,12 @@
       <div class="top-cinema-bar-inner">
         <span data-i="videoTitle">🎬 <strong>D&amp;M TV Resmi Tanıtım Videosu</strong> (HD • 6 Dil)</span>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="vlang-btn" data-l="tr" onclick="setLang('tr')">🇹🇷 TR</button>
-          <button type="button" class="vlang-btn" data-l="en" onclick="setLang('en')">🇬🇧 EN</button>
-          <button type="button" class="vlang-btn" data-l="de" onclick="setLang('de')">🇩🇪 DE</button>
-          <button type="button" class="vlang-btn" data-l="it" onclick="setLang('it')">🇮🇹 IT</button>
-          <button type="button" class="vlang-btn" data-l="fr" onclick="setLang('fr')">🇫🇷 FR</button>
-          <button type="button" class="vlang-btn" data-l="bg" onclick="setLang('bg')">🇧🇬 BG</button>
+          <button type="button" class="vlang-btn" data-l="tr" onclick="setLang('tr')"><svg class="flg" viewBox="0 0 20 14"><rect width="20" height="14" rx="2" fill="#E30A17"/><circle cx="8.2" cy="7" r="3.4" fill="#FFF"/><circle cx="9.1" cy="7" r="2.7" fill="#E30A17"/><polygon points="12.5,5.3 13.1,6.9 14.8,6.9 13.4,7.9 13.9,9.5 12.5,8.5 11.1,9.5 11.6,7.9 10.2,6.9 11.9,6.9" fill="#FFF"/></svg><span>TR</span></button>
+          <button type="button" class="vlang-btn" data-l="en" onclick="setLang('en')"><svg class="flg" viewBox="0 0 20 14"><rect width="20" height="14" rx="2" fill="#012169"/><path d="M0 0L20 14M20 0L0 14" stroke="#FFF" stroke-width="2.4"/><path d="M0 0L20 14M20 0L0 14" stroke="#C8102E" stroke-width="1.2"/><path d="M10 0V14M0 7H20" stroke="#FFF" stroke-width="3.6"/><path d="M10 0V14M0 7H20" stroke="#C8102E" stroke-width="2.1"/></svg><span>EN</span></button>
+          <button type="button" class="vlang-btn" data-l="de" onclick="setLang('de')"><svg class="flg" viewBox="0 0 20 14"><rect width="20" height="4.7" fill="#111"/><rect y="4.7" width="20" height="4.7" fill="#DD0000"/><rect y="9.3" width="20" height="4.7" fill="#FFCE00"/></svg><span>DE</span></button>
+          <button type="button" class="vlang-btn" data-l="it" onclick="setLang('it')"><svg class="flg" viewBox="0 0 20 14"><rect width="6.7" height="14" fill="#009246"/><rect x="6.7" width="6.7" height="14" fill="#FFF"/><rect x="13.3" width="6.7" height="14" fill="#CE2B37"/></svg><span>IT</span></button>
+          <button type="button" class="vlang-btn" data-l="fr" onclick="setLang('fr')"><svg class="flg" viewBox="0 0 20 14"><rect width="6.7" height="14" fill="#002395"/><rect x="6.7" width="6.7" height="14" fill="#FFF"/><rect x="13.3" width="6.7" height="14" fill="#ED2939"/></svg><span>FR</span></button>
+          <button type="button" class="vlang-btn" data-l="bg" onclick="setLang('bg')"><svg class="flg" viewBox="0 0 20 14"><rect width="20" height="4.7" fill="#FFF"/><rect y="4.7" width="20" height="4.7" fill="#00966E"/><rect y="9.3" width="20" height="4.7" fill="#D62612"/></svg><span>BG</span></button>
           <a id="promoVideoDl" href="videos/dm-tv-promo-tr.mp4?v=2" download="DM-TV-Promo-TR.mp4" style="color:var(--gold-bright);font-weight:800;margin-left:8px;" data-i="videoDl">⬇ İndir</a>
         </div>
       </div>
@@ -703,7 +754,7 @@
 
   <header class="hero">
     <div class="container">
-      <span class="eyebrow"><span class="spark-dot"></span><span data-i="eyebrow">★ Samsung TV • LG TV • Android TV • Fire TV • iPhone &amp; iPad • 5 Dil</span></span>
+      <span class="eyebrow"><span class="spark-dot"></span><span data-i="eyebrow">★ Samsung TV • LG TV • Android TV • Fire TV • iPhone &amp; iPad • 6 Dil</span></span>
       <h1 data-i="heroTitle">Televizyonun. Akıllı Telefonun. <span class="gold-shimmer">Tek Bağlantı.</span></h1>
       <p class="hero-sub" data-i="heroSub">
         TV keyfini çıkarın, 5 farklı marka gerçekçi akıllı kumanda ve telefon klavyesiyle TV'nizdeki tüm uygulamaları kolayca yönetin. <strong>7 gün ücretsiz deneyin!</strong>
@@ -716,7 +767,7 @@
             <source src="assets/hero-fireplace-bg.mp4" type="video/mp4" />
           </video>
           <div class="stage-badge tl"><span class="spark-dot"></span><span data-i="badgeLive">CANLI • 4K ULTRA HD • RAW SES</span></div>
-          <div class="stage-badge tr" data-i="badgeRem">🎮 5 MARKALI KUMANDA • 5 DİL</div>
+          <div class="stage-badge tr" data-i="badgeRem">🎮 5 MARKALI KUMANDA • 6 DİL</div>
           <div class="stage-badge bc" data-i="badgeAddr">🔥 7 GÜN ÜCRETSİZ • tv.dmtvapp.de</div>
         </div>
       </div>
@@ -733,7 +784,7 @@
         <span>✦ <b data-i="ts1">tv.dmtvapp.de</b></span>
         <span>✦ <b data-i="ts2">1 TV + 2 Telefon Dahil</b></span>
         <span>✦ <b data-i="ts3">€2,99 / €14,99 / €24,99</b></span>
-        <span>✦ <b data-i="ts4">7/24 5 Dilli AI Asistan</b></span>
+        <span>✦ <b data-i="ts4">7/24 6 Dilli AI Asistan</b></span>
       </div>
 
       <!-- Official 5-Language Promo Card -->
@@ -849,11 +900,11 @@
             <ul class="check-list">
               <li data-i="pf1">1 TV + 2 Eşli Telefon dahil</li>
               <li data-i="pf2">5 Markalı Gerçekçi TV Kumandası + Klavye</li>
-              <li data-i="pf3">5 Dil (TR • DE • IT • FR • BG)</li>
+              <li data-i="pf3">6 Dil (TR • EN • DE • IT • FR • BG)</li>
               <li data-i="pf4">Otomatik Uygulama Güncellemeleri</li>
             </ul>
           </div>
-          <a href="https://wa.me/4915737601699?text=DM%20TV%20Aylik%202.99%20EUR%20Aktivasyon" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;" data-i="pBtn">💬 WhatsApp'tan Aktif Et</a>
+          <a id="waPlanM" href="https://wa.me/4915737601699?text=DM%20TV%20Aylik%202.99%20EUR%20Aktivasyon" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;" data-i="pBtn">💬 WhatsApp'tan Aktif Et</a>
         </div>
 
         <div class="glass-card price-card">
@@ -868,7 +919,7 @@
               <li data-i="pf4">Otomatik Uygulama Güncellemeleri</li>
             </ul>
           </div>
-          <a href="https://wa.me/4915737601699?text=DM%20TV%20Yillik%2014.99%20EUR%20Aktivasyon" target="_blank" rel="noopener" class="btn btn-green" style="width:100%;" data-i="pBtn">💬 WhatsApp'tan Aktif Et</a>
+          <a id="waPlanY" href="https://wa.me/4915737601699?text=DM%20TV%20Yillik%2014.99%20EUR%20Aktivasyon" target="_blank" rel="noopener" class="btn btn-green" style="width:100%;" data-i="pBtn">💬 WhatsApp'tan Aktif Et</a>
         </div>
 
         <div class="glass-card price-card featured">
@@ -883,8 +934,18 @@
               <li data-i="pf5">RAW FFmpeg Ses Motoru &amp; Çoklu Ekran</li>
             </ul>
           </div>
-          <a href="https://wa.me/4915737601699?text=DM%20TV%20Omur%20Boyu%2024.99%20EUR%20Aktivasyon" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;" data-i="pBtn">💬 WhatsApp'tan Aktif Et</a>
+          <a id="waPlanL" href="https://wa.me/4915737601699?text=DM%20TV%20Omur%20Boyu%2024.99%20EUR%20Aktivasyon" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;" data-i="pBtn">💬 WhatsApp'tan Aktif Et</a>
         </div>
+      </div>
+      <div class="tax-note" data-i="taxNote">
+        Tüm fiyatlar nihai fiyattır (<strong>Kleinunternehmer gem. § 19 UStG</strong> — ek KDV alınmaz). Otomatik abonelik yenileme yoktur. <a href="agb.html" style="color:var(--gold-bright);text-decoration:underline;">AGB &amp; 14 Günlük Cayma Hakkı</a>.
+      </div>
+      <div class="pay-strip" data-i="payStrip">
+        <span>⚡ <strong>Anında Aktivasyon:</strong> PayPal • SEPA Banka Havalesi • Resmi Bayi</span>
+        <span>🛡️ <strong>7 Gün Ücretsiz</strong> (Kredi Kartı Gerekmez)</span>
+      </div>
+      <div class="legal-player-banner" data-i="legalPlayerBanner">
+        ⚖️ <strong>Önemli Yasal Bilgilendirme (Media Player):</strong> D&amp;M TV yalnızca teknik bir Smart TV medya oynatıcı ve akıllı kumanda yazılımıdır. Hiçbir TV kanalı, yayın listesi, film/dizi veya telifli içerik sağlamaz, barındırmaz ve satmaz. Kullanıcılar yalnızca kendi yasal M3U/Xtream kaynaklarını ekler.
       </div>
     </div>
   </section>
@@ -911,8 +972,8 @@
         </div>
         <div class="glass-card feat">
           <div class="feat-ico">🌍</div>
-          <h3 data-i="f3T">5 Dil Desteği</h3>
-          <p data-i="f3P">Türkçe, Deutsch, Italiano, Français ve Български — tek tıkla tüm uygulama seçilen dile döner.</p>
+          <h3 data-i="f3T">6 Dil Desteği</h3>
+          <p data-i="f3P">Türkçe, English, Deutsch, Italiano, Français ve Български — tek tıkla tüm uygulama seçilen dile döner.</p>
         </div>
         <div class="glass-card feat">
           <div class="feat-ico">🔊</div>
@@ -957,14 +1018,59 @@
         </div>
         <div class="calc-results">
           <div class="res-box">
-            <div class="res-lbl" data-i="calcRevM">Aylık Ciro</div>
+            <div class="res-lbl" data-i="calcRevM">Aylık Brüt Satış Cirosu</div>
             <div class="res-num" style="color:var(--gold-bright);" id="monthlyProfit">€149,50</div>
+            <div style="font-size:11.5px;color:#94A3B8;margin-top:4px;" id="monthlyCostNote">Toptan Kredi Maliyeti: €79,50</div>
           </div>
           <div class="res-box highlight">
-            <div class="res-lbl" style="color:#86EFAC;" data-i="calcRevY">Yıllık Toplam Ciro</div>
-            <div class="res-num" style="color:#4ADE80;" id="yearlyProfit">€1.794</div>
+            <div class="res-lbl" style="color:#86EFAC;" data-i="calcNetM">Tahmini Aylık Bayi Net Kârı</div>
+            <div class="res-num" style="color:#4ADE80;" id="monthlyNetProfit">€70,00</div>
+            <div style="font-size:11.5px;color:#BBF7D0;margin-top:4px;" id="yearlyProfit">Yıllık Tahmini Net Kâr: €840</div>
           </div>
         </div>
+        <div style="grid-column:1/-1;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,214,98,0.18);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="font-size:12.5px;color:#CBD5E1;" data-i="calcNote">
+            💡 Hesaplama <strong>100 Kredi = €159</strong> (€1,59/kredi • Aylık=1, Yıllık=3, Ömür Boyu=5 kredi) toptan tarifesine göredir. Satış fiyatını bayi kendi belirler.
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="https://tv.dmtvapp.de/bayi" target="_blank" rel="noopener" class="btn btn-outline" style="padding:10px 16px;font-size:13px;" data-i="calcPanelBtn">🏢 Bayi Paneli Girişi</a>
+            <a id="waResellerBtn" href="https://wa.me/4915737601699?text=D%26M%20TV%20Bayi%20Demo%20Hesabi" target="_blank" rel="noopener" class="btn btn-green" style="padding:10px 16px;font-size:13px;" data-i="calcDemoBtn">💬 Ücretsiz Demo Bayi Hesabı İste</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-divider"></div>
+
+  <!-- FAQ / SSS Section (6 Languages) -->
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag" data-i="faqTag">Sıkça Sorulan Sorular</div>
+        <h2 data-i="faqHead">Merak Edilenler <span class="gold">(SSS)</span></h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary data-i="faq1Q">D&amp;M TV içinde TV kanalları veya abonelik satılıyor mu?</summary>
+          <p data-i="faq1A">Hayır. D&amp;M TV yalnızca %100 yasal, teknik bir Smart TV medya oynatıcısı ve akıllı telefon kumandası yazılımıdır. Hiçbir TV kanalı veya telifli yayın satmaz/barındırmaz; kullanıcılar kendi yasal M3U veya Xtream listelerini tv.dmtvapp.de/portal üzerinden ekler.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i="faq2Q">7 günlük ücretsiz deneme sonrası otomatik ücret çekilir mi?</summary>
+          <p data-i="faq2A">Kesinlikle hayır! Deneme için kredi kartı istenmez. 7 gün sonunda memnun kalırsanız dilediğiniz paketi kendiniz aktive edersiniz; gizli veya otomatik yenileme yoktur.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i="faq3Q">Samsung veya LG TV'de "Status Code 0" hatası alırsam ne yapmalıyım?</summary>
+          <p data-i="faq3A">Media Station X içinde Settings → Start Parameter → Setup ekranında adres kutusunun yanındaki 🔒 Kilit (HTTPS / Security) simgesini mutlaka aktif edip tv.dmtvapp.de yazın — anında açılır!</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i="faq4Q">Tek lisans kaç cihazda çalışır? Telefonuma da geçer mi?</summary>
+          <p data-i="faq4A">Her D&amp;M TV lisansı 1 TV + 2 eşli akıllı telefonu (iPhone/iPad ve Android) kapsar. TV ekranındaki QR kodu telefonunuzla okuttuğunuzda lisansınız telefonunuza otomatik aktarılır.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i="faq5Q">Ödeme ve aktivasyon nasıl yapılır? Cayma hakkı var mı?</summary>
+          <p data-i="faq5A">Cihaz kodunuzu (DM-XXXX-XXXX) WhatsApp (+49 157 3760 1699) veya info@dmtvapp.de üzerinden ilettiğinizde PayPal veya SEPA havale ile ödemeniz sonrası lisansınız saniyeler içinde açılır. 14 günlük yasal cayma hakkı AGB sayfamızda yer alır.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -1082,7 +1188,7 @@
 
           <details class="cp-contract">
             <summary data-i="cpContractSum">📄 Kısa Tanıtım Partnerliği Sözleşmesini Oku (€10 • 3 Gün Sonra Ödeme)</summary>
-            <div style="margin-top:10px;">
+            <div id="cpContractBody" style="margin-top:10px;">
               <strong>1. Ön Onay:</strong> Formu doldurduğunuzda başvurunuz D&amp;M TV yetkilisine otomatik iletilir. Resmi onay e-postamız gelmeden tanıtım videosu yayınlanmaz.<br>
               <strong>2. Yayın &amp; Linkler:</strong> Onay sonrası örnek Türkçe videomuz (<a href="videos/dm-tv-promo-tr.mp4?v=2" style="color:var(--gold-bright);">dm-tv-promo-tr.mp4</a>) veya kendi anlatımınızla yayın yapılır; açıklama ve sabit yorumda <code>https://dmtvapp.de</code> yer alır. D&amp;M TV yalnızca Smart TV Medya Oynatıcı &amp; Akıllı Kumanda uygulamasıdır.<br>
               <strong>3. Ücret &amp; 3 Gün Sonra Ödeme:</strong> Onaylı her kanal için sabit <strong>€10</strong> ücret, videonun herkese açık yayına girmesinden tam <strong>3 gün sonra</strong> formdaki PayPal (veya karşılıklı mutabakatla IBAN/Wise) hesabına ödenir.<br>
@@ -1106,8 +1212,15 @@
 
   <footer>
     <div class="container">
-      © 2026 <strong class="gold">D&amp;M TV</strong> — Smart Media Player • <strong>dmtvapp.de</strong> • <a href="#amazon-gear" style="color:var(--gold-bright);">🔥 Fire TV &amp; Prime</a> • <a href="#creator-partner" style="color:var(--gold-bright);">🎬 YouTube &amp; TikTok Partner</a> • WhatsApp: +49 157 3760 1699 • info@dmtvapp.de
-      <div style="margin-top:6px;font-size:11.5px;color:#8E9BB6;">Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</div>
+      <div>© 2026 <strong class="gold">D&amp;M TV</strong> — Smart Media Player • <strong>dmtvapp.de</strong> • WhatsApp: <a href="https://wa.me/4915737601699" style="color:#E2E8F8;">+49 157 3760 1699</a> • <a href="mailto:info@dmtvapp.de" style="color:#E2E8F8;">info@dmtvapp.de</a></div>
+      <div style="margin-top:8px;display:flex;justify-content:center;flex-wrap:wrap;gap:14px;font-weight:700;">
+        <a href="/impressum/" style="color:var(--gold-bright);">Impressum (§ 5 DDG)</a>
+        <a href="/datenschutz/" style="color:var(--gold-bright);">Datenschutzerklärung (DSGVO)</a>
+        <a href="/agb/" style="color:var(--gold-bright);">AGB &amp; Widerrufsbelehrung</a>
+        <a href="#amazon-gear" style="color:#CBD5E1;">🔥 Fire TV &amp; Prime</a>
+        <a href="#creator-partner" style="color:#CBD5E1;">🎬 YouTube &amp; TikTok Partner</a>
+      </div>
+      <div style="margin-top:8px;font-size:11.5px;color:#8E9BB6;">Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. • Kleinunternehmer gem. § 19 UStG (keine Ausweisung der MwSt.).</div>
     </div>
   </footer>
 
@@ -1123,7 +1236,7 @@
         <img src="assets/dm_tv_logo.png" alt="D&M TV" />
         <div>
           <div class="ai-title" id="aiTitle">D&amp;M TV AI Satış &amp; Kurulum Asistanı</div>
-          <div class="ai-sub"><span class="ai-dot" style="width:7px;height:7px;"></span><span id="aiSub">7/24 Online • 5 Dil</span></div>
+          <div class="ai-sub"><span class="ai-dot" style="width:7px;height:7px;"></span><span id="aiSub">7/24 Online • 6 Dil</span></div>
         </div>
       </div>
       <button type="button" class="ai-close" onclick="toggleAiChat()">✕</button>
@@ -1198,11 +1311,11 @@
     const T = {
       tr: {
         navSmartTv:'Samsung & LG TV', navPricing:'Fiyatlar', navFeatures:'Özellikler', navPartner:'Bayi Kazancı', navDemo:'İndir & Dene',
-        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Dil',
+        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 6 Dil',
         heroTitle:'Televizyonun. Akıllı Telefonun. <span class="gold-shimmer">Tek Bağlantı.</span>',
         heroSub:'Şömine başında gerçek sinema keyfi — 5 marka gerçekçi akıllı kumanda ve telefon klavyesiyle tüm TV uygulamalarınızı tek ekrandan yönetin. <strong>7 gün ücretsiz deneyin!</strong>',
-        badgeLive:'CANLI • 4K ULTRA HD • RAW SES', badgeRem:'🎮 5 MARKALI KUMANDA • 5 DİL', badgeAddr:'🔥 7 GÜN ÜCRETSİZ • tv.dmtvapp.de',
-        ts1:'tv.dmtvapp.de (12 Karakter)', ts2:'1 TV + 2 Telefon Dahil', ts3:'€2,99 / €14,99 / €24,99', ts4:'7/24 5 Dilli AI Asistan',
+        badgeLive:'CANLI • 4K ULTRA HD • RAW SES', badgeRem:'🎮 5 MARKALI KUMANDA • 6 DİL', badgeAddr:'🔥 7 GÜN ÜCRETSİZ • tv.dmtvapp.de',
+        ts1:'tv.dmtvapp.de (12 Karakter)', ts2:'1 TV + 2 Telefon Dahil', ts3:'€2,99 / €14,99 / €24,99', ts4:'7/24 6 Dilli AI Asistan',
         ctaSmartTv:'📺 Samsung & LG TV Kurulumu', ctaPortal:'🌐 Smart TV M3U Portalı',
         ctaIos:'🍎 iPhone / iPad İçin Yükle', ctaApk:'📲 Android APK İndir', ctaWa:'💬 WhatsApp İletişim',
         stTag:'Tüm Televizyonlarda Çalışır', stHead:'Samsung, LG & Diğer Akıllı TV\'lerde <span class="gold">Nasıl Çalışır?</span>',
@@ -1224,18 +1337,18 @@
         st3S2:'<strong>2.</strong> <strong>Android Telefon:</strong> APK\'yı indirin veya TV\'deki QR kodu okutarak tek tıkla eşleyin.',
         st3S3:'<strong>3.</strong> Telefon lisansınızı tek tıkla TV\'nize de aktarabilirsiniz (1 TV + 2 Telefon).',
         promoLabel:'📣 Resmi D&M TV Tanıtım Görseli (TR)', promoDownload:'⬇ Görseli İndir',
-        videoTitle:'🎬 <strong>D&M TV Resmi Tanıtım Videosu</strong> (HD • 5 Dil)', videoDl:'⬇ İndir',
+        videoTitle:'🎬 <strong>D&M TV Resmi Tanıtım Videosu</strong> (HD • 6 Dil)', videoDl:'⬇ İndir',
         priceTag:'Şeffaf Lisans Paketleri', priceHead:'7 Gün Ücretsiz Deneyin, <span class="gold">Sonra Paketinizi Seçin</span>',
         priceSub:'Her TV lisansı 2 eşli telefona kadar otomatik paylaşılır.',
         p1Badge:'Esnek', p1Title:'Aylık Paket', p1Unit:'/ ay',
         p2Badge:'Popüler', p2Title:'Yıllık Paket', p2Unit:'/ yıl',
         p3Badge:'En Avantajlı ★', p3Title:'Ömür Boyu Sınırsız', p3Unit:'/ tek seferlik',
-        pf1:'1 TV + 2 Eşli Telefon dahil', pf2:'5 Markalı Gerçekçi TV Kumandası + Klavye', pf3:'5 Dil (TR • DE • IT • FR • BG)',
+        pf1:'1 TV + 2 Eşli Telefon dahil', pf2:'5 Markalı Gerçekçi TV Kumandası + Klavye', pf3:'6 Dil (TR • EN • DE • IT • FR • BG)',
         pf4:'Otomatik Uygulama Güncellemeleri', pf5:'RAW FFmpeg Ses Motoru & Çoklu Ekran', pf6:'Tek ödeme — sonsuza kadar sınırsız',
         pBtn:'💬 WhatsApp\'tan Aktif Et', featTag:'Premium Teknoloji', featHead:'Neden <span class="gold">D&M TV</span>?',
         f1T:'5 Markalı Gerçekçi TV Kumandası', f1P:'Samsung, LG Magic, Sony Bravia, Fire TV Pro ve Philips Ambilight dokunmatik kumanda & Touchpad.',
         f2T:'Telefon Klavyesi ile TV\'de Yazı', f2P:'Android ve iPhone klavyenizle YouTube, Netflix ve tüm TV arama kutularında anında yazın.',
-        f3T:'5 Dil Desteği', f3P:'Türkçe, Deutsch, Italiano, Français ve Български — tek tıkla tüm uygulama seçilen dile döner.',
+        f3T:'6 Dil Desteği', f3P:'Türkçe, English, Deutsch, Italiano, Français ve Български — tek tıkla tüm uygulama seçilen dile döner.',
         f4T:'RAW FFmpeg Ses & TV Ses Kontrolü', f4P:'RAW yayınlarda kristal netliğinde ses ve telefondan TV sesini açma/kısma.',
         f5T:'TV\'deki Tüm Uygulamaları Yönet', f5P:'YouTube, Netflix, Prime Video, Disney+ ve kurulu tüm TV uygulamalarını tek ekrandan yönetin.',
         f6T:'Bulut Lisans Kontrol Paneli', f6P:'Aylık (€2,99), Yıllık (€14,99) veya Ömür Boyu (€24,99) aktivasyonları tek tıkla yönetin.',
@@ -1260,11 +1373,11 @@
       },
       de: {
         navSmartTv:'Samsung & LG TV', navPricing:'Preise', navFeatures:'Funktionen', navPartner:'Partner', navDemo:'Download',
-        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Sprachen',
+        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 6 Sprachen',
         heroTitle:'Dein Fernseher. Dein Smartphone. <span class="gold-shimmer">Eine Verbindung.</span>',
         heroSub:'Kino-Atmosphäre im Wohnzimmer — steuere deinen Smart-TV mit 5 Marken-Fernbedienungen und Smartphone-Tastatur. <strong>7 Tage kostenlos testen!</strong>',
-        badgeLive:'LIVE • 4K ULTRA HD • RAW AUDIO', badgeRem:'🎮 5 MARKEN-FERNBEDIENUNGEN • 5 SPRACHEN', badgeAddr:'🔥 7 TAGE GRATIS • tv.dmtvapp.de',
-        ts1:'tv.dmtvapp.de (12 Zeichen)', ts2:'1 TV + 2 Handys inkl.', ts3:'€2,99 / €14,99 / €24,99', ts4:'24/7 AI-Assistent (5 Sprachen)',
+        badgeLive:'LIVE • 4K ULTRA HD • RAW AUDIO', badgeRem:'🎮 5 MARKEN-FERNBEDIENUNGEN • 6 SPRACHEN', badgeAddr:'🔥 7 TAGE GRATIS • tv.dmtvapp.de',
+        ts1:'tv.dmtvapp.de (12 Zeichen)', ts2:'1 TV + 2 Handys inkl.', ts3:'€2,99 / €14,99 / €24,99', ts4:'24/7 AI-Assistent (6 Sprachen)',
         ctaSmartTv:'📺 Samsung & LG TV Einrichtung', ctaPortal:'🌐 Smart TV M3U Portal',
         ctaIos:'🍎 Für iPhone / iPad installieren', ctaApk:'📲 Android APK laden', ctaWa:'💬 WhatsApp Kontakt',
         stTag:'Läuft auf allen Smart-TVs', stHead:'So funktioniert es auf <span class="gold">Samsung, LG & Smart-TVs</span>',
@@ -1286,18 +1399,18 @@
         st3S2:'<strong>2.</strong> <strong>Android Handy:</strong> APK laden oder TV-QR-Code scannen.',
         st3S3:'<strong>3.</strong> Übertragen Sie Ihre Handy-Lizenz mit 1 Klick auch auf Ihren TV (1 TV + 2 Handys).',
         promoLabel:'📣 Offizielles D&M TV Werbebild (DE)', promoDownload:'⬇ Bild herunterladen',
-        videoTitle:'🎬 <strong>Offizielles D&M TV Video</strong> (HD • 5 Sprachen)', videoDl:'⬇ Laden',
+        videoTitle:'🎬 <strong>Offizielles D&M TV Video</strong> (HD • 6 Sprachen)', videoDl:'⬇ Laden',
         priceTag:'Klare Lizenzpakete', priceHead:'7 Tage kostenlos testen, <span class="gold">dann Paket wählen</span>',
         priceSub:'Jede TV-Lizenz gilt automatisch für bis zu 2 gekoppelte Smartphones.',
         p1Badge:'Flexibel', p1Title:'Monatspaket', p1Unit:'/ Monat',
         p2Badge:'Beliebt', p2Title:'Jahrespaket', p2Unit:'/ Jahr',
         p3Badge:'Bester Wert ★', p3Title:'Lebenslang Unbegrenzt', p3Unit:'/ einmalig',
-        pf1:'1 TV + 2 gekoppelte Smartphones inkl.', pf2:'5 Marken-Fernbedienungen + Tastatur', pf3:'5 Sprachen (TR • DE • IT • FR • BG)',
+        pf1:'1 TV + 2 gekoppelte Smartphones inkl.', pf2:'5 Marken-Fernbedienungen + Tastatur', pf3:'6 Sprachen (TR • EN • DE • IT • FR • BG)',
         pf4:'Automatische App-Updates', pf5:'RAW FFmpeg Audio & Multiview', pf6:'Einmal zahlen — lebenslang unbegrenzt',
         pBtn:'💬 Per WhatsApp aktivieren', featTag:'Premium-Technologie', featHead:'Warum <span class="gold">D&M TV</span>?',
         f1T:'5 Marken Smart-TV Fernbedienungen', f1P:'Samsung, LG Magic, Sony Bravia, Fire TV Pro & Philips Ambilight mit Touchpad-Modus.',
         f2T:'Smartphone-Tastatur für den TV', f2P:'Mit Android & iPhone direkt in YouTube, Netflix und jeder TV-Suche schreiben.',
-        f3T:'5 Sprachen Vollständig', f3P:'Türkçe, Deutsch, Italiano, Français & Български — ein Klick wechselt die gesamte App.',
+        f3T:'6 Sprachen Vollständig', f3P:'Türkçe, English, Deutsch, Italiano, Français & Български — ein Klick wechselt die gesamte App.',
         f4T:'RAW FFmpeg Audio & Lautstärke', f4P:'Kristallklarer Ton bei RAW-Kanälen und direkte TV-Lautstärkeregelung.',
         f5T:'Alle TV-Apps steuern', f5P:'YouTube, Netflix, Prime Video, Disney+ und alle installierten TV-Apps bequem steuern.',
         f6T:'Cloud-Lizenz-Kontrollpanel', f6P:'Monatlich (2,99 €), Jährlich (14,99 €) oder Lebenslang (24,99 €) mit einem Klick aktivieren.',
@@ -1322,11 +1435,11 @@
       },
       it: {
         navSmartTv:'Samsung & LG TV', navPricing:'Prezzi', navFeatures:'Funzioni', navPartner:'Partner', navDemo:'Download',
-        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Lingue',
+        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 6 Lingue',
         heroTitle:'La tua TV. Il tuo Smartphone. <span class="gold-shimmer">Un\'unica Connessione.</span>',
         heroSub:'Atmosfera cinema di lusso in salotto — controlla la tua Smart TV con 5 telecomandi realistici e la tastiera del telefono. <strong>Prova gratis 7 giorni!</strong>',
-        badgeLive:'LIVE • 4K ULTRA HD • AUDIO RAW', badgeRem:'🎮 5 TELECOMANDI • 5 LINGUE', badgeAddr:'🔥 7 GIORNI GRATIS • tv.dmtvapp.de',
-        ts1:'tv.dmtvapp.de', ts2:'1 TV + 2 Smartphone inclusi', ts3:'€2,99 / €14,99 / €24,99', ts4:'Assistente AI 24/7 (5 Lingue)',
+        badgeLive:'LIVE • 4K ULTRA HD • AUDIO RAW', badgeRem:'🎮 5 TELECOMANDI • 6 LINGUE', badgeAddr:'🔥 7 GIORNI GRATIS • tv.dmtvapp.de',
+        ts1:'tv.dmtvapp.de', ts2:'1 TV + 2 Smartphone inclusi', ts3:'€2,99 / €14,99 / €24,99', ts4:'Assistente AI 24/7 (6 Lingue)',
         ctaSmartTv:'📺 Guida Samsung & LG TV', ctaPortal:'🌐 Portale M3U Smart TV',
         ctaIos:'🍎 Installa su iPhone / iPad', ctaApk:'📲 Scarica APK Android', ctaWa:'💬 Contatto WhatsApp',
         stTag:'Funziona su Tutte le Smart TV', stHead:'Come funziona su <span class="gold">Samsung, LG & Smart TV</span>',
@@ -1348,18 +1461,18 @@
         st3S2:'<strong>2.</strong> <strong>Android:</strong> Scarica l\'APK o scansiona il codice QR sulla TV.',
         st3S3:'<strong>3.</strong> Trasferisci la licenza dal telefono alla TV in un clic (1 TV + 2 Telefoni).',
         promoLabel:'📣 Immagine Promozionale D&M TV (IT)', promoDownload:'⬇ Scarica Immagine',
-        videoTitle:'🎬 <strong>Video Ufficiale D&M TV</strong> (HD • 5 Lingue)', videoDl:'⬇ Scarica',
+        videoTitle:'🎬 <strong>Video Ufficiale D&M TV</strong> (HD • 6 Lingue)', videoDl:'⬇ Scarica',
         priceTag:'Piani Chiari', priceHead:'Prova gratis 7 giorni, <span class="gold">poi scegli il piano</span>',
         priceSub:'Ogni licenza TV include automaticamente fino a 2 smartphone.',
         p1Badge:'Flessibile', p1Title:'Piano Mensile', p1Unit:'/ mese',
         p2Badge:'Popolare', p2Title:'Piano Annuale', p2Unit:'/ anno',
         p3Badge:'Migliore ★', p3Title:'A Vita Illimitato', p3Unit:'/ una tantum',
-        pf1:'1 TV + 2 Smartphone associati', pf2:'5 Telecomandi di Marca + Tastiera', pf3:'5 Lingue (TR • DE • IT • FR • BG)',
+        pf1:'1 TV + 2 Smartphone associati', pf2:'5 Telecomandi di Marca + Tastiera', pf3:'6 Lingue (TR • EN • DE • IT • FR • BG)',
         pf4:'Aggiornamenti Automatici', pf5:'Audio RAW FFmpeg & Multischermo', pf6:'Pagamento unico — illimitato per sempre',
         pBtn:'💬 Attiva su WhatsApp', featTag:'Tecnologia Premium', featHead:'Perché <span class="gold">D&M TV</span>?',
         f1T:'5 Telecomandi Smart TV Reali', f1P:'Samsung, LG Magic, Sony Bravia, Fire TV Pro e Philips Ambilight con Touchpad.',
         f2T:'Tastiera Smartphone sulla TV', f2P:'Scrivi su YouTube, Netflix e tutte le ricerche TV da Android e iPhone.',
-        f3T:'5 Lingue Complete', f3P:'Türkçe, Deutsch, Italiano, Français e Български — tutta l\'app cambia lingua istantaneamente.',
+        f3T:'6 Lingue Complete', f3P:'Türkçe, English, Deutsch, Italiano, Français e Български — tutta l\'app cambia lingua istantaneamente.',
         f4T:'Audio RAW FFmpeg & Volume TV', f4P:'Audio perfetto sui canali RAW e controllo volume direttamente dal telefono.',
         f5T:'Controlla Tutte le App TV', f5P:'Apri e controlla YouTube, Netflix, Prime Video, Disney+ e tutte le app installate.',
         f6T:'Pannello Licenze Cloud', f6P:'Attiva Mensile (2,99 €), Annuale (14,99 €) o A vita (24,99 €) in un clic.',
@@ -1376,11 +1489,11 @@
       },
       fr: {
         navSmartTv:'Samsung & LG TV', navPricing:'Tarifs', navFeatures:'Fonctions', navPartner:'Partenaire', navDemo:'Télécharger',
-        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Langues',
+        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 6 Langues',
         heroTitle:'Votre Téléviseur. Votre Smartphone. <span class="gold-shimmer">Une Connexion.</span>',
         heroSub:'L\'expérience cinéma de luxe dans votre salon — pilotez votre Smart TV avec 5 télécommandes réalistes et votre clavier mobile. <strong>7 jours gratuits !</strong>',
-        badgeLive:'LIVE • 4K ULTRA HD • AUDIO RAW', badgeRem:'🎮 5 TÉLÉCOMMANDES • 5 LANGUES', badgeAddr:'🔥 7 JOURS GRATUITS • tv.dmtvapp.de',
-        ts1:'tv.dmtvapp.de', ts2:'1 TV + 2 Mobiles inclus', ts3:'€2,99 / €14,99 / €24,99', ts4:'Assistant AI 24/7 (5 Langues)',
+        badgeLive:'LIVE • 4K ULTRA HD • AUDIO RAW', badgeRem:'🎮 5 TÉLÉCOMMANDES • 6 LANGUES', badgeAddr:'🔥 7 JOURS GRATUITS • tv.dmtvapp.de',
+        ts1:'tv.dmtvapp.de', ts2:'1 TV + 2 Mobiles inclus', ts3:'€2,99 / €14,99 / €24,99', ts4:'Assistant AI 24/7 (6 Langues)',
         ctaSmartTv:'📺 Guide Samsung & LG TV', ctaPortal:'🌐 Portail M3U Smart TV',
         ctaIos:'🍎 Installer sur iPhone / iPad', ctaApk:'📲 Télécharger APK Android', ctaWa:'💬 Contact WhatsApp',
         stTag:'Compatible Toutes Smart TV', stHead:'Comment ça marche sur <span class="gold">Samsung, LG & Smart TV</span> ?',
@@ -1402,18 +1515,18 @@
         st3S2:'<strong>2.</strong> <strong>Android :</strong> Téléchargez l\'APK ou scannez le QR code sur la TV.',
         st3S3:'<strong>3.</strong> Transférez votre licence téléphone vers votre TV en 1 clic (1 TV + 2 Téléphones).',
         promoLabel:'📣 Visuel Officiel D&M TV (FR)', promoDownload:'⬇ Télécharger l\'image',
-        videoTitle:'🎬 <strong>Vidéo Officielle D&M TV</strong> (HD • 5 Langues)', videoDl:'⬇ Télécharger',
+        videoTitle:'🎬 <strong>Vidéo Officielle D&M TV</strong> (HD • 6 Langues)', videoDl:'⬇ Télécharger',
         priceTag:'Tarifs Transparents', priceHead:'Essayez 7 jours gratuits, <span class="gold">puis choisissez</span>',
         priceSub:'Chaque licence TV inclut automatiquement jusqu\'à 2 smartphones.',
         p1Badge:'Flexible', p1Title:'Forfait Mensuel', p1Unit:'/ mois',
         p2Badge:'Populaire', p2Title:'Forfait Annuel', p2Unit:'/ an',
         p3Badge:'Meilleur Choix ★', p3Title:'À Vie Illimité', p3Unit:'/ paiement unique',
-        pf1:'1 TV + 2 Smartphones associés', pf2:'5 Télécommandes de Marque + Clavier', pf3:'5 Langues (TR • DE • IT • FR • BG)',
+        pf1:'1 TV + 2 Smartphones associés', pf2:'5 Télécommandes de Marque + Clavier', pf3:'6 Langues (TR • EN • DE • IT • FR • BG)',
         pf4:'Mises à jour automatiques', pf5:'Audio RAW FFmpeg & Multi-écran', pf6:'Paiement unique — illimité à vie',
         pBtn:'💬 Activer sur WhatsApp', featTag:'Technologie Premium', featHead:'Pourquoi <span class="gold">D&M TV</span> ?',
         f1T:'5 Télécommandes Smart TV', f1P:'Samsung, LG Magic, Sony Bravia, Fire TV Pro et Philips Ambilight avec Pavé Tactile.',
         f2T:'Clavier Mobile sur la TV', f2P:'Écrivez dans YouTube, Netflix et toute recherche TV depuis Android & iPhone.',
-        f3T:'5 Langues Complètes', f3P:'Türkçe, Deutsch, Italiano, Français et Български — toute l\'application change en un clic.',
+        f3T:'6 Langues Complètes', f3P:'Türkçe, English, Deutsch, Italiano, Français et Български — toute l\'application change en un clic.',
         f4T:'Audio RAW FFmpeg & Volume TV', f4P:'Son cristallin sur les flux RAW et contrôle du volume TV depuis votre téléphone.',
         f5T:'Contrôle de Toutes les Apps TV', f5P:'Lancez et pilotez YouTube, Netflix, Prime Video, Disney+ et toutes les apps TV.',
         f6T:'Panneau de Licences Cloud', f6P:'Activez Mensuel (2,99 €), Annuel (14,99 €) ou À vie (24,99 €) en un clic.',
@@ -1430,11 +1543,11 @@
       },
       bg: {
         navSmartTv:'Samsung & LG TV', navPricing:'Цени', navFeatures:'Функции', navPartner:'Партньори', navDemo:'Изтегли',
-        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 5 Езика',
+        eyebrow:'★ Samsung TV • LG TV • Android TV • Fire TV • iPhone & iPad • 6 Езика',
         heroTitle:'Твоят телевизор. Твоят смартфон. <span class="gold-shimmer">Една връзка.</span>',
         heroSub:'Истинско кино изживяване у дома — управлявайте своя Smart TV с 5 маркови дистанционни и клавиатурата на телефона. <strong>7 дни безплатен тест!</strong>',
-        badgeLive:'НА ЖИВО • 4K ULTRA HD • RAW ЗВУК', badgeRem:'🎮 5 ДИСТАНЦИОННИ • 5 ЕЗИКА', badgeAddr:'🔥 7 ДНИ БЕЗПЛАТНО • tv.dmtvapp.de',
-        ts1:'tv.dmtvapp.de', ts2:'1 ТВ + 2 Телефона включени', ts3:'€2,99 / €14,99 / €24,99', ts4:'24/7 AI Асистент (5 Езика)',
+        badgeLive:'НА ЖИВО • 4K ULTRA HD • RAW ЗВУК', badgeRem:'🎮 5 ДИСТАНЦИОННИ • 6 ЕЗИКА', badgeAddr:'🔥 7 ДНИ БЕЗПЛАТНО • tv.dmtvapp.de',
+        ts1:'tv.dmtvapp.de', ts2:'1 ТВ + 2 Телефона включени', ts3:'€2,99 / €14,99 / €24,99', ts4:'24/7 AI Асистент (6 Езика)',
         ctaSmartTv:'📺 Инсталация Samsung & LG TV', ctaPortal:'🌐 Smart TV M3U Портал',
         ctaIos:'🍎 Инсталирай за iPhone / iPad', ctaApk:'📲 Изтегли Android APK', ctaWa:'💬 WhatsApp Контакт',
         stTag:'Работи на всички телевизори', stHead:'Как работи на <span class="gold">Samsung, LG и други Smart TV</span>?',
@@ -1456,18 +1569,18 @@
         st3S2:'<strong>2.</strong> <strong>Android:</strong> Изтеглете APK или сканирайте QR кода от телевизора.',
         st3S3:'<strong>3.</strong> Прехвърлете лиценза от телефона към телевизора с 1 клик (1 ТВ + 2 Телефона).',
         promoLabel:'📣 Официална рекламна визия D&M TV (BG)', promoDownload:'⬇ Изтегли снимката',
-        videoTitle:'🎬 <strong>Официално видео D&M TV</strong> (HD • 5 Езика)', videoDl:'⬇ Изтегли',
+        videoTitle:'🎬 <strong>Официално видео D&M TV</strong> (HD • 6 Езика)', videoDl:'⬇ Изтегли',
         priceTag:'Ясни лицензни пакети', priceHead:'Тествайте 7 дни безплатно, <span class="gold">после изберете пакет</span>',
         priceSub:'Всеки ТВ лиценз важи автоматично за до 2 свързани телефона.',
         p1Badge:'Гъвкав', p1Title:'Месечен пакет', p1Unit:'/ месец',
         p2Badge:'Популярен', p2Title:'Годишен пакет', p2Unit:'/ година',
         p3Badge:'Най-изгоден ★', p3Title:'Завинаги Неограничен', p3Unit:'/ еднократно',
-        pf1:'1 ТВ + 2 свързани телефона', pf2:'5 маркови дистанционни + клавиатура', pf3:'5 Езика (TR • DE • IT • FR • BG)',
+        pf1:'1 ТВ + 2 свързани телефона', pf2:'5 маркови дистанционни + клавиатура', pf3:'6 Езика (TR • EN • DE • IT • FR • BG)',
         pf4:'Автоматични актуализации', pf5:'RAW FFmpeg звук и Мулти екран', pf6:'Едно плащане — неограничено завинаги',
         pBtn:'💬 Активирай в WhatsApp', featTag:'Премиум технология', featHead:'Защо <span class="gold">D&M TV</span>?',
         f1T:'5 Маркови Smart TV Дистанционни', f1P:'Samsung, LG Magic, Sony Bravia, Fire TV Pro и Philips Ambilight с тъчпад.',
         f2T:'Писане на ТВ от телефона', f2P:'Пишете в YouTube, Netflix и всяко ТВ търсене от Android и iPhone.',
-        f3T:'Пълна поддръжка на 5 езика', f3P:'Türkçe, Deutsch, Italiano, Français и Български — цялото приложение се превежда веднага.',
+        f3T:'Пълна поддръжка на 6 езика', f3P:'Türkçe, English, Deutsch, Italiano, Français и Български — цялото приложение се превежда веднага.',
         f4T:'RAW FFmpeg звук и ТВ контрол', f4P:'Кристален звук на RAW канали и управление на звука от телефона.',
         f5T:'Управление на всички ТВ приложения', f5P:'YouTube, Netflix, Prime Video, Disney+ и всички инсталирани приложения на телевизора.',
         f6T:'Облачен лицензен панел', f6P:'Активирайте Месечен (2,99 €), Годишен (14,99 €) или Завинаги (24,99 €) с 1 клик.',
@@ -1521,7 +1634,7 @@
         pBtn:'💬 Activate via WhatsApp', featTag:'Premium Technology', featHead:'Why <span class="gold">D&M TV</span>?',
         f1T:'5 Realistic Branded TV Remotes', f1P:'Samsung, LG Magic, Sony Bravia, Fire TV Pro & Philips Ambilight touch remotes with Touchpad.',
         f2T:'Phone Keyboard for Your TV', f2P:'Type instantly into YouTube, Netflix, and any TV search box from Android or iPhone.',
-        f3T:'6 Full Languages', f3P:'English, Türkçe, Deutsch, Italiano, Français & Български — switch the entire app in one tap.',
+        f3T:'6 Full Languages', f3P:'English, Türkçe, English, Deutsch, Italiano, Français & Български — switch the entire app in one tap.',
         f4T:'RAW FFmpeg Audio & Volume Control', f4P:'Crystal-clear RAW audio decoding plus direct TV volume control from your phone.',
         f5T:'Control All Installed TV Apps', f5P:'Launch and control YouTube, Netflix, Prime Video, Disney+ and every TV app from one screen.',
         f6T:'Cloud License Partner Portal', f6P:'Activate Monthly (€2.99), Yearly (€14.99), or Lifetime (€24.99) licenses in a single click.',
@@ -1554,7 +1667,7 @@
       tr: {
         fab: '🤖 D&M TV Asistan',
         title: 'D&M TV AI Satış & Kurulum Asistanı',
-        sub: '7/24 Online • TR / DE / IT / FR / BG',
+        sub: '7/24 Online • TR / EN / DE / IT / FR / BG',
         ph: 'Sorunuzu yazın (Samsung, Fire TV, Fiyat, Bayi...)',
         waFoot: '💬 WhatsApp ile Hemen Aktivasyon (+49 157 3760 1699)',
         welcome: 'Merhaba! 👋 Ben **D&M TV 7/24 AI Asistanı**.\nSamsung/LG TV (**tv.dmtvapp.de**), Fire TV (5028443), iPhone kurulumu, fiyatlar (€2,99 / €14,99 / €24,99) veya bayilik hakkında anında sorabilirsiniz!',
@@ -1571,7 +1684,7 @@
       de: {
         fab: '🤖 D&M TV Assistent',
         title: 'D&M TV AI Verkaufs- & Setup-Assistent',
-        sub: '24/7 Online • TR / DE / IT / FR / BG',
+        sub: '24/7 Online • TR / EN / DE / IT / FR / BG',
         ph: 'Frage stellen (Samsung, Fire TV, Preise, Partner...)',
         waFoot: '💬 Sofort-Aktivierung per WhatsApp (+49 157 3760 1699)',
         welcome: 'Hallo! 👋 Ich bin der **D&M TV 24/7 AI-Assistent**.\nFragen Sie mich alles zu Samsung/LG TV (tv.dmtvapp.de), Fire TV (5028443), iPhone, Preisen (€2,99 / €14,99 / €24,99) oder Partnerkonditionen!',
@@ -1588,7 +1701,7 @@
       it: {
         fab: '🤖 Assistente D&M TV',
         title: 'Assistente AI Vendite & Setup D&M TV',
-        sub: '24/7 Online • TR / DE / IT / FR / BG',
+        sub: '24/7 Online • TR / EN / DE / IT / FR / BG',
         ph: 'Scrivi qui (Samsung, Fire TV, Prezzi, Partner...)',
         waFoot: '💬 Attivazione Rapida su WhatsApp (+49 157 3760 1699)',
         welcome: 'Ciao! 👋 Sono l\'**Assistente AI 24/7 di D&M TV**.\nChiedimi pure su Samsung/LG TV (tv.dmtvapp.de), Fire TV (5028443), iPhone, prezzi (€2,99 / €14,99 / €24,99) o programma rivenditori!',
@@ -1605,7 +1718,7 @@
       fr: {
         fab: '🤖 Assistant D&M TV',
         title: 'Assistant AI Ventes & Installation D&M TV',
-        sub: '24/7 En ligne • TR / DE / IT / FR / BG',
+        sub: '24/7 En ligne • TR / EN / DE / IT / FR / BG',
         ph: 'Posez votre question (Samsung, Fire TV, Tarifs...)',
         waFoot: '💬 Activation Rapide sur WhatsApp (+49 157 3760 1699)',
         welcome: 'Bonjour ! 👋 Je suis l\'**Assistant AI 24/7 D&M TV**.\nPosez vos questions sur Samsung/LG TV (tv.dmtvapp.de), Fire TV (5028443), iPhone, tarifs (€2,99 / €14,99 / €24,99) ou programme revendeur !',
@@ -1622,7 +1735,7 @@
       bg: {
         fab: '🤖 D&M TV Асистент',
         title: 'D&M TV AI Асистент Продажби & Настройка',
-        sub: '24/7 Онлайн • TR / DE / IT / FR / BG',
+        sub: '24/7 Онлайн • TR / EN / DE / IT / FR / BG',
         ph: 'Задайте въпрос (Samsung, Fire TV, Цени, Партньор...)',
         waFoot: '💬 Бърза Активация в WhatsApp (+49 157 3760 1699)',
         welcome: 'Здравейте! 👋 Аз съм **24/7 AI Асистентът на D&M TV**.\nПопитайте за Samsung/LG TV (tv.dmtvapp.de), Fire TV (5028443), iPhone, цени (€2,99 / €14,99 / €24,99) или партньорство!',
@@ -1639,7 +1752,7 @@
       en: {
         fab: '🤖 D&M TV Assistant',
         title: 'D&M TV AI Sales & Setup Assistant',
-        sub: '24/7 Online • EN / TR / DE / IT / FR / BG',
+        sub: '24/7 Online • EN / TR / EN / DE / IT / FR / BG',
         ph: 'Ask anything (Samsung, Fire TV, Pricing, Partner...)',
         waFoot: '💬 Instant Activation on WhatsApp (+49 157 3760 1699)',
         welcome: 'Hello! 👋 I\'m the **D&M TV 24/7 AI Assistant**.\nAsk me anything about Samsung/LG TV (**tv.dmtvapp.de**), Fire TV (5028443), iPhone setup, pricing (€2.99 / €14.99 / €24.99), or our B2B cloud reseller portal!',
@@ -1758,6 +1871,8 @@
       try {
         const reqOpts = {
           method: 'POST',
+          mode: 'cors',
+          credentials: 'omit',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ message: text, lang: currentLang, history: aiHistory.slice(-6) })
         };
@@ -1811,6 +1926,137 @@
       syncSoundBtn();
     }
 
+    
+    const EXTRA_I18N = {
+      tr: {
+        navFaq:'SSS',
+        taxNote:'Tüm fiyatlar nihai fiyattır (<strong>Kleinunternehmer gem. § 19 UStG</strong> — ek KDV alınmaz). Otomatik abonelik yenileme yoktur. <a href="/agb/" style="color:var(--gold-bright);text-decoration:underline;">AGB &amp; 14 Günlük Cayma Hakkı</a>.',
+        payStrip:'<span>⚡ <strong>Anında Aktivasyon:</strong> PayPal • SEPA Banka Havalesi • Resmi Bayi</span><span>🛡️ <strong>7 Gün Ücretsiz</strong> (Kredi Kartı Gerekmez)</span>',
+        legalPlayerBanner:'⚖️ <strong>Yasal Bilgilendirme (Media Player):</strong> D&amp;M TV yalnızca teknik bir Smart TV medya oynatıcı ve kumanda yazılımıdır. Hiçbir TV kanalı, yayın listesi veya telifli içerik sağlamaz/barındırmaz.',
+        calcRevM:'Aylık Brüt Satış Cirosu', calcNetM:'Tahmini Aylık Bayi Net Kârı',
+        calcNote:'💡 Hesaplama <strong>100 Kredi = €159</strong> (€1,59/kredi • Aylık=1, Yıllık=3, Ömür Boyu=5 kredi) toptan tarifesine göredir. Satış fiyatını bayi kendi belirler.',
+        calcPanelBtn:'🏢 Bayi Paneli Girişi', calcDemoBtn:'💬 Ücretsiz Demo Bayi Hesabı İste',
+        faqTag:'Sıkça Sorulan Sorular', faqHead:'Merak Edilenler <span class="gold">(SSS)</span>',
+        faq1Q:'D&amp;M TV içinde TV kanalları veya abonelik satılıyor mu?', faq1A:'Hayır. D&amp;M TV yalnızca %100 yasal, teknik bir Smart TV medya oynatıcısı ve telefon kumandası yazılımıdır. Hiçbir TV kanalı veya telifli yayın satmaz/barındırmaz; kullanıcılar kendi yasal M3U veya Xtream listelerini tv.dmtvapp.de/portal üzerinden ekler.',
+        faq2Q:'7 günlük ücretsiz deneme sonrası otomatik ücret çekilir mi?', faq2A:'Hayır! Deneme için kredi kartı istenmez. 7 gün sonunda memnun kalırsanız dilediğiniz paketi kendiniz aktive edersiniz; gizli veya otomatik yenileme yoktur.',
+        faq3Q:'Samsung veya LG TV\'de "Status Code 0" hatası alırsam ne yapmalıyım?', faq3A:'Media Station X içinde Settings → Start Parameter → Setup ekranında adres kutusunun yanındaki 🔒 Kilit (HTTPS) simgesini mutlaka aktif edip tv.dmtvapp.de yazın — anında açılır!',
+        faq4Q:'Tek lisans kaç cihazda çalışır? Telefonuma da geçer mi?', faq4A:'Her D&amp;M TV lisansı 1 TV + 2 eşli akıllı telefonu (iPhone/iPad ve Android) kapsar. TV ekranındaki QR kodu telefonunuzla okuttuğunuzda lisansınız otomatik aktarılır.',
+        faq5Q:'Ödeme ve aktivasyon nasıl yapılır? Cayma hakkı var mı?', faq5A:'Cihaz kodunuzu (DM-XXXX-XXXX) WhatsApp (+49 157 3760 1699) veya info@dmtvapp.de üzerinden ilettiğinizde PayPal veya SEPA havale ile ödemeniz sonrası lisansınız saniyeler içinde açılır. 14 günlük yasal cayma hakkı AGB sayfamızda yer alır.',
+        phName:'Örn: Ahmet Yılmaz', phPaypal:'ornek@paypal-mail.com (veya IBAN)', phChannel:'https://youtube.com/@kanaliniz', phEmail:'iletisim@kanaliniz.com',
+        contractHtml:'<strong>1. Ön Onay:</strong> Formu doldurduğunuzda başvurunuz D&amp;M TV yetkilisine iletilir. Resmi onay e-postamız gelmeden yayın yapılmaz.<br><strong>2. Yayın &amp; Linkler:</strong> Açıklama ve sabit yorumda <code>https://dmtvapp.de</code> yer alır. D&amp;M TV yalnızca Smart TV Medya Oynatıcı &amp; Akıllı Kumanda yazılımıdır.<br><strong>3. Ücret &amp; 3 Gün Sonra Ödeme:</strong> Onaylı her kanal için sabit <strong>€10</strong> ücret, videonun yayına girmesinden <strong>3 gün sonra</strong> PayPal (veya IBAN/Wise) hesabına ödenir.<br><strong>4. Yayında Kalma:</strong> 3 gün dolmadan silinen videolar için ödeme yapılmaz; video en az 12 ay yayında kalır.',
+        waM:'Merhaba, D&M TV Aylık (€2,99) aktivasyon istiyorum.', waY:'Merhaba, D&M TV Yıllık (€14,99) aktivasyon istiyorum.', waL:'Merhaba, D&M TV Ömür Boyu (€24,99) aktivasyon istiyorum.', waR:'Merhaba, D&M TV ücretsiz demo bayi hesabı talep ediyorum.',
+        costLbl:'Toptan Kredi Maliyeti', yrNetLbl:'Yıllık Tahmini Net Kâr'
+      },
+      de: {
+        navFaq:'FAQ',
+        taxNote:'Alle Preise sind Endpreise (<strong>Kleinunternehmer gem. § 19 UStG</strong> — keine Ausweisung der MwSt.). Keine automatische Abo-Verlängerung. <a href="/agb/" style="color:var(--gold-bright);text-decoration:underline;">AGB &amp; 14-Tage-Widerrufsrecht</a>.',
+        payStrip:'<span>⚡ <strong>Sofort-Aktivierung:</strong> PayPal • SEPA-Überweisung • Autorisierte Händler</span><span>🛡️ <strong>7 Tage Gratis</strong> (Keine Kreditkarte nötig)</span>',
+        legalPlayerBanner:'⚖️ <strong>Rechtlicher Hinweis (Media Player):</strong> D&amp;M TV ist ausschließlich ein technischer Smart-TV Media Player und eine Fernbedienungs-Software. Es werden keinerlei TV-Sender, Playlists oder geschützte Inhalte bereitgestellt oder verkauft.',
+        calcRevM:'Monatlicher Brutto-Umsatz', calcNetM:'Geschätzter Händler-Nettogewinn / Monat',
+        calcNote:'💡 Kalkulation basiert auf dem <strong>100-Credit-Paket = €159</strong> (€1,59/Credit • Monat=1, Jahr=3, Lebenslang=5 Credits). Den Verkaufspreis bestimmen Sie selbst.',
+        calcPanelBtn:'🏢 Händler-Panel Login', calcDemoBtn:'💬 Gratis Demo-Händlerkonto anfragen',
+        faqTag:'Häufige Fragen', faqHead:'Fragen &amp; Antworten <span class="gold">(FAQ)</span>',
+        faq1Q:'Enthält D&amp;M TV eigene TV-Sender oder Streaming-Abos?', faq1A:'Nein. D&amp;M TV ist eine 100% legale, rein technische Media-Player- und Fernbedienungs-Software. Nutzer binden ausschließlich ihre eigenen rechtmäßigen M3U- oder Xtream-Listen über tv.dmtvapp.de/portal ein.',
+        faq2Q:'Gibt es nach dem 7-Tage-Test eine automatische Abbuchung?', faq2A:'Nein! Für den 7-Tage-Test sind keine Zahlungsdaten nötig. Auch nach Buchung eines Monats- oder Jahrespakets gibt es keine automatische Abo-Verlängerung.',
+        faq3Q:'Was tun bei „Status Code 0“ auf Samsung oder LG TV?', faq3A:'Aktivieren Sie in Media Station X unter Settings → Start Parameter → Setup unbedingt das 🔒 Schloss-Symbol (HTTPS) neben dem Eingabefeld und geben Sie tv.dmtvapp.de ein.',
+        faq4Q:'Für wie viele Geräte gilt eine Lizenz?', faq4A:'Jede TV-Lizenz gilt automatisch für 1 TV-Gerät + bis zu 2 gekoppelte Smartphones (iPhone &amp; Android). Einfach den QR-Code am TV scannen!',
+        faq5Q:'Wie funktionieren Zahlung, Freischaltung &amp; Widerruf?', faq5A:'Senden Sie Ihren Gerätecode (DM-XXXX-XXXX) per WhatsApp (+49 157 3760 1699) oder E-Mail (info@dmtvapp.de). Nach Zahlung per PayPal oder SEPA erfolgt die Freischaltung sofort. Es gilt das 14-tägige Widerrufsrecht gemäß unseren AGB.',
+        phName:'z.B. Max Mustermann', phPaypal:'beispiel@paypal.de (oder IBAN)', phChannel:'https://youtube.com/@deinkanal', phEmail:'kontakt@deinkanal.de',
+        contractHtml:'<strong>1. Vorab-Freigabe:</strong> Nach dem Absenden prüfen wir Ihren Kanal. Veröffentlichen Sie erst nach Erhalt unserer offiziellen Freigabe-E-Mail.<br><strong>2. Video &amp; Links:</strong> In der Beschreibung und im angepinnten Kommentar steht <code>https://dmtvapp.de</code>. D&amp;M TV wird ausschließlich als Smart-TV Media Player &amp; Fernbedienungs-Software vorgestellt.<br><strong>3. Vergütung (€10 nach 3 Tagen):</strong> €10 Festvergütung pro genehmigtem Kanal, Auszahlung <strong>3 Tage nach Veröffentlichung</strong> per PayPal (oder IBAN).<br><strong>4. Laufzeit:</strong> Bei Löschung vor Ablauf von 3 Tagen erfolgt keine Auszahlung; Mindestlaufzeit 12 Monate.',
+        waM:'Hallo, ich möchte das D&M TV Monatspaket (€2,99) aktivieren.', waY:'Hallo, ich möchte das D&M TV Jahrespaket (€14,99) aktivieren.', waL:'Hallo, ich möchte D&M TV Lebenslang (€24,99) aktivieren.', waR:'Hallo, ich interessiere mich für ein kostenloses D&M TV Demo-Händlerkonto.',
+        costLbl:'Großhandels-Creditkosten', yrNetLbl:'Geschätzter Jahres-Nettogewinn'
+      },
+      en: {
+        navFaq:'FAQ',
+        taxNote:'All prices are final (<strong>Small Business Regulation § 19 UStG Germany</strong> — no VAT charged). No automatic subscription renewal. <a href="/agb/" style="color:var(--gold-bright);text-decoration:underline;">Terms &amp; 14-Day Right of Withdrawal</a>.',
+        payStrip:'<span>⚡ <strong>Instant Activation:</strong> PayPal • SEPA Bank Transfer • Authorized Resellers</span><span>🛡️ <strong>7-Day Free Trial</strong> (No Credit Card Needed)</span>',
+        legalPlayerBanner:'⚖️ <strong>Legal Notice (Media Player Only):</strong> D&amp;M TV is strictly a technical Smart TV media player and remote control application. It does not provide, host, or sell any TV channels, playlists, or copyrighted streams.',
+        calcRevM:'Monthly Gross Revenue', calcNetM:'Est. Monthly Reseller Net Profit',
+        calcNote:'💡 Based on the <strong>100-Credit Pack = €159</strong> (€1.59/credit • Monthly=1, Yearly=3, Lifetime=5 credits). Resellers set their own retail prices.',
+        calcPanelBtn:'🏢 Reseller Panel Login', calcDemoBtn:'💬 Request Free Demo Reseller Account',
+        faqTag:'Frequently Asked Questions', faqHead:'Questions &amp; Answers <span class="gold">(FAQ)</span>',
+        faq1Q:'Does D&amp;M TV include or sell TV channels?', faq1A:'No. D&amp;M TV is strictly a 100% legal technical Smart TV media player and smartphone remote software. Users add their own legal M3U or Xtream playlists via tv.dmtvapp.de/portal.',
+        faq2Q:'Will I be charged automatically after the 7-day free trial?', faq2A:'Never! No credit card is required for the free trial, and paid plans do not auto-renew without your explicit confirmation.',
+        faq3Q:'How do I fix "Status Code 0" on Samsung or LG Smart TV?', faq3A:'In Media Station X (Settings → Start Parameter → Setup), make sure you enable the 🔒 Security Lock (HTTPS) icon before entering tv.dmtvapp.de.',
+        faq4Q:'How many devices are included per license?', faq4A:'Every license includes 1 Smart TV + up to 2 paired smartphones (iPhone/iPad &amp; Android). Simply scan the QR code shown on your TV!',
+        faq5Q:'How do payment and instant activation work?', faq5A:'Send your TV Device Code (DM-XXXX-XXXX) via WhatsApp (+49 157 3760 1699) or info@dmtvapp.de. Once paid via PayPal or SEPA transfer, activation is instant. Full terms &amp; 14-day EU withdrawal notice are in our Terms (AGB).',
+        phName:'e.g. Alex Carter', phPaypal:'you@paypal.com (or IBAN)', phChannel:'https://youtube.com/@yourchannel', phEmail:'contact@yourchannel.com',
+        contractHtml:'<strong>1. Pre-Approval:</strong> Submit the form and wait for our official approval email before publishing.<br><strong>2. Video &amp; Links:</strong> Include <code>https://dmtvapp.de</code> in the description and pinned comment. Present D&amp;M TV strictly as a Smart TV Media Player &amp; Remote app.<br><strong>3. €10 Payout (3 Days After Live):</strong> Fixed €10 per approved channel, paid via PayPal (or IBAN/Wise) <strong>3 days after public release</strong>.<br><strong>4. Retention:</strong> Videos deleted before 3 days are ineligible; keep video live for at least 12 months.',
+        waM:'Hello, I would like to activate D&M TV Monthly (€2.99).', waY:'Hello, I would like to activate D&M TV Yearly (€14.99).', waL:'Hello, I would like to activate D&M TV Lifetime (€24.99).', waR:'Hello, I would like to request a free D&M TV demo reseller account.',
+        costLbl:'Wholesale Credit Cost', yrNetLbl:'Est. Annual Net Profit'
+      },
+      it: {
+        navFaq:'FAQ',
+        taxNote:'Prezzi finali (<strong>§ 19 UStG Germania</strong> — nessuna IVA addebitata). Nessun rinnovo automatico. <a href="/agb/" style="color:var(--gold-bright);text-decoration:underline;">Termini (AGB) &amp; Recesso 14 giorni</a>.',
+        payStrip:'<span>⚡ <strong>Attivazione Immediata:</strong> PayPal • Bonifico SEPA • Rivenditori</span><span>🛡️ <strong>7 Giorni Gratis</strong> (Senza Carta)</span>',
+        legalPlayerBanner:'⚖️ <strong>Avviso Legale (Media Player):</strong> D&amp;M TV è esclusivamente un lettore multimediale tecnico per Smart TV e telecomando. Non fornisce, non ospita e non vende canali TV o contenuti protetti.',
+        calcRevM:'Ricavo Lordo Mensile', calcNetM:'Guadagno Netto Rivenditore / Mese',
+        calcNote:'💡 Calcolato sul pacchetto <strong>100 Crediti = €159</strong> (€1,59/credito • Mese=1, Anno=3, A Vita=5 crediti).',
+        calcPanelBtn:'🏢 Accesso Pannello Rivenditori', calcDemoBtn:'💬 Richiedi Account Demo Gratuito',
+        faqTag:'Domande Frequenti', faqHead:'Domande &amp; Risposte <span class="gold">(FAQ)</span>',
+        faq1Q:'D&amp;M TV vende canali TV o abbonamenti?', faq1A:'No. D&amp;M TV è solo un lettore multimediale tecnico legale e telecomando Smart TV. Gli utenti caricano le proprie liste M3U/Xtream legali su tv.dmtvapp.de/portal.',
+        faq2Q:'Ci sono addebiti automatici dopo i 7 giorni gratis?', faq2A:'No! Nessuna carta richiesta e nessun rinnovo automatico.',
+        faq3Q:'Come risolvere "Status Code 0" su Samsung o LG TV?', faq3A:'In Media Station X attiva l\'icona 🔒 Lucchetto (HTTPS) prima di inserire tv.dmtvapp.de.',
+        faq4Q:'Quanti dispositivi include una licenza?', faq4A:'1 Smart TV + fino a 2 smartphone abbinati (iPhone e Android).',
+        faq5Q:'Come funzionano pagamento e attivazione?', faq5A:'Invia il codice TV (DM-XXXX-XXXX) su WhatsApp (+49 157 3760 1699) o info@dmtvapp.de. Attivazione immediata via PayPal o SEPA.',
+        phName:'es. Marco Rossi', phPaypal:'esempio@paypal.it (o IBAN)', phChannel:'https://youtube.com/@tuocanale', phEmail:'contatto@tuocanale.it',
+        contractHtml:'<strong>1. Approvazione:</strong> Pubblica solo dopo la nostra email di approvazione.<br><strong>2. Link:</strong> Inserisci <code>https://dmtvapp.de</code> nella descrizione e nel commento fissato.<br><strong>3. Pagamento €10:</strong> Pagato tramite PayPal/IBAN <strong>3 giorni dopo la pubblicazione</strong>.',
+        waM:'Ciao, vorrei attivare D&M TV Mensile (€2,99).', waY:'Ciao, vorrei attivare D&M TV Annuale (€14,99).', waL:'Ciao, vorrei attivare D&M TV A Vita (€24,99).', waR:'Ciao, vorrei un account demo gratuito rivenditore D&M TV.',
+        costLbl:'Costo Crediti Ingrosso', yrNetLbl:'Guadagno Netto Annuale'
+      },
+      fr: {
+        navFaq:'FAQ',
+        taxNote:'Prix finaux (<strong>§ 19 UStG Allemagne</strong> — TVA non applicable). Aucun renouvellement automatique. <a href="/agb/" style="color:var(--gold-bright);text-decoration:underline;">CGV (AGB) &amp; Rétractation 14 jours</a>.',
+        payStrip:'<span>⚡ <strong>Activation Instantanée :</strong> PayPal • Virement SEPA • Revendeurs</span><span>🛡️ <strong>7 Jours Gratuits</strong> (Sans Carte)</span>',
+        legalPlayerBanner:'⚖️ <strong>Mention Légale (Media Player) :</strong> D&amp;M TV est uniquement un lecteur multimédia technique pour Smart TV et télécommande. Aucune chaîne TV, liste ou contenu protégé n\'est fourni ou vendu.',
+        calcRevM:'Chiffre d\'Affaires Brut / Mois', calcNetM:'Bénéfice Net Revendeur / Mois',
+        calcNote:'💡 Basé sur le pack <strong>100 Crédits = 159 €</strong> (1,59 €/crédit • Mois=1, An=3, À Vie=5 crédits).',
+        calcPanelBtn:'🏢 Connexion Panneau Revendeur', calcDemoBtn:'💬 Demander un Compte Démo Gratuit',
+        faqTag:'Questions Fréquentes', faqHead:'Questions &amp; Réponses <span class="gold">(FAQ)</span>',
+        faq1Q:'D&amp;M TV fournit-il des chaînes TV ?', faq1A:'Non. D&amp;M TV est uniquement un lecteur multimédia technique légal pour Smart TV. Les utilisateurs ajoutent leurs propres listes M3U/Xtream légales via tv.dmtvapp.de/portal.',
+        faq2Q:'Y a-t-il un prélèvement automatique après les 7 jours gratuits ?', faq2A:'Non ! Aucune carte bancaire requise et aucun renouvellement automatique.',
+        faq3Q:'Comment corriger "Status Code 0" sur Samsung ou LG TV ?', faq3A:'Dans Media Station X, activez l\'icône 🔒 Cadenas (HTTPS) avant de saisir tv.dmtvapp.de.',
+        faq4Q:'Combien d\'appareils sont inclus ?', faq4A:'1 Smart TV + jusqu\'à 2 smartphones associés (iPhone et Android).',
+        faq5Q:'Comment se passe le paiement ?', faq5A:'Envoyez votre code TV (DM-XXXX-XXXX) sur WhatsApp (+49 157 3760 1699) ou info@dmtvapp.de. Activation instantanée après paiement PayPal ou SEPA.',
+        phName:'ex. Lucas Martin', phPaypal:'exemple@paypal.fr (ou IBAN)', phChannel:'https://youtube.com/@votrechaine', phEmail:'contact@votrechaine.fr',
+        contractHtml:'<strong>1. Approbation :</strong> Publiez uniquement après réception de notre e-mail d\'approbation.<br><strong>2. Liens :</strong> Ajoutez <code>https://dmtvapp.de</code> dans la description et le commentaire épinglé.<br><strong>3. Paiement 10 € :</strong> Payé par PayPal/IBAN <strong>3 jours après la publication</strong>.',
+        waM:'Bonjour, je souhaite activer D&M TV Mensuel (2,99 €).', waY:'Bonjour, je souhaite activer D&M TV Annuel (14,99 €).', waL:'Bonjour, je souhaite activer D&M TV À Vie (24,99 €).', waR:'Bonjour, je souhaite un compte démo revendeur D&M TV gratuit.',
+        costLbl:'Coût Crédits Gros', yrNetLbl:'Bénéfice Net Annuel'
+      },
+      bg: {
+        navFaq:'Въпроси',
+        taxNote:'Крайни цени (<strong>§ 19 UStG Германия</strong> — без ДДС). Без автоматично подновяване. <a href="/agb/" style="color:var(--gold-bright);text-decoration:underline;">Общи условия (AGB) &amp; 14-дневен отказ</a>.',
+        payStrip:'<span>⚡ <strong>Мигновена Активация:</strong> PayPal • SEPA Превод • Партньори</span><span>🛡️ <strong>7 Дни Безплатно</strong> (Без Карта)</span>',
+        legalPlayerBanner:'⚖️ <strong>Правна Бележка (Media Player):</strong> D&amp;M TV е само технически Smart TV медия плейър и дистанционно. Не предоставя, не хоства и не продава ТВ канали или защитено съдържание.',
+        calcRevM:'Месечен Брутен Оборот', calcNetM:'Нетна Печалба на Партньора / Месец',
+        calcNote:'💡 Изчислено при пакет <strong>100 Кредита = €159</strong> (€1,59/кредит • Месец=1, Година=3, Завинаги=5 кредита).',
+        calcPanelBtn:'🏢 Вход Партньорски Панел', calcDemoBtn:'💬 Заяви Безплатен Демо Акаунт',
+        faqTag:'Често Задавани Въпроси', faqHead:'Въпроси и Отговори <span class="gold">(FAQ)</span>',
+        faq1Q:'Продава ли D&amp;M TV телевизионни канали?', faq1A:'Не. D&amp;M TV е само легален технически медия плейър за Smart TV. Потребителите добавят свои собствени легални M3U/Xtream списъци през tv.dmtvapp.de/portal.',
+        faq2Q:'Има ли автоматично таксуване след 7-дневния тест?', faq2A:'Не! Не се изисква банкова карта и няма автоматично подновяване.',
+        faq3Q:'Как да оправя грешка "Status Code 0" на Samsung / LG TV?', faq3A:'В Media Station X включете иконата 🔒 Катинар (HTTPS) преди да въведете tv.dmtvapp.de.',
+        faq4Q:'Колко устройства включва 1 лиценз?', faq4A:'1 Smart TV + до 2 свързани смартфона (iPhone и Android).',
+        faq5Q:'Как става плащането и активацията?', faq5A:'Изпратете своя ТВ код (DM-XXXX-XXXX) в WhatsApp (+49 157 3760 1699) или info@dmtvapp.de. Мигновена активация чрез PayPal или SEPA.',
+        phName:'напр. Иван Петров', phPaypal:'primer@paypal.com (или IBAN)', phChannel:'https://youtube.com/@vashiyatkanal', phEmail:'contact@vashiyatkanal.bg',
+        contractHtml:'<strong>1. Одобрение:</strong> Публикувайте само след официалния ни имейл за одобрение.<br><strong>2. Линкове:</strong> Добавете <code>https://dmtvapp.de</code> в описанието и закачения коментар.<br><strong>3. Плащане €10:</strong> Изплаща се чрез PayPal/IBAN <strong>3 дни след публикуване</strong>.',
+        waM:'Здравейте, искам да активирам D&M TV Месечен (€2,99).', waY:'Здравейте, искам да активирам D&M TV Годишен (€14,99).', waL:'Здравейте, искам да активирам D&M TV Завинаги (€24,99).', waR:'Здравейте, искам безплатен тестов партньорски акаунт за D&M TV.',
+        costLbl:'Цена на Кредити на Едро', yrNetLbl:'Годишна Нетна Печалба'
+      }
+    };
+    Object.keys(EXTRA_I18N).forEach(k => { if (T[k]) Object.assign(T[k], EXTRA_I18N[k]); });
+    ['it','fr','bg'].forEach(k => {
+      if (T[k] && T.en) {
+        ['cpTag','cpHead','cpSub','cpP1','cpP2','cpP3','cpP4','cpLblName','cpLblPaypal','cpLblPlatform','cpLblChannel','cpLblEmail','cpContractSum','cpAgreeTxt','cpSubmit'].forEach(f => {
+          if (!T[k][f]) T[k][f] = T.en[f];
+        });
+      }
+    });
+
+    function toggleMobMenu() {
+      const dr = document.getElementById('mobDrawer');
+      if (dr) dr.classList.toggle('open');
+    }
+
     function setLang(l) {
       if (!T[l]) l = 'tr';
       currentLang = l;
@@ -1846,8 +2092,17 @@
         vdl.href = targetVid;
         vdl.download = 'DM-TV-Promo-' + l.toUpperCase() + '.mp4';
       }
+      const phMap = { cpFullName: d.phName, cpPaypal: d.phPaypal, cpChannel: d.phChannel, cpEmail: d.phEmail };
+      Object.entries(phMap).forEach(([id, val]) => { const el = document.getElementById(id); if (el && val) el.placeholder = val; });
+      const cb = document.getElementById('cpContractBody');
+      if (cb && d.contractHtml) cb.innerHTML = d.contractHtml;
+      const waM = document.getElementById('waPlanM'); if (waM && d.waM) waM.href = 'https://wa.me/4915737601699?text=' + encodeURIComponent(d.waM);
+      const waY = document.getElementById('waPlanY'); if (waY && d.waY) waY.href = 'https://wa.me/4915737601699?text=' + encodeURIComponent(d.waY);
+      const waL = document.getElementById('waPlanL'); if (waL && d.waL) waL.href = 'https://wa.me/4915737601699?text=' + encodeURIComponent(d.waL);
+      const waR = document.getElementById('waResellerBtn'); if (waR && d.waR) waR.href = 'https://wa.me/4915737601699?text=' + encodeURIComponent(d.waR);
       syncSoundBtn();
       syncAiUi(l);
+      updateCalc();
     }
     function setCalcMode(m) {
       calcMode = m;
@@ -1861,10 +2116,21 @@
       const n = Number(document.getElementById('custSlider').value);
       document.getElementById('custCount').textContent = n;
       const price = calcMode === 'monthly' ? 2.99 : (calcMode === 'yearly' ? 14.99 : 24.99);
-      const m = n * price;
-      const y = m * 12;
-      document.getElementById('monthlyProfit').textContent = '€' + m.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('yearlyProfit').textContent = '€' + y.toLocaleString('de-DE', { maximumFractionDigits: 0 });
+      const creditsNeeded = calcMode === 'monthly' ? 1 : (calcMode === 'yearly' ? 3 : 5);
+      const creditUnitCost = 1.59; // 100 Credits = €159
+      const grossM = n * price;
+      const costM = n * creditsNeeded * creditUnitCost;
+      const netM = Math.max(0, grossM - costM);
+      const netY = netM * 12;
+      const d = T[currentLang] || T.tr;
+      const fmt2 = v => '€' + v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const fmt0 = v => '€' + Math.round(v).toLocaleString('de-DE');
+      document.getElementById('monthlyProfit').textContent = fmt2(grossM);
+      const cn = document.getElementById('monthlyCostNote');
+      if (cn) cn.textContent = (d.costLbl || 'Kredi Maliyeti') + ': ' + fmt2(costM);
+      const mn = document.getElementById('monthlyNetProfit');
+      if (mn) mn.textContent = fmt2(netM);
+      document.getElementById('yearlyProfit').textContent = (d.yrNetLbl || 'Yıllık Net Kâr') + ': ' + fmt0(netY);
     }
     function copyCode() {
       navigator.clipboard?.writeText('5028443').catch(() => {});
@@ -1898,6 +2164,8 @@
       try {
         const res = await fetch('https://tv.dmtvapp.de/bayi-bot/api/creator/apply', {
           method: 'POST',
+          mode: 'cors',
+          credentials: 'omit',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
@@ -1933,11 +2201,7 @@
       function sendEv(ev, extra) {
         try {
           const payload = JSON.stringify(Object.assign({ event: ev, lang: currentLang || initLang, device, ref }, extra || {}));
-          if (navigator.sendBeacon) {
-            navigator.sendBeacon(ENDPOINT, new Blob([payload], { type: 'application/json' }));
-          } else {
-            fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
-          }
+          fetch(ENDPOINT, { method: 'POST', mode: 'cors', credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
         } catch {}
       }
 
