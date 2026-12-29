@@ -731,8 +731,8 @@
   <!-- FULL-WIDTH EDGE-TO-EDGE AUTOPLAY 5-LANGUAGE OFFICIAL D&M TV COMMERCIAL -->
   <section id="video" class="top-cinema-banner" aria-label="D&M TV Tanıtım Videosu">
     <div class="top-cinema-wrap">
-      <video id="promoVideo" autoplay muted loop playsinline controls preload="auto" poster="assets/video_poster_promo.jpg">
-        <source id="promoVideoSrc" src="videos/dm-tv-promo-tr.mp4?v=2" type="video/mp4" />
+      <video id="promoVideo" autoplay muted loop playsinline controls preload="none" poster="assets/video_poster_promo.jpg">
+        <source id="promoVideoSrc" type="video/mp4" />
       </video>
       <button type="button" id="soundFab" class="sound-fab" onclick="togglePromoSound()">🔊 Sesi Aç</button>
     </div>
@@ -1634,7 +1634,7 @@
         pBtn:'💬 Activate via WhatsApp', featTag:'Premium Technology', featHead:'Why <span class="gold">D&M TV</span>?',
         f1T:'5 Realistic Branded TV Remotes', f1P:'Samsung, LG Magic, Sony Bravia, Fire TV Pro & Philips Ambilight touch remotes with Touchpad.',
         f2T:'Phone Keyboard for Your TV', f2P:'Type instantly into YouTube, Netflix, and any TV search box from Android or iPhone.',
-        f3T:'6 Full Languages', f3P:'English, Türkçe, English, Deutsch, Italiano, Français & Български — switch the entire app in one tap.',
+        f3T:'6 Full Languages', f3P:'English, Türkçe, Deutsch, Italiano, Français & Български — switch the entire app in one tap.',
         f4T:'RAW FFmpeg Audio & Volume Control', f4P:'Crystal-clear RAW audio decoding plus direct TV volume control from your phone.',
         f5T:'Control All Installed TV Apps', f5P:'Launch and control YouTube, Netflix, Prime Video, Disney+ and every TV app from one screen.',
         f6T:'Cloud License Partner Portal', f6P:'Activate Monthly (€2.99), Yearly (€14.99), or Lifetime (€24.99) licenses in a single click.',
@@ -2082,6 +2082,7 @@
       if (vs && vs.getAttribute('src') !== targetVid) {
         vs.setAttribute('src', targetVid);
         if (v) {
+          v.preload = 'auto';
           v.load();
           v.play().catch(() => {});
         }
