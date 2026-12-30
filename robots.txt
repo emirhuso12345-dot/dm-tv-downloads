@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /mesaj.html
+Disallow: /tr-fta.m3u
+
+Sitemap: https://dmtvapp.de/sitemap.xml
