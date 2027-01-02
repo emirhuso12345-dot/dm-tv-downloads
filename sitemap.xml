@@ -1,50 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dmtvapp.de/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://dmtvapp.de/samsung-lg-m3u-oynatici/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://dmtvapp.de/samsung-lg-m3u-oynatici/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://dmtvapp.de/samsung-lg-smart-tv/" />
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://dmtvapp.de/media-station-x-status-code-0/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://dmtvapp.de/media-station-x-status-code-0/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://dmtvapp.de/samsung-lg-smart-tv/" />
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://dmtvapp.de/fire-tv-stick-oynatici/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://dmtvapp.de/fire-tv-stick-oynatici/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://dmtvapp.de/fire-tv-android/" />
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://dmtvapp.de/samsung-lg-smart-tv/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dmtvapp.de/samsung-lg-smart-tv/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://dmtvapp.de/samsung-lg-m3u-oynatici/" />
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dmtvapp.de/fire-tv-android/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dmtvapp.de/fire-tv-android/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://dmtvapp.de/fire-tv-stick-oynatici/" />
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dmtvapp.de/smart-tv-fernbedienung/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dmtvapp.de/app/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dmtvapp.de/impressum/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://dmtvapp.de/datenschutz/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://dmtvapp.de/agb/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
